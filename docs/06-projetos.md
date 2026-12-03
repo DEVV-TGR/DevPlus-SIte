@@ -34,7 +34,7 @@ continua a alimentar o índice, as rotas estáticas e o próximo projeto.
 Entraram Café Preguiça e Café Avenida, concluídos por confirmação do Gonçalo,
 e Damira, loja online no ar desde dezembro. Os outros repositórios da organização
 não entram por omissão. As capas do Preguiça e do Avenida são capturas dos
-sites reais; a da Damira também, desde 3 de dezembro (ver "A loja por dentro").
+sites reais; a da Damira também, desde 3 de dezembro (ver "Da loja ao balcão").
 
 O Café Preguiça inclui ementa, painel e suportes de mesa com QR codes e NFC.
 O caso de estudo mostra o vídeo fornecido pelo Gonçalo: reprodução manual,
@@ -157,7 +157,7 @@ Isto é trabalho conhecido em falta. Apaga a linha quando estiver feita.
 
 Nenhuma, hoje.
 
-Já resolvido: a Damira no ar (3 de dezembro — ver "A loja por dentro"); as capas do Império Auto Concept, da JSK, da António Home Repair
+Já resolvido: a Damira no ar (3 de dezembro — ver "Da loja ao balcão"); as capas do Império Auto Concept, da JSK, da António Home Repair
 e da Taskuinha do Pirata; os painéis de gestão da Taskuinha e do Império
 (entregues, com prints no caso — ver "O painel por dentro").
 
@@ -294,8 +294,8 @@ portfólio — não se mexe lá por isto.
 
 ## A Damira desenhada — 19 de outubro
 
-> **Substituído a 3 de dezembro**, quando a loja foi para o ar: ver "A loja por
-> dentro". Os desenhos e o script ficam guardados; a página já não os mostra.
+> **Substituído a 3 de dezembro**, quando a loja foi para o ar: ver "Da loja ao
+> balcão". Os desenhos e o script ficam guardados; a página já não os mostra.
 
 A Damira estava em desenvolvimento e **não mostrava fotografias nem capturas** —
 nem a capa antiga, que era uma pré-visualização. Mostra o que vai ter, em
@@ -339,36 +339,47 @@ largura.
 - Com os painéis entregues, o texto da Taskuinha e do Império deixou de dizer
   "em desenvolvimento" (`updatedAt: 2026-10-19`).
 
-## A loja por dentro — 3 de dezembro
+## Da loja ao balcão — 3 de dezembro
 
 A Damira foi para o ar em `www.damira.pt`, e o caso passou a ser o de uma loja
 online feita à medida da casa, por pedido do utilizador: o que se mostra não é
 só o bolo personalizado, é **a personalização do site inteiro** — o estilo da
-casa, os ajustes ecrã a ecrã, o que cada botão faz. `status: "concluido"`, o
-texto no passado e `updatedAt: 2026-12-03`.
+casa, os ajustes ecrã a ecrã, o que cada botão faz — e **o back-office onde a
+gerente controla tudo**. `status: "concluido"`, o texto no passado e
+`updatedAt: 2026-12-03`.
 
 - **As molduras** (`capturas`) têm a página inicial real, a 1440 e 390px, e a
   capa é o topo dela (`damira-20261203.jpg`, receita headless acima).
-- **"A loja, à medida."** é uma secção nova do caso, entre os tópicos e o
-  painel, para lojas online: as molduras mostram a página inicial mas não o
-  que se faz nela. Os dados estão em `lojaDoCaso` (`lib/projects.ts`) e o
-  desenho é o mesmo do painel (`Pecas`, variante `janelas`, com
-  `onde="na loja online"` para o texto alternativo). Cinco prints: o
-  catálogo, o bolo à medida, o cesto, levantar e pagar na loja, e receber em
-  casa por orçamento e transferência — a parte do pagamento.
-- **Os prints da loja são do site no ar**, a 1440×900 e 2×, com um cesto de
-  três artigos que vive só no browser: **nenhum pedido foi enviado**.
-- **Os prints do painel são do modo de teste** da loja (`LOJA_EM_TESTE=1`,
-  sem base de dados), com pedidos e nomes fictícios: o painel verdadeiro tem
-  clientes reais e não se fotografa. O email do pedido de exemplo ficou fora
-  do corte.
+- **"Da loja ao balcão."** é uma secção do caso, entre os tópicos e o
+  painel, para lojas online. Os dados estão em `lojaDoCaso`
+  (`lib/projects.ts`) e o desenho é `Pecas`, variante **`mosaico`**: seis
+  cartões pequenos, todos 4:3 (1200×900, corte no ficheiro), três colunas em
+  desktop, duas no tablet, uma no telemóvel.
+- **Poucos prints e abrangentes**, por pedido do utilizador — a primeira
+  versão tinha nove, grandes, e "não quero uma coisa tão grande". Um por
+  peça do projeto: o bolo à medida, o pagamento, o email, o balcão, o
+  back-office da gerente e o talão. A Damira não tem `painelDoCaso`: o painel
+  já está nestes seis.
+- **De onde vem cada um:**
+  - o bolo e o pagamento — do site no ar, a 1440×900 e 2×, com um cesto que
+    vive só no browser: **nenhum pedido foi enviado**;
+  - o balcão e o back-office — do modo de teste da loja (`LOJA_EM_TESTE=1`,
+    sem base de dados), com pedidos e nomes fictícios: o painel verdadeiro
+    tem clientes reais e não se fotografa;
+  - o email — o modelo real do email da proposta, renderizado com dados de
+    exemplo;
+  - o talão — o texto exato que o código da loja gera (`talaoDoPedido`, 46
+    colunas), desenhado como papel. **Não é uma fotografia**: a impressão na
+    loja ainda não estava testada no local. Quando houver foto do talão
+    verdadeiro a sair da impressora, troca-se o ficheiro.
 - Os ficheiros levam a data no nome (`-20261203`), como as capturas, para a
   cache de imagens não servir os antigos.
 
 | Se mudares… | Faz também |
 | --- | --- |
-| outra loja online entrar no portfólio | `lojaDoCaso[slug]` com prints reais, sem enviar pedidos |
+| outra loja online entrar no portfólio | `lojaDoCaso[slug]` com seis cartões 4:3, sem enviar pedidos |
 | a loja da Damira mudar muito | recolhe outra vez os prints, com data nova no nome |
+| houver foto do talão impresso | substitui `caso-talao-*.webp` e tira a nota acima |
 
 ## Projetos ocultos — 19 de outubro
 

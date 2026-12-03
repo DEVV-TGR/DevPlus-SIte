@@ -180,24 +180,26 @@ export default async function CaseStudyPage({
         </Section>
       ) : null}
 
-      {/* A LOJA POR DENTRO
+      {/* DA LOJA AO BALCÃO
           Dezembro de 2026. Para uma loja online, as molduras mostram a página
-          inicial mas não o que se faz nela: o catálogo, o produto feito por
-          medida, o cesto e o pagamento. Prints reais do site no ar, no mesmo
-          cartão do painel. Só para quem tem `lojaDoCaso`. Ver docs/06. */}
+          inicial mas não o que se faz nela. Aqui vai o projeto de ponta a
+          ponta, em cartões pequenos: o que o cliente monta e paga, o email que
+          recebe, o balcão, o back-office da gerente e o talão. Só para quem tem
+          `lojaDoCaso`. Ver docs/06. */}
       {loja ? (
         <Section top={false} className="relative">
           <Container>
             <Reveal>
               <h2 className="home-heading">
-                A loja, <em>à medida.</em>
+                Da loja <em>ao balcão.</em>
               </h2>
-              <p className="mt-4 max-w-[48ch] text-lg text-muted">
-                Cada ecrã segue a casa: o que se encomenda, como se monta e como se paga.
+              <p className="mt-4 max-w-[52ch] text-lg text-muted">
+                O cliente monta e paga a encomenda, e a casa gere tudo num
+                back-office só: produtos, preços, pedidos e a loja.
               </p>
             </Reveal>
             <div className="mt-10">
-              <Pecas pecas={loja} variante="janelas" onde="na loja online" />
+              <Pecas pecas={loja} variante="mosaico" onde="no projeto da Damira" />
             </div>
           </Container>
         </Section>

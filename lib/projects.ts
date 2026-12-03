@@ -99,13 +99,13 @@ const catalogo: Project[] = [
     imageAlt:
       "Página inicial da Confeitaria Damira, com o título «Histórias com sabor.» e um boneco de gengibre pendurado na árvore de Natal.",
     summary:
-      "Uma loja online feita à medida da casa, do bolo montado camada a camada ao pedido que sai no balcão.",
+      "Uma loja online feita à medida da casa, com um back-office onde a gerente controla tudo, do produto ao pedido.",
     services: ["Web Design", "Desenvolvimento", "Painel de Gestão", "Motion & Interação"],
     accent: "primary",
     overview:
       "A Confeitaria Damira, em Ermesinde, junta pastelaria, padaria e cozinha desde 1996. Precisava de receber encomendas online sem perder o fio no balcão, com um site que parecesse a casa e não uma loja qualquer, e que respeitasse as regras da cozinha: mínimos, horários, prazos e dias sem encomenda.",
     contribution:
-      "Desenhámos e desenvolvemos a loja online à medida da casa, com a identidade, as fotografias e as escolhas da equipa da Damira, afinadas ecrã a ecrã até cada botão fazer o que a casa queria. O catálogo junta os sabores de Natal, os bolos, a carta do dia a dia, o vegan e os kits de festa, com 10% de desconto em todas as encomendas. O bolo personalizado monta-se camada a camada, e cada escolha só mostra o que combina com a anterior. No fim, levanta-se na loja, com dia e hora marcados, e paga-se no balcão, ou recebe-se em casa, por orçamento e transferência. Fizemos também o painel do balcão, onde cada pedido entra, recebe proposta e se acompanha até sair, e o da gerência, para mudar produtos, preços, fotografias e as opções do bolo, ou pausar a loja quando a cozinha está cheia. O site fala português e inglês."
+      "Desenhámos e desenvolvemos a loja online à medida da casa, com a identidade, as fotografias e as escolhas da equipa da Damira, afinadas ecrã a ecrã até cada botão fazer o que a casa queria. O cliente encomenda do catálogo, monta o bolo camada a camada e escolhe levantar na loja, com dia e hora marcados, e pagar no balcão, ou receber em casa, por orçamento e transferência. Cada passo chega-lhe por email. Do lado da casa, o balcão vê os pedidos do dia, responde com preço e imprime o talão de cada um; e a gerente controla tudo num back-office só: produtos, preços, fotografias, as opções do bolo, horários, pedidos e a pausa da loja quando a cozinha está cheia. O site fala português e inglês."
   },
   {
     slug: "taskuinha-do-pirata",
@@ -278,9 +278,9 @@ export const notasDoCaso: Record<string, { preciso: string[]; feito: string[] }>
     ],
     feito: [
       "Loja online à medida, em português e inglês.",
-      "Bolo personalizado, camada a camada.",
-      "Levantar e pagar na loja, ou receber em casa.",
-      "Painéis do balcão e da gerência.",
+      "Pagamento na loja ou por transferência, e emails a cada passo.",
+      "Balcão com pedidos do dia e talão impresso.",
+      "Back-office onde a gerente controla tudo.",
     ],
   },
 };
@@ -333,33 +333,6 @@ export const pecasDoCaso: Record<string, Peca[]> = {
  * quando são três. Ver docs/06.
  */
 export const painelDoCaso: Record<string, Peca[]> = {
-  // Damira: prints do painel em modo de teste, com pedidos fictícios (docs/06).
-  "damira": [
-    {
-      titulo: "O balcão",
-      texto: "Os pedidos por dia, os urgentes à vista, e o que falta confirmar.",
-      tipo: "captura",
-      imagem: { src: "/projetos/damira/painel-balcao-20261203.webp", width: 1400, height: 973 },
-    },
-    {
-      titulo: "A resposta",
-      texto: "Um preço para o bolo, e o cliente recebe a proposta para aceitar.",
-      tipo: "captura",
-      imagem: { src: "/projetos/damira/painel-proposta-20261203.webp", width: 880, height: 781 },
-    },
-    {
-      titulo: "As opções do bolo",
-      texto: "A casa escolhe que coberturas combinam com cada massa, e o site obedece.",
-      tipo: "captura",
-      imagem: { src: "/projetos/damira/painel-bolos-20261203.webp", width: 1400, height: 973 },
-    },
-    {
-      titulo: "Os produtos",
-      texto: "Preços, tamanhos, alergénios e fotografias, mudados pela casa sem nos ligar.",
-      tipo: "captura",
-      imagem: { src: "/projetos/damira/painel-produto-20261203.webp", width: 1400, height: 973 },
-    },
-  ],
   "cafe-preguica": [
     {
       titulo: "O painel da casa",
@@ -417,42 +390,49 @@ export const painelDoCaso: Record<string, Peca[]> = {
 };
 
 /**
- * A loja por dentro: prints reais do site no ar, para as lojas online, onde
- * as molduras de `Dispositivos` mostram a página inicial mas não o que se faz
- * nela. Tirados a 1440×900 e ampliados 2×, com o cesto só no browser (nenhum
- * pedido enviado). Servidos de `public/projetos/<slug>/`. Ver docs/06.
+ * Da loja ao balcão: um projeto de loja online de ponta a ponta, em cartões
+ * 4:3 (`Pecas`, variante `mosaico`) — o que o cliente monta e paga, o email,
+ * o balcão, o back-office e o talão. A loja é o site no ar (cesto só no
+ * browser, nenhum pedido enviado); o painel é o modo de teste, com pedidos
+ * fictícios; o email e o talão saem do código da loja. Ver docs/06.
  */
 export const lojaDoCaso: Record<string, Peca[]> = {
   "damira": [
     {
-      titulo: "O catálogo da casa",
-      texto: "Natal, bolos, carta do dia a dia, vegan e festas, com as fotografias da casa e o desconto à vista.",
-      tipo: "captura",
-      imagem: { src: "/projetos/damira/loja-catalogo-20261203.webp", width: 1400, height: 875 },
-    },
-    {
       titulo: "O bolo à medida",
-      texto: "Massa, cobertura, recheio e decoração: cada escolha só mostra o que combina com a anterior.",
+      texto: "Massa, cobertura, recheio e decoração, e cada escolha só mostra o que combina com a anterior.",
       tipo: "captura",
-      imagem: { src: "/projetos/damira/loja-bolo-20261203.webp", width: 1400, height: 1062 },
+      imagem: { src: "/projetos/damira/caso-bolo-20261203.webp", width: 1200, height: 900 },
     },
     {
-      titulo: "O cesto",
-      texto: "O desconto aplica-se sozinho, e o que é sob orçamento ou ao quilo vem dito.",
+      titulo: "O pagamento",
+      texto: "Levanta-se na hora marcada e paga-se na loja, ou recebe-se em casa e paga-se por transferência.",
       tipo: "captura",
-      imagem: { src: "/projetos/damira/loja-cesto-20261203.webp", width: 880, height: 1153 },
+      imagem: { src: "/projetos/damira/caso-pagamento-20261203.webp", width: 1200, height: 900 },
     },
     {
-      titulo: "Levantar na loja",
-      texto: "Dia e hora marcados no calendário da cozinha, e o pagamento feito no balcão.",
+      titulo: "O email",
+      texto: "Cada passo chega por email: o pedido, a proposta da casa e a confirmação.",
       tipo: "captura",
-      imagem: { src: "/projetos/damira/loja-levantar-20261203.webp", width: 1400, height: 1050 },
+      imagem: { src: "/projetos/damira/caso-email-20261203.webp", width: 1200, height: 900 },
     },
     {
-      titulo: "Receber em casa",
-      texto: "Dentro da zona de entrega, com orçamento por email e pagamento por transferência.",
+      titulo: "O balcão",
+      texto: "Os pedidos por dia, os urgentes à vista, e o que falta confirmar.",
       tipo: "captura",
-      imagem: { src: "/projetos/damira/loja-entrega-20261203.webp", width: 1400, height: 1039 },
+      imagem: { src: "/projetos/damira/caso-balcao-20261203.webp", width: 1200, height: 900 },
+    },
+    {
+      titulo: "O back-office da gerente",
+      texto: "Produtos, preços, fotografias, opções do bolo, horários e pedidos, tudo gerido por ela.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/caso-gerente-20261203.webp", width: 1200, height: 900 },
+    },
+    {
+      titulo: "O talão",
+      texto: "Cada pedido sai em papel para o balcão, com o que levar e o que pagar.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/caso-talao-20261203.webp", width: 1200, height: 900 },
     },
   ],
 };
