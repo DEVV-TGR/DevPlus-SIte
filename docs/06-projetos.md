@@ -32,9 +32,9 @@ copia. Vai lá ver quais são e em que estado estão.
 continua a alimentar o índice, as rotas estáticas e o próximo projeto.
 
 Entraram Café Preguiça e Café Avenida, concluídos por confirmação do Gonçalo,
-e Damira, loja online em desenvolvimento. Os outros repositórios da organização
+e Damira, loja online no ar desde dezembro. Os outros repositórios da organização
 não entram por omissão. As capas do Preguiça e do Avenida são capturas dos
-sites reais; a da Damira é um desenho (ver "A Damira desenhada").
+sites reais; a da Damira também, desde 3 de dezembro (ver "A loja por dentro").
 
 O Café Preguiça inclui ementa, painel e suportes de mesa com QR codes e NFC.
 O caso de estudo mostra o vídeo fornecido pelo Gonçalo: reprodução manual,
@@ -44,7 +44,7 @@ O tipo `Project` não muda para acomodar um vídeo específico deste caso.
 
 O domínio `avenidacafe.pt` apresentou erro de certificado na verificação de
 2026-10-16; o link publicado usa a versão Vercel verificada, até o domínio ser
-corrigido. A Damira mantém-se sem `url` de lançamento.
+corrigido. A Damira tem `url` desde 3 de dezembro: `www.damira.pt`.
 
 **A cor alterna.** O campo `accent` (`primary` | `accent`) tinge a capa. Alterna
 ao longo do array para as capas não ficarem todas da mesma cor lado a lado.
@@ -155,11 +155,9 @@ centro.
 
 Isto é trabalho conhecido em falta. Apaga a linha quando estiver feita.
 
-- [ ] **Damira no ar** — quando a loja tiver endereço: `url`, as duas
-      capturas em `capturas`, `status: "concluido"` e o texto no passado. As
-      `pecasDoCaso` deixam de aparecer sozinhas (a página prefere as capturas).
+Nenhuma, hoje.
 
-Já resolvido: as capas do Império Auto Concept, da JSK, da António Home Repair
+Já resolvido: a Damira no ar (3 de dezembro — ver "A loja por dentro"); as capas do Império Auto Concept, da JSK, da António Home Repair
 e da Taskuinha do Pirata; os painéis de gestão da Taskuinha e do Império
 (entregues, com prints no caso — ver "O painel por dentro").
 
@@ -236,9 +234,9 @@ projeto.
   arrasto de mais de 8px não conta como clique. As molduras têm a proporção da
   janela que tirou a captura (1440/900 e 390/844), com o scroll por dentro.
   As capturas são verificadas até ao rodapé, sem estados intermédios de entrada.
-- **Sem endereço, sem captura.** A Damira não tem `url`: mostra-se o que vai
-  ter, em desenho (`pecasDoCaso`, ver abaixo) — nunca uma captura ou um URL
-  inventados. Um projeto sem `url` e sem peças cai no aviso de `Dispositivos`.
+- **Sem endereço, sem captura.** Um projeto sem `url` mostra o que vai ter,
+  em desenho (`pecasDoCaso`, como a Damira até dezembro) — nunca uma captura
+  ou um URL inventados. Um projeto sem `url` e sem peças cai no aviso de `Dispositivos`.
 - **Tópicos curtos** em `notasDoCaso` ("o que era preciso", "o que fizemos"),
   resumidos do `overview` e do `contribution` sem acrescentar nada; as
   pendências (painéis em desenvolvimento, sites em construção) continuam
@@ -296,7 +294,10 @@ portfólio — não se mexe lá por isto.
 
 ## A Damira desenhada — 19 de outubro
 
-A Damira está em desenvolvimento e **não mostra fotografias nem capturas** —
+> **Substituído a 3 de dezembro**, quando a loja foi para o ar: ver "A loja por
+> dentro". Os desenhos e o script ficam guardados; a página já não os mostra.
+
+A Damira estava em desenvolvimento e **não mostrava fotografias nem capturas** —
 nem a capa antiga, que era uma pré-visualização. Mostra o que vai ter, em
 desenho: a loja online no telemóvel, o painel do balcão no tablet e o painel
 da gerência no portátil.
@@ -337,6 +338,37 @@ largura.
   tópicos a dizerem que está entregue (com `updatedAt`).
 - Com os painéis entregues, o texto da Taskuinha e do Império deixou de dizer
   "em desenvolvimento" (`updatedAt: 2026-10-19`).
+
+## A loja por dentro — 3 de dezembro
+
+A Damira foi para o ar em `www.damira.pt`, e o caso passou a ser o de uma loja
+online feita à medida da casa, por pedido do utilizador: o que se mostra não é
+só o bolo personalizado, é **a personalização do site inteiro** — o estilo da
+casa, os ajustes ecrã a ecrã, o que cada botão faz. `status: "concluido"`, o
+texto no passado e `updatedAt: 2026-12-03`.
+
+- **As molduras** (`capturas`) têm a página inicial real, a 1440 e 390px, e a
+  capa é o topo dela (`damira-20261203.jpg`, receita headless acima).
+- **"A loja, à medida."** é uma secção nova do caso, entre os tópicos e o
+  painel, para lojas online: as molduras mostram a página inicial mas não o
+  que se faz nela. Os dados estão em `lojaDoCaso` (`lib/projects.ts`) e o
+  desenho é o mesmo do painel (`Pecas`, variante `janelas`, com
+  `onde="na loja online"` para o texto alternativo). Cinco prints: o
+  catálogo, o bolo à medida, o cesto, levantar e pagar na loja, e receber em
+  casa por orçamento e transferência — a parte do pagamento.
+- **Os prints da loja são do site no ar**, a 1440×900 e 2×, com um cesto de
+  três artigos que vive só no browser: **nenhum pedido foi enviado**.
+- **Os prints do painel são do modo de teste** da loja (`LOJA_EM_TESTE=1`,
+  sem base de dados), com pedidos e nomes fictícios: o painel verdadeiro tem
+  clientes reais e não se fotografa. O email do pedido de exemplo ficou fora
+  do corte.
+- Os ficheiros levam a data no nome (`-20261203`), como as capturas, para a
+  cache de imagens não servir os antigos.
+
+| Se mudares… | Faz também |
+| --- | --- |
+| outra loja online entrar no portfólio | `lojaDoCaso[slug]` com prints reais, sem enviar pedidos |
+| a loja da Damira mudar muito | recolhe outra vez os prints, com data nova no nome |
 
 ## Projetos ocultos — 19 de outubro
 

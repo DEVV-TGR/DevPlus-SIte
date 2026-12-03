@@ -1,4 +1,4 @@
-/** docs: docs/06-projetos.md — "A Damira desenhada" e "O painel por dentro". */
+/** docs: docs/06-projetos.md — "A Damira desenhada", "O painel por dentro" e "A loja por dentro". */
 import Image from "next/image";
 import { MaterialSurface } from "@/components/atelier/MaterialSurface";
 import { Reveal } from "@/components/Reveal";
@@ -11,18 +11,22 @@ import type { Peca } from "@/lib/projects";
  *   Ocupa o lugar de `Dispositivos` quando não há site no ar. A primeira peça
  *   é a vertical (o telemóvel) e ocupa a coluna da esquerda inteira; as outras
  *   empilham-se à direita.
- * - `janelas` — prints reais do painel de gestão, à proporção em que foram
- *   tirados (nada se corta em CSS: o corte faz-se no ficheiro). Duas colunas;
- *   quando são três, a primeira vai a toda a largura.
+ * - `janelas` — prints reais (do painel de gestão ou da loja), à proporção em
+ *   que foram tirados (nada se corta em CSS: o corte faz-se no ficheiro). Duas
+ *   colunas; quando o número é ímpar, a primeira vai a toda a largura.
+ *
+ * `onde` completa o texto alternativo de cada print ("O cesto, na loja online.").
  */
 export function Pecas({
   pecas,
   variante,
   intro,
+  onde = "no painel de gestão",
 }: {
   pecas: Peca[];
   variante: "planta" | "janelas";
   intro?: string;
+  onde?: string;
 }) {
   const planta = variante === "planta";
   const Titulo = planta ? "h2" : "h3";
@@ -69,7 +73,7 @@ export function Pecas({
                     <div className="flex flex-1 items-center">
                       <Image
                         src={p.imagem.src}
-                        alt={`${p.titulo}, no painel de gestão.`}
+                        alt={`${p.titulo}, ${onde}.`}
                         width={p.imagem.width}
                         height={p.imagem.height}
                         sizes={

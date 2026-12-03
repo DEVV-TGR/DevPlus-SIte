@@ -12,7 +12,7 @@ import styles from "@/components/paginas/paginas.module.css";
 import { MaterialSurface } from "@/components/atelier/MaterialSurface";
 import { Dispositivos } from "@/components/paginas/Dispositivos";
 import { Pecas } from "@/components/paginas/Pecas";
-import { projects, getProject, notasDoCaso, capturas, pecasDoCaso, painelDoCaso } from "@/lib/projects";
+import { projects, getProject, notasDoCaso, capturas, pecasDoCaso, painelDoCaso, lojaDoCaso } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -63,6 +63,7 @@ export default async function CaseStudyPage({
   const notas = notasDoCaso[project.slug];
   const pecas = pecasDoCaso[project.slug];
   const painel = painelDoCaso[project.slug];
+  const loja = lojaDoCaso[project.slug];
 
   return (
     <>
@@ -174,6 +175,29 @@ export default async function CaseStudyPage({
                   </ul>
                 </Reveal>
               ))}
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+
+      {/* A LOJA POR DENTRO
+          Dezembro de 2026. Para uma loja online, as molduras mostram a página
+          inicial mas não o que se faz nela: o catálogo, o produto feito por
+          medida, o cesto e o pagamento. Prints reais do site no ar, no mesmo
+          cartão do painel. Só para quem tem `lojaDoCaso`. Ver docs/06. */}
+      {loja ? (
+        <Section top={false} className="relative">
+          <Container>
+            <Reveal>
+              <h2 className="home-heading">
+                A loja, <em>à medida.</em>
+              </h2>
+              <p className="mt-4 max-w-[48ch] text-lg text-muted">
+                Cada ecrã segue a casa: o que se encomenda, como se monta e como se paga.
+              </p>
+            </Reveal>
+            <div className="mt-10">
+              <Pecas pecas={loja} variante="janelas" onde="na loja online" />
             </div>
           </Container>
         </Section>

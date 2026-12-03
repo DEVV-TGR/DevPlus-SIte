@@ -92,20 +92,20 @@ const catalogo: Project[] = [
     client: "Confeitaria Damira",
     category: "Loja online · Confeitaria",
     year: "2026",
-    updatedAt: "2026-10-19",
-    status: "em-curso",
-    // Desenho, não fotografia: a loja ainda não está no ar (docs/06).
-    image: "/capas/damira-20261019.jpg",
+    updatedAt: "2026-12-03",
+    status: "concluido",
+    url: "https://www.damira.pt",
+    image: "/capas/damira-20261203.jpg",
     imageAlt:
-      "Desenho da loja online da Confeitaria Damira num telemóvel, ao lado do painel do balcão num tablet e do painel da gerência num portátil.",
+      "Página inicial da Confeitaria Damira, com o título «Histórias com sabor.» e um boneco de gengibre pendurado na árvore de Natal.",
     summary:
-      "Uma loja online para encomendar, com um painel para o balcão preparar os pedidos e outro para a gerência gerir a casa.",
-    services: ["Web Design", "Desenvolvimento", "Painel de Gestão"],
+      "Uma loja online feita à medida da casa, do bolo montado camada a camada ao pedido que sai no balcão.",
+    services: ["Web Design", "Desenvolvimento", "Painel de Gestão", "Motion & Interação"],
     accent: "primary",
     overview:
-      "A Confeitaria Damira, em Ermesinde, junta pastelaria, padaria e cozinha. Quer receber encomendas online sem perder o fio no balcão, e ter num só sítio os produtos, os preços e o que se vende.",
+      "A Confeitaria Damira, em Ermesinde, junta pastelaria, padaria e cozinha desde 1996. Precisava de receber encomendas online sem perder o fio no balcão, com um site que parecesse a casa e não uma loja qualquer, e que respeitasse as regras da cozinha: mínimos, horários, prazos e dias sem encomenda.",
     contribution:
-      "Estamos a desenvolver três peças ligadas entre si: a loja online, onde o cliente escolhe e encomenda; o painel do balcão, onde cada pedido entra e se acompanha até ser levantado; e o painel da gerência, para mudar produtos e preços e ver as vendas. Ainda não está no ar."
+      "Desenhámos e desenvolvemos a loja online à medida da casa, com a identidade, as fotografias e as escolhas da equipa da Damira, afinadas ecrã a ecrã até cada botão fazer o que a casa queria. O catálogo junta os sabores de Natal, os bolos, a carta do dia a dia, o vegan e os kits de festa, com 10% de desconto em todas as encomendas. O bolo personalizado monta-se camada a camada, e cada escolha só mostra o que combina com a anterior. No fim, levanta-se na loja, com dia e hora marcados, e paga-se no balcão, ou recebe-se em casa, por orçamento e transferência. Fizemos também o painel do balcão, onde cada pedido entra, recebe proposta e se acompanha até sair, e o da gerência, para mudar produtos, preços, fotografias e as opções do bolo, ou pausar a loja quando a cozinha está cheia. O site fala português e inglês."
   },
   {
     slug: "taskuinha-do-pirata",
@@ -270,6 +270,19 @@ export const notasDoCaso: Record<string, { preciso: string[]; feito: string[] }>
       "Otimização para mobile e pesquisa local.",
     ],
   },
+  "damira": {
+    preciso: [
+      "Receber encomendas online sem perder o fio no balcão.",
+      "Um site com a cara da casa, e não de uma loja qualquer.",
+      "Respeitar as regras da cozinha: mínimos, horários e prazos.",
+    ],
+    feito: [
+      "Loja online à medida, em português e inglês.",
+      "Bolo personalizado, camada a camada.",
+      "Levantar e pagar na loja, ou receber em casa.",
+      "Painéis do balcão e da gerência.",
+    ],
+  },
 };
 
 /**
@@ -287,7 +300,8 @@ export type Peca = {
  * O que um projeto **ainda em desenvolvimento** vai ter, em desenhos — para
  * quem não tem endereço nem captura, e não pode mostrar fotografias. Um
  * trabalho por entregar não se explica em parágrafos. Os desenhos saem de
- * `scripts/desenhar-damira.mjs`.
+ * `scripts/desenhar-damira.mjs`. A Damira foi para o ar a 3 de dezembro: com
+ * `capturas`, a página já não mostra estas peças (ficam guardadas).
  */
 export const pecasDoCaso: Record<string, Peca[]> = {
   "damira": [
@@ -319,6 +333,33 @@ export const pecasDoCaso: Record<string, Peca[]> = {
  * quando são três. Ver docs/06.
  */
 export const painelDoCaso: Record<string, Peca[]> = {
+  // Damira: prints do painel em modo de teste, com pedidos fictícios (docs/06).
+  "damira": [
+    {
+      titulo: "O balcão",
+      texto: "Os pedidos por dia, os urgentes à vista, e o que falta confirmar.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/painel-balcao-20261203.webp", width: 1400, height: 973 },
+    },
+    {
+      titulo: "A resposta",
+      texto: "Um preço para o bolo, e o cliente recebe a proposta para aceitar.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/painel-proposta-20261203.webp", width: 880, height: 781 },
+    },
+    {
+      titulo: "As opções do bolo",
+      texto: "A casa escolhe que coberturas combinam com cada massa, e o site obedece.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/painel-bolos-20261203.webp", width: 1400, height: 973 },
+    },
+    {
+      titulo: "Os produtos",
+      texto: "Preços, tamanhos, alergénios e fotografias, mudados pela casa sem nos ligar.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/painel-produto-20261203.webp", width: 1400, height: 973 },
+    },
+  ],
   "cafe-preguica": [
     {
       titulo: "O painel da casa",
@@ -375,18 +416,63 @@ export const painelDoCaso: Record<string, Peca[]> = {
   ],
 };
 
+/**
+ * A loja por dentro: prints reais do site no ar, para as lojas online, onde
+ * as molduras de `Dispositivos` mostram a página inicial mas não o que se faz
+ * nela. Tirados a 1440×900 e ampliados 2×, com o cesto só no browser (nenhum
+ * pedido enviado). Servidos de `public/projetos/<slug>/`. Ver docs/06.
+ */
+export const lojaDoCaso: Record<string, Peca[]> = {
+  "damira": [
+    {
+      titulo: "O catálogo da casa",
+      texto: "Natal, bolos, carta do dia a dia, vegan e festas, com as fotografias da casa e o desconto à vista.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/loja-catalogo-20261203.webp", width: 1400, height: 875 },
+    },
+    {
+      titulo: "O bolo à medida",
+      texto: "Massa, cobertura, recheio e decoração: cada escolha só mostra o que combina com a anterior.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/loja-bolo-20261203.webp", width: 1400, height: 1062 },
+    },
+    {
+      titulo: "O cesto",
+      texto: "O desconto aplica-se sozinho, e o que é sob orçamento ou ao quilo vem dito.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/loja-cesto-20261203.webp", width: 880, height: 1153 },
+    },
+    {
+      titulo: "Levantar na loja",
+      texto: "Dia e hora marcados no calendário da cozinha, e o pagamento feito no balcão.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/loja-levantar-20261203.webp", width: 1400, height: 1050 },
+    },
+    {
+      titulo: "Receber em casa",
+      texto: "Dentro da zona de entrega, com orçamento por email e pagamento por transferência.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/loja-entrega-20261203.webp", width: 1400, height: 1039 },
+    },
+  ],
+};
+
 export type Captura = { src: string; width: number; height: number };
 
 /**
  * Capturas de página inteira dos sites publicados, em computador (1440px) e
  * telemóvel (390px), servidas de `public/casos/`. **Não são sites vivos**: no
  * caso de estudo percorrem-se por scroll dentro de uma moldura, e um clique
- * abre o `url` original. Só existem para projetos com `url` — a Damira ainda
- * não tem endereço, e não se inventa captura.
+ * abre o `url` original. Só existem para projetos com `url`: não se inventa
+ * captura de um site que não está no ar.
  * As capturas são verificadas até ao rodapé; páginas com animações usam
  * a apresentação estática original quando disponível. Ver docs/06.
  */
 export const capturas: Record<string, { desktop: Captura; mobile: Captura }> = {
+  "damira": {
+    desktop: { src: "/casos/damira-desktop-20261203.webp", width: 1440, height: 6245 },
+    mobile: { src: "/casos/damira-mobile-20261203.webp", width: 390, height: 5765 },
+  },
   "cafe-preguica": {
     desktop: { src: "/casos/cafe-preguica-desktop-20261019.webp", width: 1440, height: 8367 },
     mobile: { src: "/casos/cafe-preguica-mobile-20261019.webp", width: 390, height: 9547 },
