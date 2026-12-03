@@ -39,7 +39,7 @@ o original fica intacto na pasta do cliente. Não há autoplay.
 As capas novas foram capturadas nos sites públicos do Preguiça, Avenida e Damira. (A da Damira foi trocada por um desenho a 19 de outubro — docs/06.)
 O domínio do Avenida apresentou erro de certificado, pelo que o link usa a
 versão Vercel verificada. A pré-visualização Damira não é apresentada como loja
-lançada. Não são publicados outros clientes ou demonstrações sem confirmação.
+lançada. (Foi para o ar a 3 de dezembro, e o caso mudou com ela — docs/06.) Não são publicados outros clientes ou demonstrações sem confirmação.
 
 ## Dependências e ferramentas
 

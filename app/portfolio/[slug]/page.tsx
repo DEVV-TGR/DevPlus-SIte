@@ -12,7 +12,7 @@ import styles from "@/components/paginas/paginas.module.css";
 import { MaterialSurface } from "@/components/atelier/MaterialSurface";
 import { Dispositivos } from "@/components/paginas/Dispositivos";
 import { Pecas } from "@/components/paginas/Pecas";
-import { projects, getProject, notasDoCaso, capturas, pecasDoCaso, painelDoCaso } from "@/lib/projects";
+import { projects, getProject, notasDoCaso, capturas, pecasDoCaso, painelDoCaso, lojaDoCaso } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -63,6 +63,7 @@ export default async function CaseStudyPage({
   const notas = notasDoCaso[project.slug];
   const pecas = pecasDoCaso[project.slug];
   const painel = painelDoCaso[project.slug];
+  const loja = lojaDoCaso[project.slug];
 
   return (
     <>
@@ -174,6 +175,31 @@ export default async function CaseStudyPage({
                   </ul>
                 </Reveal>
               ))}
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+
+      {/* DA LOJA AO BALCÃO
+          Dezembro de 2026. Para uma loja online, as molduras mostram a página
+          inicial mas não o que se faz nela. Aqui vai o projeto de ponta a
+          ponta, em cartões pequenos: o que o cliente escolhe e paga, o email que
+          recebe, o balcão, o back-office da gerente e o talão. Só para quem tem
+          `lojaDoCaso`. Ver docs/06. */}
+      {loja ? (
+        <Section top={false} className="relative">
+          <Container>
+            <Reveal>
+              <h2 className="home-heading">
+                Da loja <em>ao balcão.</em>
+              </h2>
+              <p className="mt-4 max-w-[52ch] text-lg text-muted">
+                O cliente escolhe e paga a encomenda, e a casa gere tudo num
+                back-office só: produtos, preços, pedidos e a loja.
+              </p>
+            </Reveal>
+            <div className="mt-10">
+              <Pecas pecas={loja} variante="mosaico" onde="no projeto da Damira" />
             </div>
           </Container>
         </Section>

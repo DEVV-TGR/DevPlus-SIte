@@ -92,20 +92,20 @@ const catalogo: Project[] = [
     client: "Confeitaria Damira",
     category: "Loja online · Confeitaria",
     year: "2026",
-    updatedAt: "2026-10-19",
-    status: "em-curso",
-    // Desenho, não fotografia: a loja ainda não está no ar (docs/06).
-    image: "/capas/damira-20261019.jpg",
+    updatedAt: "2026-12-03",
+    status: "concluido",
+    url: "https://www.damira.pt",
+    image: "/capas/damira-20261203.jpg",
     imageAlt:
-      "Desenho da loja online da Confeitaria Damira num telemóvel, ao lado do painel do balcão num tablet e do painel da gerência num portátil.",
+      "Página inicial da Confeitaria Damira, com o título «Histórias com sabor.» e um boneco de gengibre pendurado na árvore de Natal.",
     summary:
-      "Uma loja online para encomendar, com um painel para o balcão preparar os pedidos e outro para a gerência gerir a casa.",
-    services: ["Web Design", "Desenvolvimento", "Painel de Gestão"],
+      "Uma loja online feita à medida da casa, com um back-office onde a gerente controla tudo, do produto ao pedido.",
+    services: ["Web Design", "Desenvolvimento", "Painel de Gestão", "Motion & Interação"],
     accent: "primary",
     overview:
-      "A Confeitaria Damira, em Ermesinde, junta pastelaria, padaria e cozinha. Quer receber encomendas online sem perder o fio no balcão, e ter num só sítio os produtos, os preços e o que se vende.",
+      "A Confeitaria Damira, em Ermesinde, junta pastelaria, padaria e cozinha desde 1996. Precisava de receber encomendas online sem perder o fio no balcão, com um site que parecesse a casa e não uma loja qualquer, e que respeitasse as regras da cozinha: mínimos, horários, prazos e dias sem encomenda.",
     contribution:
-      "Estamos a desenvolver três peças ligadas entre si: a loja online, onde o cliente escolhe e encomenda; o painel do balcão, onde cada pedido entra e se acompanha até ser levantado; e o painel da gerência, para mudar produtos e preços e ver as vendas. Ainda não está no ar."
+      "Desenhámos e desenvolvemos a loja online à medida da casa, com a identidade, as fotografias e as escolhas da equipa da Damira, afinadas ecrã a ecrã até cada botão fazer o que a casa queria. O cliente encomenda do catálogo, escolhe as opções de cada produto (a decoração das bolachas, o recheio das cookies, o tamanho do chocolate) e escolhe levantar na loja, com dia e hora marcados, e pagar no balcão, ou receber em casa, por orçamento e transferência. Cada passo chega-lhe por email. Do lado da casa, o balcão vê os pedidos do dia, responde com preço e imprime o talão de cada um; e a gerente controla tudo num back-office só: produtos, preços, fotografias, as opções do bolo, horários, pedidos e a pausa da loja quando a cozinha está cheia. O site fala português e inglês."
   },
   {
     slug: "taskuinha-do-pirata",
@@ -270,6 +270,19 @@ export const notasDoCaso: Record<string, { preciso: string[]; feito: string[] }>
       "Otimização para mobile e pesquisa local.",
     ],
   },
+  "damira": {
+    preciso: [
+      "Receber encomendas online sem perder o fio no balcão.",
+      "Um site com a cara da casa, e não de uma loja qualquer.",
+      "Respeitar as regras da cozinha: mínimos, horários e prazos.",
+    ],
+    feito: [
+      "Loja online à medida, em português e inglês.",
+      "Pagamento na loja ou por transferência, e emails a cada passo.",
+      "Balcão com pedidos do dia e talão impresso.",
+      "Back-office onde a gerente controla tudo.",
+    ],
+  },
 };
 
 /**
@@ -287,7 +300,8 @@ export type Peca = {
  * O que um projeto **ainda em desenvolvimento** vai ter, em desenhos — para
  * quem não tem endereço nem captura, e não pode mostrar fotografias. Um
  * trabalho por entregar não se explica em parágrafos. Os desenhos saem de
- * `scripts/desenhar-damira.mjs`.
+ * `scripts/desenhar-damira.mjs`. A Damira foi para o ar a 3 de dezembro: com
+ * `capturas`, a página já não mostra estas peças (ficam guardadas).
  */
 export const pecasDoCaso: Record<string, Peca[]> = {
   "damira": [
@@ -375,18 +389,70 @@ export const painelDoCaso: Record<string, Peca[]> = {
   ],
 };
 
+/**
+ * Da loja ao balcão: um projeto de loja online de ponta a ponta, em cartões
+ * 4:3 (`Pecas`, variante `mosaico`) — o que o cliente escolhe e paga, o email,
+ * o balcão, o back-office e o talão. A loja é o site no ar (cesto só no
+ * browser, nenhum pedido enviado); o painel é o modo de teste, com pedidos
+ * fictícios; o email e o talão saem do código da loja. Ver docs/06.
+ */
+export const lojaDoCaso: Record<string, Peca[]> = {
+  "damira": [
+    {
+      titulo: "As opções de cada produto",
+      texto: "A decoração das bolachas, o recheio das cookies, o tamanho do chocolate, e o preço acompanha a escolha.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/caso-produto-20261203.webp", width: 1200, height: 900 },
+    },
+    {
+      titulo: "O pagamento",
+      texto: "Levanta-se na hora marcada e paga-se na loja, ou recebe-se em casa e paga-se por transferência.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/caso-pagamento-20261203.webp", width: 1200, height: 900 },
+    },
+    {
+      titulo: "O email",
+      texto: "Cada passo chega por email: o pedido, a proposta da casa e a confirmação.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/caso-email-20261203.webp", width: 1200, height: 900 },
+    },
+    {
+      titulo: "O balcão",
+      texto: "Os pedidos por dia, os urgentes à vista, e o que falta confirmar.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/caso-balcao-20261203.webp", width: 1200, height: 900 },
+    },
+    {
+      titulo: "O back-office da gerente",
+      texto: "Produtos, preços, fotografias, opções do bolo, horários e pedidos, tudo gerido por ela.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/caso-gerente-20261203.webp", width: 1200, height: 900 },
+    },
+    {
+      titulo: "O talão",
+      texto: "Cada pedido sai em papel para o balcão, com o que levar e o que pagar.",
+      tipo: "captura",
+      imagem: { src: "/projetos/damira/caso-talao-20261203.webp", width: 1200, height: 900 },
+    },
+  ],
+};
+
 export type Captura = { src: string; width: number; height: number };
 
 /**
  * Capturas de página inteira dos sites publicados, em computador (1440px) e
  * telemóvel (390px), servidas de `public/casos/`. **Não são sites vivos**: no
  * caso de estudo percorrem-se por scroll dentro de uma moldura, e um clique
- * abre o `url` original. Só existem para projetos com `url` — a Damira ainda
- * não tem endereço, e não se inventa captura.
+ * abre o `url` original. Só existem para projetos com `url`: não se inventa
+ * captura de um site que não está no ar.
  * As capturas são verificadas até ao rodapé; páginas com animações usam
  * a apresentação estática original quando disponível. Ver docs/06.
  */
 export const capturas: Record<string, { desktop: Captura; mobile: Captura }> = {
+  "damira": {
+    desktop: { src: "/casos/damira-desktop-20261203.webp", width: 1440, height: 6245 },
+    mobile: { src: "/casos/damira-mobile-20261203.webp", width: 390, height: 5765 },
+  },
   "cafe-preguica": {
     desktop: { src: "/casos/cafe-preguica-desktop-20261019.webp", width: 1440, height: 8367 },
     mobile: { src: "/casos/cafe-preguica-mobile-20261019.webp", width: 390, height: 9547 },
