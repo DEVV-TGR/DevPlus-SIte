@@ -105,7 +105,7 @@ const catalogo: Project[] = [
     overview:
       "A Confeitaria Damira, em Ermesinde, junta pastelaria, padaria e cozinha desde 1996. Precisava de receber encomendas online sem perder o fio no balcão, com um site que parecesse a casa e não uma loja qualquer, e que respeitasse as regras da cozinha: mínimos, horários, prazos e dias sem encomenda.",
     contribution:
-      "Desenhámos e desenvolvemos a loja online à medida da casa, com a identidade, as fotografias e as escolhas da equipa da Damira, afinadas ecrã a ecrã até cada botão fazer o que a casa queria. O cliente encomenda do catálogo, monta o bolo camada a camada e escolhe levantar na loja, com dia e hora marcados, e pagar no balcão, ou receber em casa, por orçamento e transferência. Cada passo chega-lhe por email. Do lado da casa, o balcão vê os pedidos do dia, responde com preço e imprime o talão de cada um; e a gerente controla tudo num back-office só: produtos, preços, fotografias, as opções do bolo, horários, pedidos e a pausa da loja quando a cozinha está cheia. O site fala português e inglês."
+      "Desenhámos e desenvolvemos a loja online à medida da casa, com a identidade, as fotografias e as escolhas da equipa da Damira, afinadas ecrã a ecrã até cada botão fazer o que a casa queria. O cliente encomenda do catálogo, escolhe as opções de cada produto (a decoração das bolachas, o recheio das cookies, o tamanho do chocolate) e escolhe levantar na loja, com dia e hora marcados, e pagar no balcão, ou receber em casa, por orçamento e transferência. Cada passo chega-lhe por email. Do lado da casa, o balcão vê os pedidos do dia, responde com preço e imprime o talão de cada um; e a gerente controla tudo num back-office só: produtos, preços, fotografias, as opções do bolo, horários, pedidos e a pausa da loja quando a cozinha está cheia. O site fala português e inglês."
   },
   {
     slug: "taskuinha-do-pirata",
@@ -391,7 +391,7 @@ export const painelDoCaso: Record<string, Peca[]> = {
 
 /**
  * Da loja ao balcão: um projeto de loja online de ponta a ponta, em cartões
- * 4:3 (`Pecas`, variante `mosaico`) — o que o cliente monta e paga, o email,
+ * 4:3 (`Pecas`, variante `mosaico`) — o que o cliente escolhe e paga, o email,
  * o balcão, o back-office e o talão. A loja é o site no ar (cesto só no
  * browser, nenhum pedido enviado); o painel é o modo de teste, com pedidos
  * fictícios; o email e o talão saem do código da loja. Ver docs/06.
@@ -399,10 +399,10 @@ export const painelDoCaso: Record<string, Peca[]> = {
 export const lojaDoCaso: Record<string, Peca[]> = {
   "damira": [
     {
-      titulo: "O bolo à medida",
-      texto: "Massa, cobertura, recheio e decoração, e cada escolha só mostra o que combina com a anterior.",
+      titulo: "As opções de cada produto",
+      texto: "A decoração das bolachas, o recheio das cookies, o tamanho do chocolate, e o preço acompanha a escolha.",
       tipo: "captura",
-      imagem: { src: "/projetos/damira/caso-bolo-20261203.webp", width: 1200, height: 900 },
+      imagem: { src: "/projetos/damira/caso-produto-20261203.webp", width: 1200, height: 900 },
     },
     {
       titulo: "O pagamento",

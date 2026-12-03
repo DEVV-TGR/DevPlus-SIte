@@ -357,12 +357,16 @@ gerente controla tudo**. `status: "concluido"`, o texto no passado e
   desktop, duas no tablet, uma no telemóvel.
 - **Poucos prints e abrangentes**, por pedido do utilizador — a primeira
   versão tinha nove, grandes, e "não quero uma coisa tão grande". Um por
-  peça do projeto: o bolo à medida, o pagamento, o email, o balcão, o
-  back-office da gerente e o talão. A Damira não tem `painelDoCaso`: o painel
+  peça do projeto: as opções de um produto, o pagamento, o email, o balcão,
+  o back-office da gerente e o talão.
+- **O primeiro cartão são as bolachas decoradas, não o bolo à medida**, por
+  pedido do utilizador: o bolo é só uma camada, e um produto com variâncias
+  (catorze decorações, cada uma com o seu acréscimo, e o preço a mudar com a
+  escolha) mostra melhor que a loja inteira se adapta a cada produto. A Damira não tem `painelDoCaso`: o painel
   já está nestes seis.
 - **De onde vem cada um:**
-  - o bolo e o pagamento — do site no ar, a 1440×900 e 2×, com um cesto que
-    vive só no browser: **nenhum pedido foi enviado**;
+  - as bolachas e o pagamento — do site no ar, a 1440×900 e 2×, com um cesto
+    que vive só no browser: **nenhum pedido foi enviado**;
   - o balcão e o back-office — do modo de teste da loja (`LOJA_EM_TESTE=1`,
     sem base de dados), com pedidos e nomes fictícios: o painel verdadeiro
     tem clientes reais e não se fotografa;
