@@ -493,3 +493,38 @@ create table if not exists saldos_do_banco (
 );
 
 create index if not exists saldos_do_banco_data_idx on saldos_do_banco (data desc);
+
+-- Os aparelhos que pediram as notificações da manhã — uma linha por browser que
+-- carregou em "Ativar". Ver "As notificações" no docs/07.
+--
+-- O `endpoint` é o endereço para onde o serviço de push do browser (da Apple,
+-- da Google, da Mozilla) entrega a notificação, e é por ele que se reconhece o
+-- aparelho: ativar duas vezes no mesmo telemóvel atualiza a linha em vez de
+-- criar outra. O `p256dh` e o `auth` são as chaves com que se cifra o que se
+-- manda — sem elas o serviço de push não consegue ler a notificação.
+--
+-- O aviso é do aparelho e não da sessão: sair do Estúdio não o desliga, e uma
+-- sessão que expira também não. Por isso o `sessao_id` é `set null`. Quem o
+-- apaga de propósito é o `terminarSessao()` — um telemóvel perdido deixa de
+-- receber os pagamentos no mesmo clique em que deixa de entrar.
+create table if not exists notificacoes_aparelhos (
+  id             bigint generated always as identity primary key,
+  utilizador_id  bigint not null references utilizadores(id) on delete cascade,
+  sessao_id      bigint references sessoes(id) on delete set null,
+  endpoint       text not null unique,
+  p256dh         text not null,
+  auth           text not null,
+  -- "iPhone · Safari", como nas sessões (`lib/estudio/aparelho.ts`).
+  aparelho       text,
+  criada_em      timestamptz not null default now()
+);
+
+-- Um dia por linha, para a notificação da manhã sair uma vez só. A Vercel pode
+-- chamar a tarefa agendada mais de uma vez; a rota faz `insert … on conflict do
+-- nothing` e só envia se a linha entrou. O `quantas` é para se ver, depois, a
+-- quantos aparelhos chegou.
+create table if not exists notificacoes_envios (
+  dia         date primary key,
+  enviado_em  timestamptz not null default now(),
+  quantas     integer not null default 0
+);

@@ -2,6 +2,7 @@
 import { consulta, consultaUma } from "@/lib/estudio/db";
 import { vencimentosAte } from "@/lib/estudio/tipos";
 import type {
+  AparelhoComAvisos,
   Cliente,
   Cobranca,
   ComoEntrou,
@@ -20,6 +21,7 @@ import type {
   ProjetoLeve,
   Recebimento,
   Receita,
+  Recorrente,
   Reparticao,
   SaldoDaConta,
   SaldoDoBanco,
@@ -973,21 +975,9 @@ export async function tarefasPendentesDe(
   };
 }
 
-export type Recorrente = {
-  chave: string;
-  /** O id da receita ou do gasto — o que o botão de marcar manda à ação. */
-  id: number;
-  lado: "entra" | "sai";
-  descricao: string;
-  contexto: string | null;
-  valor: number;
-  /** A data de referência: o dia em que se pagou, ou o dia em que começou. */
-  base: string;
-  periodicidade: Periodicidade;
-  /** Os vencimentos que já se deram como pagos: os `recebimentos` de uma
-   *  receita, ou os gastos com `origem_id` de uma despesa. */
-  pagos: string[];
-};
+/* O tipo vive em `tipos.ts`, ao lado do `aindaEsteMes()` que o consome; fica
+   reexportado aqui para quem o ia buscar a este ficheiro. */
+export type { Recorrente } from "@/lib/estudio/tipos";
 
 /**
  * Tudo o que se repete, dos dois lados, em bruto — com o que já foi marcado.
@@ -1439,5 +1429,43 @@ export async function listarLevantamentos(): Promise<Levantamento[]> {
     valor: Number(l.valor),
     data: l.data,
     notas: l.notas,
+  }));
+}
+
+/* --------------------------------------------------------------------------
+   As notificações
+   -------------------------------------------------------------------------- */
+
+/**
+ * Os aparelhos com as notificações ligadas, de toda a gente. A rota da manhã
+ * envia a todos; a página Sessões mostra-os com o nome de quem os ativou.
+ */
+export async function listarAparelhosComAvisos(): Promise<AparelhoComAvisos[]> {
+  const linhas = await consulta<{
+    id: string;
+    endpoint: string;
+    p256dh: string;
+    auth: string;
+    aparelho: string | null;
+    utilizador_id: string;
+    nome: string;
+    criada_em: Date;
+  }>(
+    `select a.id, a.endpoint, a.p256dh, a.auth, a.aparelho, a.utilizador_id,
+            u.nome, a.criada_em
+       from notificacoes_aparelhos a
+       join utilizadores u on u.id = a.utilizador_id
+      order by u.nome, a.criada_em`,
+  );
+
+  return linhas.map((l) => ({
+    id: Number(l.id),
+    endpoint: l.endpoint,
+    p256dh: l.p256dh,
+    auth: l.auth,
+    aparelho: l.aparelho,
+    utilizadorId: Number(l.utilizador_id),
+    nome: l.nome,
+    criadaEm: l.criada_em.toISOString(),
   }));
 }

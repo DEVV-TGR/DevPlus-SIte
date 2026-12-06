@@ -107,6 +107,15 @@ jobs:
           verificar /estudio                         307
           verificar /estudio/entrar                  200
 
+          # A app instalável e as notificações (ver "As notificações" no
+          # docs/07). O manifesto e o service worker são públicos — o browser
+          # pede-os sem cookies. A rota da manhã, sem `CRON_SECRET` (que aqui
+          # não há), tem de recusar: um 200 queria dizer que qualquer pessoa
+          # dispara notificações.
+          verificar /estudio/manifest.webmanifest    200
+          verificar /estudio-sw.js                   200
+          verificar /api/estudio/notificacoes/diaria 401
+
           # O mesmo com os filtros dos gráficos. O `await searchParams` do
           # resumo tem de continuar **depois** do `requerSessao()`: se alguém o
           # puser à frente, esta linha passa de 307 a 500. O segundo endereço é

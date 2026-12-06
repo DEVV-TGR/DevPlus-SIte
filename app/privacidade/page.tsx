@@ -51,7 +51,7 @@ const sections: [string, React.ReactNode][] = [
   ],
   [
     "Se tentares entrar na nossa ferramenta interna",
-    "A ferramenta onde gerimos esse registo só abre a quem está numa lista nossa, e entra-se com uma conta do GitHub. Por segurança, anotamos cada entrada e cada tentativa recusada: o nome da conta do GitHub, o dia e a hora, e o tipo de aparelho e de browser (por exemplo, \u201ciPhone · Safari\u201d). Não guardamos o endereço IP. Estas anotações apagam-se ao fim de um ano.",
+    "A ferramenta onde gerimos esse registo só abre a quem está numa lista nossa, e entra-se com uma conta do GitHub. Por segurança, anotamos cada entrada e cada tentativa recusada: o nome da conta do GitHub, o dia e a hora, e o tipo de aparelho e de browser (por exemplo, \u201ciPhone · Safari\u201d). Não guardamos o endereço IP. Estas anotações apagam-se ao fim de um ano. Quem liga as notificações da ferramenta num aparelho fica com esse aparelho registado: o endereço de entrega que o próprio browser nos dá, o tipo de aparelho e a conta que o ligou. Desligar as notificações, ou terminar a sessão desse aparelho, apaga-o.",
   ],
   [
     "Conservação",
@@ -109,7 +109,7 @@ export default function PrivacidadePage() {
               </div>
             ))}
             <p className="border-t border-border pt-6 text-sm text-muted">
-              Última atualização: 14 de outubro de 2026.
+              Última atualização: 6 de dezembro de 2026.
             </p>
           </div>
           </div>

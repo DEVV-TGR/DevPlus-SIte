@@ -2,11 +2,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { consulta, consultaUma } from "@/lib/estudio/db";
 import { listarRepos } from "@/lib/estudio/repos";
+import { aparelhoDe } from "@/lib/estudio/aparelho";
 import { anotar } from "@/lib/estudio/entradas";
+import { listarAparelhosComAvisos } from "@/lib/estudio/dados";
+import { enviarAviso, notificacoesConfiguradas } from "@/lib/estudio/notificacoes";
 import { COOKIE, idDaSessaoAtual, requerSessao } from "@/lib/estudio/sessao";
 import { hojeEmLisboa } from "@/lib/estudio/tipos";
 import {
@@ -22,6 +25,7 @@ import {
   validarReceita,
   validarSaldoDoBanco,
   validarSocio,
+  validarSubscricao,
   validarValorCombinado,
   type ErrosDivisao,
 } from "@/lib/estudio/validacao";
@@ -1128,6 +1132,11 @@ export async function terminarSessao(form: FormData): Promise<void> {
 
   const deste = await idDaSessaoAtual();
 
+  /* Antes de apagar a sessão: com ela apagada, o `set null` deixava os avisos
+     sem dono de sessão e o telemóvel perdido continuava a receber os
+     pagamentos. Terminar a sessão de um aparelho é cortá-lo de tudo. */
+  await consulta(`delete from notificacoes_aparelhos where sessao_id = $1`, [id]);
+
   const linha = await consultaUma<{
     github_login: string;
     utilizador_id: string;
@@ -1374,4 +1383,94 @@ export async function registarSaldoDoBanco(
 
   revalidatePath("/estudio/financas", "layout");
   return { ok: true };
+}
+
+/* --------------------------------------------------------------------------
+   As notificações
+
+   Ligar e desligar as notificações da manhã num aparelho. Ver "As
+   notificações" no docs/07.
+   -------------------------------------------------------------------------- */
+
+export type EstadoNotificacoes = { ok: boolean; erro?: string };
+
+/**
+ * Guarda a subscrição deste aparelho. Ativar duas vezes no mesmo browser
+ * atualiza a linha (pelo `endpoint`) em vez de criar outra, e passa-a para quem
+ * está agora com a sessão aberta.
+ */
+export async function ativarNotificacoes(
+  subscricao: unknown,
+): Promise<EstadoNotificacoes> {
+  const utilizador = await requerSessao();
+
+  const valida = validarSubscricao(subscricao);
+  if (!valida) {
+    return { ok: false, erro: "Este aparelho mandou uma subscrição que não se percebe." };
+  }
+
+  const sessaoId = await idDaSessaoAtual();
+  const aparelho = aparelhoDe((await headers()).get("user-agent"));
+
+  await consulta(
+    `insert into notificacoes_aparelhos
+            (utilizador_id, sessao_id, endpoint, p256dh, auth, aparelho)
+     values ($1, $2, $3, $4, $5, $6)
+     on conflict (endpoint) do update
+        set utilizador_id = excluded.utilizador_id,
+            sessao_id     = excluded.sessao_id,
+            p256dh        = excluded.p256dh,
+            auth          = excluded.auth,
+            aparelho      = excluded.aparelho`,
+    [utilizador.id, sessaoId, valida.endpoint, valida.p256dh, valida.auth, aparelho],
+  );
+
+  revalidatePath("/estudio/sessoes");
+  return { ok: true };
+}
+
+/** Desliga as notificações de um aparelho, pelo `endpoint` que o browser dá. */
+export async function desativarNotificacoes(endpoint: string): Promise<void> {
+  await requerSessao();
+  if (typeof endpoint !== "string" || endpoint.length > 1000) return;
+
+  await consulta(`delete from notificacoes_aparelhos where endpoint = $1`, [endpoint]);
+  revalidatePath("/estudio/sessoes");
+}
+
+/**
+ * Uma notificação de teste, só para os aparelhos de quem carregou — para ver
+ * que chega sem esperar pela manhã seguinte. Um aparelho que já não existe
+ * apaga-se, como na rota da manhã.
+ */
+export async function enviarNotificacaoDeTeste(): Promise<EstadoNotificacoes> {
+  const utilizador = await requerSessao();
+
+  if (!notificacoesConfiguradas()) {
+    return { ok: false, erro: "As notificações ainda não estão configuradas." };
+  }
+
+  const meus = (await listarAparelhosComAvisos()).filter(
+    (a) => a.utilizadorId === utilizador.id,
+  );
+  if (meus.length === 0) {
+    return { ok: false, erro: "Não tens nenhum aparelho com as notificações ligadas." };
+  }
+
+  const { enviadas, mortos } = await enviarAviso(meus, {
+    titulo: "Notificações ligadas",
+    corpo: "É assim que o Estúdio te avisa dos pagamentos, todas as manhãs.",
+  });
+
+  if (mortos.length > 0) {
+    await consulta(
+      `delete from notificacoes_aparelhos where endpoint = any($1::text[])`,
+      [mortos],
+    );
+    revalidatePath("/estudio/sessoes");
+  }
+
+  return enviadas > 0
+    ? { ok: true }
+    : { ok: false, erro: "Não deu para enviar. Desativa e volta a ativar neste aparelho." };
 }

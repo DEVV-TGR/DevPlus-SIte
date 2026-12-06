@@ -1,12 +1,15 @@
 /** docs: docs/07-estudio.md */
 import { Bloco, TopoDoBloco, Selo, Vazio } from "@/components/estudio/Bloco";
+import { NotificacoesNesteAparelho } from "@/components/estudio/NotificacoesNesteAparelho";
 import { TerminarSessao } from "@/components/estudio/TerminarSessao";
 import { TituloDaPagina } from "@/components/estudio/TituloDaPagina";
 import {
+  listarAparelhosComAvisos,
   listarHistoricoDaPorta,
   listarUtilizadores,
   sessoesAbertas,
 } from "@/lib/estudio/dados";
+import { notificacoesConfiguradas } from "@/lib/estudio/notificacoes";
 import { idDaSessaoAtual, requerSessao } from "@/lib/estudio/sessao";
 import {
   chaveDoDia,
@@ -31,13 +34,20 @@ import { cn } from "@/lib/utils";
 /* O histórico e a hora a que foi lido, que é o "agora" do "Hoje" e do "Ontem".
    Fora do componente, que não deve ler o relógio. */
 async function lerSessoes() {
-  const [entradas, abertas, pessoas, deste] = await Promise.all([
+  const [entradas, abertas, pessoas, deste, comAvisos] = await Promise.all([
     listarHistoricoDaPorta(),
     sessoesAbertas(),
     listarUtilizadores(),
     idDaSessaoAtual(),
+    /* Falha sozinha, como o histórico da porta no resumo: a tabela nasceu a
+       2026-12-06, e uma base sem esse ajuste não pode deitar abaixo a página.
+       `null` quer dizer "não deu", e o cartão di-lo. */
+    listarAparelhosComAvisos().catch((erro: unknown) => {
+      console.error("[estudio] não deu para ler os aparelhos com notificações:", erro);
+      return null;
+    }),
   ]);
-  return { entradas, abertas, pessoas, deste, agora: Date.now() };
+  return { entradas, abertas, pessoas, deste, comAvisos, agora: Date.now() };
 }
 
 function porDia(entradas: EntradaNaPorta[], agora: number) {
@@ -53,7 +63,8 @@ function porDia(entradas: EntradaNaPorta[], agora: number) {
 
 export default async function Sessoes() {
   const utilizador = await requerSessao();
-  const { entradas, abertas, pessoas, deste, agora } = await lerSessoes();
+  const { entradas, abertas, pessoas, deste, comAvisos, agora } =
+    await lerSessoes();
 
   /* A última vez que cada pessoa entrou. Só as entradas contam — um "saiu" não
      é a última vez que se esteve cá. */
@@ -71,6 +82,54 @@ export default async function Sessoes() {
         titulo="Sessões"
         frase="Quem entrou no Estúdio, a que horas e de que aparelho. O aparelho é o que o próprio browser diz que é; se aparecer um que não reconheces, termina-lhe a sessão e avisa os outros."
       />
+
+      {/* As notificações da manhã. Vivem aqui porque são de um aparelho, e
+          esta é a página dos aparelhos. Ver "As notificações" no docs/07. */}
+      <Bloco aria-labelledby="notificacoes">
+        <TopoDoBloco
+          id="notificacoes"
+          icone="sino"
+          titulo="Notificações neste aparelho"
+          sub="Todas as manhãs, os pagamentos que vencem hoje ou estão em atraso: o que há para receber e o que há para pagar. Cada um liga no seu telemóvel."
+        />
+        <NotificacoesNesteAparelho
+          chavePublica={
+            notificacoesConfiguradas()
+              ? (process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null)
+              : null
+          }
+        />
+        {comAvisos === null ? (
+          <Vazio>Não deu para ler os aparelhos com notificações agora.</Vazio>
+        ) : comAvisos.length === 0 ? (
+          <Vazio>
+            Ninguém ligou ainda as notificações. Abre o Estúdio no telemóvel e
+            carrega em Ativar.
+          </Vazio>
+        ) : (
+          <ul className="divide-y divide-border border-y border-border">
+            {comAvisos.map((a) => (
+              <li key={a.id} className="flex items-center gap-3 py-3">
+                <span
+                  aria-hidden
+                  className="grid size-8 flex-none place-items-center rounded-full border border-border-strong bg-surface-2 text-[0.6875rem] font-medium"
+                >
+                  {iniciais(a.nome)}
+                </span>
+                <span className="min-w-0 flex-1 text-sm">
+                  <span className="font-medium">{a.nome}</span>
+                  {a.utilizadorId === utilizador.id ? (
+                    <span className="text-muted"> (tu)</span>
+                  ) : null}
+                  <span className="block truncate text-xs text-muted">
+                    {a.aparelho ?? "aparelho não anotado"}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Bloco>
 
       {/* Os aparelhos que entram agora sem passar pelo GitHub — o que se
           procura quando se perdeu o telemóvel ou se entrou num computador

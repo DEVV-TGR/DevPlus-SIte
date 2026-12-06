@@ -47,6 +47,7 @@ Se um doc e o código discordarem, é um bug, não uma questão de gosto.
 | `lib/projects.ts`, `components/ui/ProjectCard.tsx`, `components/ProjectsMarquee.tsx`, `public/capas/`     | 06                       |
 | `app/estudio/`, `app/api/estudio/`, `lib/estudio/`, `components/estudio/`, `components/CascaDoSite.tsx` | 07                       |
 | `scripts/estudio-migrar.mjs`                                                                              | 07                       |
+| `public/estudio-sw.js`, `public/estudio/` (a app instalável do Estúdio)                                   | 07                       |
 | `components/atelier/`, `public/atelier/`                                                                  | 10                       |
 | `vercel.json`                                                                                             | 07                       |
 

@@ -40,6 +40,7 @@ import {
 import { requerSessao } from "@/lib/estudio/sessao";
 import {
   agruparPorEstado,
+  aindaEsteMes as calcularAindaEsteMes,
   emAtraso,
   formatarData,
   formatarDiaCurto,
@@ -52,10 +53,7 @@ import {
   nomeDoDia,
   PERIODO_ESCRITO,
   primeiroNome,
-  proximaOcorrencia,
   ROTULO_DA_ENTRADA,
-  ROTULO_RECEITA,
-  vencimentosDoMes,
 } from "@/lib/estudio/tipos";
 import { cn } from "@/lib/utils";
 
@@ -137,73 +135,11 @@ export default async function Resumo({
   ]);
   const agora = agoraMesmo();
 
-  /* O que falta marcar antes de o mês acabar, dos dois lados na mesma lista: o
-     que há para pagar e o que há para receber. Os lados contam de maneira
-     diferente, e de propósito:
-
-     - uma **despesa** fica enquanto ninguém a der como paga, mesmo que o dia já
-       tenha passado — o `vencimentosDoMes()` dá o mês todo;
-     - uma **receita** aparece de duas maneiras: a próxima, enquanto não chegou
-       o dia (`proximaOcorrencia()`), e as que já venceram e ninguém deu como
-       recebidas (as `cobrancas`). Até 2026-10-15 as vencidas viviam no "por
-       cobrar"; o Tomás pediu esse cartão só com os projetos, e tudo o que se
-       repete passou a estar aqui, num sítio só. **No próprio dia do
-       vencimento as duas dão a mesma data** — o `proximaOcorrencia()` conta
-       de hoje para a frente e as cobranças até hoje —, e aparecia duas vezes.
-       Fica a recorrente, que diz o projeto e o cliente; a cobrança desse dia
-       sai.
-
-     O que já foi marcado (os `pagos` de `recorrentes()`) sai. */
-  const aindaEsteMes: {
-    chave: string;
-    quando: string;
-    lado: "entra" | "sai";
-    id: number;
-    descricao: string;
-    contexto: string | null;
-    valor: number;
-  }[] = [
-    ...repetem.flatMap((r) => {
-      const pagos = new Set(r.pagos);
-      const datas =
-        r.lado === "sai"
-          ? vencimentosDoMes(r.base, r.periodicidade, hoje)
-          : [proximaOcorrencia(r.base, r.periodicidade, hoje)].filter(
-              (d): d is string => d !== null,
-            );
-
-      return datas
-        .filter((quando) => !pagos.has(quando))
-        .map((quando) => ({
-          chave: `${r.chave}-${quando}`,
-          quando,
-          lado: r.lado,
-          id: r.id,
-          descricao: r.descricao,
-          contexto: r.contexto,
-          valor: r.valor,
-        }));
-    }),
-    ...cobrancas
-      .filter(
-        (c) =>
-          !repetem.some(
-            (r) =>
-              r.lado === "entra" &&
-              r.id === c.receitaId &&
-              proximaOcorrencia(r.base, r.periodicidade, hoje) === c.vencimento,
-          ),
-      )
-      .map((c) => ({
-      chave: `cobranca-${c.receitaId}-${c.vencimento}`,
-      quando: c.vencimento,
-      lado: "entra" as const,
-      id: c.receitaId,
-      descricao: ROTULO_RECEITA[c.tipo],
-      contexto: c.clienteNome ?? c.projetoNome,
-      valor: c.valor,
-    })),
-  ].sort((a, b) => a.quando.localeCompare(b.quando));
+  /* O que falta marcar antes de o mês acabar, dos dois lados. A regra de cada
+     lado está no `aindaEsteMes()` de `lib/estudio/tipos.ts` — vive lá e não
+     aqui porque a notificação da manhã usa a mesma lista, e as duas não podem
+     discordar. */
+  const aindaEsteMes = calcularAindaEsteMes(repetem, cobrancas, hoje);
 
   /* Sem `.slice()`: cortar aos seis escondia metade do que está aberto, e a
      lista existe precisamente para se ver o todo. Quem a torna legível é o
