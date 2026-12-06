@@ -54,13 +54,15 @@ que a 390px é um alvo que já se erra. Antes de passar de cinco, vê o desenho.
 {
   title: "Painel de Gestão",     // curto, em português, sem jargão inglês
   blurb: "…",                     // 2 frases: o que é + o que o cliente ganha
-  items: ["Backoffice", "Base de dados", "Agendamento"],  // exatamente 3
+  items: ["Preços e produtos", "Fotografias", "Agendamento"],  // exatamente 3
 }
 ```
 
 - **`title`** em português. Evita "digital signage", "CMS headless" como título —
-  o cliente-alvo é um restaurante ou um stand, não uma agência. (Dentro dos
-  `items` o termo técnico já passa.)
+  o cliente-alvo é quem tem um negócio, não uma agência.
+- **`items`** também em português corrente, a dizer o benefício: "Pronto para o
+  Google" e não "SEO", "Rápido a abrir" e não "Next.js". Desde dezembro de 2026
+  o jargão saiu das etiquetas (ver `docs/01`, "Para quem escrevemos").
 - **`blurb`**: a primeira frase diz o que é, a segunda diz o que o cliente ganha.
   A segunda frase é a que vende. Compara: "Mudas o preço num sítio e muda em todo
   o lado" contra "solução centralizada de gestão de conteúdos".
@@ -116,6 +118,10 @@ Estiveram escritos à mão dentro de `app/servicos/page.tsx` até a página inic
 passar a mostrá-los também. Saíram de lá nessa altura: duas cópias da mesma
 lista divergem ao segundo mês, e a que fica desatualizada é sempre a que o
 cliente lê primeiro.
+
+**Os pontos dizem-se sem jargão** — "Textos + design", "Painel de gestão
+opcional", "Estatísticas de vendas" — porque é aqui que o cliente está a
+decidir, e "CMS" ou "Analytics" não lhe dizem nada.
 
 **Não levam preços, e isso é deliberado.** O valor sai de uma proposta, depois
 de se perceber o âmbito — é um compromisso comercial e não copy, pela mesma
@@ -181,7 +187,10 @@ tamanho da home, títulos de cartões a 24px. Sem escalas próprias por página.
 **Compromisso comercial confirmado pela equipa:** a DevPlus faz uma **demo
 grátis** de qualquer serviço, **só da parte visual**. As funcionalidades
 discutem-se depois e fazem-se à medida. O próprio atalho "Pedir demo grátis"
-diz exatamente isto, por baixo do nome, e não se promete mais em lado nenhum. **Não há "orçamento grátis"** — foi considerado e não escolhido.
+diz exatamente isto, por baixo do nome, e não se promete mais em lado nenhum.
+Desde dezembro de 2026 aparece também no subtítulo do convite do rodapé
+(`components/Fecho.tsx`), com as mesmas palavras: "uma demo grátis da parte
+visual". **Não há "orçamento grátis"** — foi considerado e não escolhido.
 
 Os atalhos do formulário (`GRUPOS_INTERESSE` em `lib/contacto.ts`) são a
 demo, os seis serviços de `lib/services.ts` e os três pacotes de

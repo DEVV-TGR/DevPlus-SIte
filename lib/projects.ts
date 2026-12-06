@@ -99,13 +99,13 @@ const catalogo: Project[] = [
     imageAlt:
       "Página inicial da Confeitaria Damira, com o título «Histórias com sabor.» e um boneco de gengibre pendurado na árvore de Natal.",
     summary:
-      "Uma loja online feita à medida da casa, com um back-office onde a gerente controla tudo, do produto ao pedido.",
+      "Uma loja online feita à medida da casa, com um painel de gestão onde a gerente controla tudo, do produto ao pedido.",
     services: ["Web Design", "Desenvolvimento", "Painel de Gestão", "Motion & Interação"],
     accent: "primary",
     overview:
       "A Confeitaria Damira, em Ermesinde, junta pastelaria, padaria e cozinha desde 1996. Precisava de receber encomendas online sem perder o fio no balcão, com um site que parecesse a casa e não uma loja qualquer, e que respeitasse as regras da cozinha: mínimos, horários, prazos e dias sem encomenda.",
     contribution:
-      "Desenhámos e desenvolvemos a loja online à medida da casa, com a identidade, as fotografias e as escolhas da equipa da Damira, afinadas ecrã a ecrã até cada botão fazer o que a casa queria. O cliente encomenda do catálogo, escolhe as opções de cada produto (a decoração das bolachas, o recheio das cookies, o tamanho do chocolate) e escolhe levantar na loja, com dia e hora marcados, e pagar no balcão, ou receber em casa, por orçamento e transferência. Cada passo chega-lhe por email. Do lado da casa, o balcão vê os pedidos do dia, responde com preço e imprime o talão de cada um; e a gerente controla tudo num back-office só: produtos, preços, fotografias, as opções do bolo, horários, pedidos e a pausa da loja quando a cozinha está cheia. O site fala português e inglês."
+      "Desenhámos e desenvolvemos a loja online à medida da casa, com a identidade, as fotografias e as escolhas da equipa da Damira, afinadas ecrã a ecrã até cada botão fazer o que a casa queria. O cliente encomenda do catálogo, escolhe as opções de cada produto (a decoração das bolachas, o recheio das cookies, o tamanho do chocolate) e escolhe levantar na loja, com dia e hora marcados, e pagar no balcão, ou receber em casa, por orçamento e transferência. Cada passo chega-lhe por email. Do lado da casa, o balcão vê os pedidos do dia, responde com preço e imprime o talão de cada um; e a gerente controla tudo num só painel de gestão: produtos, preços, fotografias, as opções do bolo, horários, pedidos e a pausa da loja quando a cozinha está cheia. O site fala português e inglês."
   },
   {
     slug: "taskuinha-do-pirata",
@@ -129,9 +129,9 @@ const catalogo: Project[] = [
     ],
     accent: "accent",
     overview:
-      "A Taskuinha do Pirata é uma taberna à beira-mar em Vila Chã, decorada de alto a baixo: barris na fachada a soletrar o nome, tecto de tábuas turquesa com um mural de nau em tempestade e um esqueleto pirata sentado à porta. O pedido do dono foi só um, e não era sobre design — o site não podia parecer uma coisa à parte do restaurante. Quem entrasse tinha de sentir que já estava dentro da casa. E como a porta dá para o Caminho de Santiago, metade de quem chega no Verão não fala português.",
+      "A Taskuinha do Pirata é uma taberna à beira-mar em Vila Chã, decorada de alto a baixo: barris na fachada a soletrar o nome, teto de tábuas turquesa com um mural de nau em tempestade e um esqueleto pirata sentado à porta. O pedido do dono foi só um, e não era sobre design — o site não podia parecer uma coisa à parte do restaurante. Quem entrasse tinha de sentir que já estava dentro da casa. E como a porta dá para o Caminho de Santiago, metade de quem chega no verão não fala português.",
     contribution:
-      "Desenhámos e desenvolvemos o site de raiz, com a casa real como referência: madeira, pergaminho e letra de tabuleta, num tema nocturno único, com fotografias do espaço por trás de cada secção. A ementa completa vive numa página só, e o site inteiro fala quatro línguas — português, inglês, francês e espanhol — cada uma com o seu endereço, para se poder enviar a um amigo. Do mesmo desenho saiu a ementa impressa, pronta a entregar na gráfica. Criámos também o painel de gestão, onde a casa muda pratos, preços e horário sem nos ligar.",
+      "Desenhámos e desenvolvemos o site com a casa real como referência: madeira, pergaminho e letra de tabuleta, num tema noturno único, com fotografias do espaço por trás de cada secção. A ementa completa vive numa página só, e o site inteiro fala quatro línguas — português, inglês, francês e espanhol — cada uma com o seu endereço, para se poder enviar a um amigo. Do mesmo desenho saiu a ementa impressa, pronta a entregar na gráfica. Criámos também o painel de gestão, onde a casa muda pratos, preços e horário sem nos ligar.",
   },
   {
     slug: "imperio-auto-concept",
@@ -152,7 +152,7 @@ const catalogo: Project[] = [
     overview:
       "O Império Auto Concept vende automóveis e queria deixar de depender dos portais de classificados para mostrar o stock. O desafio era ter um site próprio, onde cada viatura tem a sua página, e que a equipa conseguisse manter atualizado sem nos ligar de cada vez que entra ou sai um carro.",
     contribution:
-      "Desenhámos e desenvolvemos o site de raiz, com base de dados própria: cada viatura tem a sua página, e quem chega filtra o stock por marca, modelo e combustível sem sair da página inicial. O painel de gestão deixa a equipa publicar novos anúncios, editar os que já existem, gerir as fotografias de cada viatura e marcar o que já foi vendido — tudo sem tocar em código.",
+      "Desenhámos e desenvolvemos o site com base de dados própria: cada viatura tem a sua página, e quem chega filtra o stock por marca, modelo e combustível sem sair da página inicial. O painel de gestão deixa a equipa publicar novos anúncios, editar os que já existem, gerir as fotografias de cada viatura e marcar o que já foi vendido — tudo sem tocar em código.",
   },
   {
     slug: "jsk",
@@ -280,7 +280,7 @@ export const notasDoCaso: Record<string, { preciso: string[]; feito: string[] }>
       "Loja online à medida, em português e inglês.",
       "Pagamento na loja ou por transferência, e emails a cada passo.",
       "Balcão com pedidos do dia e talão impresso.",
-      "Back-office onde a gerente controla tudo.",
+      "Painel de gestão onde a gerente controla tudo.",
     ],
   },
 };
@@ -423,7 +423,7 @@ export const lojaDoCaso: Record<string, Peca[]> = {
       imagem: { src: "/projetos/damira/caso-balcao-20261203.webp", width: 1200, height: 900 },
     },
     {
-      titulo: "O back-office da gerente",
+      titulo: "O painel da gerente",
       texto: "Produtos, preços, fotografias, opções do bolo, horários e pedidos, tudo gerido por ela.",
       tipo: "captura",
       imagem: { src: "/projetos/damira/caso-gerente-20261203.webp", width: 1200, height: 900 },

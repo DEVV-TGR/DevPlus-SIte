@@ -61,7 +61,7 @@ const faqs: [string, string][] = [
   ],
   [
     "Trabalham com clientes fora de Portugal?",
-    "Sim. Trabalhamos à distância todos os dias, em português ou em inglês. Nunca foi problema.",
+    "Sim. Trabalhamos à distância todos os dias, em português ou em inglês. Nunca foi um problema.",
   ],
   [
     "O site vai ser mesmo meu?",
@@ -108,7 +108,7 @@ export default function ServicosPage() {
         <Container>
           <Reveal>
             <h2 className="interior-heading max-w-[18ch] font-display font-titulo">
-              Como um projeto <em>corre.</em>
+              Como corre <em>um projeto.</em>
             </h2>
             <p className="mt-3 max-w-[52ch] text-muted">
               Quatro passos, sempre os mesmos. Sabes onde estás em cada momento.
@@ -161,7 +161,7 @@ export default function ServicosPage() {
               href="/contacto"
               className="text-ink underline-offset-4 hover:underline"
             >
-              Diz-nos o que tens em mente
+              Explica-nos o que precisas
             </Link>{" "}
             — fazemos à tua medida.
           </p>

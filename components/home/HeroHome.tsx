@@ -107,12 +107,13 @@ export function HeroHome() {
               <span data-hero-line>ao teu negócio.</span>
             </h1>
             <p className="home-hero-intro">
-              Da primeira ideia ao site no ar. Criamos sites, menus digitais e
-              ferramentas que te dão mais tempo para o teu negócio.
+              Criamos sites, lojas online e ferramentas para o teu negócio. E
+              damos-te um painel para mudares preços, fotos e textos sem ligar a
+              ninguém.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button href="#trabalho">
-                Explorar o trabalho <span aria-hidden>↗</span>
+                Ver o trabalho <span aria-hidden>↗</span>
               </Button>
               <Button href="/contacto" variant="outline">
                 Falar connosco
@@ -143,7 +144,7 @@ export function HeroHome() {
         <div className="home-hero-bottom">
           <p>
             Websites <span aria-hidden>/</span> Lojas online{" "}
-            <span aria-hidden>/</span> Menus digitais
+            <span aria-hidden>/</span> Painéis de gestão
           </p>
           <Link
             href="#trabalho"

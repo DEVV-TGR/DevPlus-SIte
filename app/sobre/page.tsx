@@ -15,17 +15,17 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   path: "/sobre",
   title: "Sobre",
-  description: `A ${site.name} é um estúdio pequeno de web design e desenvolvimento. Poucos projetos de cada vez, para dar a cada um a atenção que precisa.`,
+  description: `A ${site.name} é um estúdio pequeno de web design e desenvolvimento. Poucos projetos de cada vez, para dar a cada um a atenção de que precisa.`,
 });
 
 const values: [string, string][] = [
   [
     "Detalhe",
-    "Ninguém repara num espaçamento certo. Repara-se sempre num errado. É aí que se vê se alguém teve cuidado.",
+    "Um botão que não responde ou um preço desatualizado afastam o cliente. Cuidamos dos pormenores para que ele nunca tropece em nenhum.",
   ],
   [
     "Rapidez",
-    "Um site que demora a abrir perde o cliente antes de lhe mostrar seja o que for. Rapidez não é um extra que se pede.",
+    "Um site que demora a abrir perde o cliente antes de lhe mostrar seja o que for. Por isso, cada site que fazemos abre depressa.",
   ],
 ];
 
@@ -35,11 +35,11 @@ const values: [string, string][] = [
 const differentiators: [string, string][] = [
   [
     "O site fica nas tuas mãos",
-    "Damos-te um painel feito à tua medida. Mudas preços, fotos e textos à hora que te der jeito, sem ligar a ninguém.",
+    "Damos-te um painel feito para o teu dia a dia. Atualizas o site à hora que te der jeito, sem esperar por nós.",
   ],
   [
     "Falas sempre com quem faz",
-    "Aceitamos poucos projetos de cada vez. Quem te atende é quem desenha e quem escreve o código.",
+    "Não há gestores de conta pelo meio. Quem te atende é quem desenha e quem escreve o código.",
   ],
   [
     "Não desaparecemos no lançamento",
@@ -54,7 +54,7 @@ const beliefs: [string, string][] = [
   ],
   [
     "Menos, mas melhor",
-    "Aceitamos poucos projetos ao mesmo tempo. É a única maneira de dar a cada um a atenção que precisa.",
+    "Aceitamos poucos projetos ao mesmo tempo. É a única maneira de dar a cada um a atenção de que precisa.",
   ],
   [
     "Feito para durar",
@@ -63,9 +63,9 @@ const beliefs: [string, string][] = [
 ];
 
 const prose = [
-  "Somos um estúdio pequeno de web design e desenvolvimento. Trabalhamos sobretudo com negócios que já fazem bem aquilo que fazem e só precisam que a internet o mostre — restaurantes, stands, empresas de serviços.",
-  "Quem fala contigo é quem desenha e quem escreve o código. Não há intermediários pelo meio nem modelos prontos a preencher.",
-  "E não te deixamos sozinho quando o site fica no ar: o alojamento e o suporte ficam connosco. Se alguma coisa falhar, não tens de andar à procura de quem resolve.",
+  "Somos um estúdio pequeno de web design e desenvolvimento. Trabalhamos com negócios de todo o tipo, que já fazem bem aquilo que fazem e só precisam que a internet o mostre. De uma confeitaria a um stand automóvel.",
+  "Cada site começa numa conversa e numa folha em branco. Não há modelos prontos a preencher.",
+  "E não te deixamos sozinho quando o site fica no ar. Continuamos por perto para o que vier a seguir.",
 ];
 const notes = [...values, ...differentiators];
 
@@ -78,7 +78,7 @@ export default function SobrePage() {
         id="sobre-capa"
         ambiente="espelho"
         eyebrow="Sobre"
-        title={<>Estúdio pequeno, projetos poucos, <em>atenção toda.</em></>}
+        title={<>Estúdio pequeno. Poucos projetos. <em>Atenção total.</em></>}
         intro={`A ${site.name} nasceu de uma ideia simples: a maior parte dos sites podia ser bem melhor. Existimos para acrescentar o que lhes falta.`}
       />
       <Curva forma="a" de="var(--verde)" cor="var(--bg-deep)" ground="verde" />

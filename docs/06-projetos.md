@@ -385,6 +385,16 @@ gerente controla tudo**. `status: "concluido"`, o texto no passado e
 | a loja da Damira mudar muito | recolhe outra vez os prints, com data nova no nome |
 | houver foto do talão impresso | substitui `caso-talao-*.webp` e tira a nota acima |
 
+## Revisão dos textos — dezembro de 2026
+
+- O texto visível diz **painel de gestão**, nunca "back-office", também na
+  Damira (resumo, tópicos e cartão "O painel da gerente"), como no resto do site
+  (`docs/01`). As notas acima falam em back-office por ser a palavra do pedido.
+- "de raiz" saiu da Taskuinha e do Império: a fórmula fica só em `/sobre`.
+- A Taskuinha passou ao Acordo Ortográfico, como o resto do site: "teto",
+  "noturno", "verão".
+- Foram correções de palavras, não reescritas: o `updatedAt` não mudou.
+
 ## Projetos ocultos — 19 de outubro
 
 Um projeto pode sair do site **sem sair do catálogo**: `oculto: true` em

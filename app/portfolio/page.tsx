@@ -10,9 +10,6 @@ import Link from "next/link";
 import { PortfolioIndice } from "@/components/paginas/PortfolioIndice";
 import { Carril } from "@/components/paginas/Carril";
 import { InstagramLink } from "@/components/InstagramLink";
-import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/Reveal";
-import { MaterialSurface } from "@/components/atelier/MaterialSurface";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -20,7 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   path: "/portfolio",
   title: "Portfólio",
-  description: `Projetos recentes da ${site.name} — sites, menus digitais e plataformas feitos à medida de cada negócio.`,
+  description: `Projetos recentes da ${site.name}: sites, lojas online e plataformas feitos para cada negócio.`,
 });
 
 /**
@@ -45,8 +42,8 @@ export default function PortfolioPage() {
         id="portfolio-capa"
         ambiente="margens"
         eyebrow="Portfólio"
-        title={<>O trabalho, com <em>nome e ano.</em></>}
-        intro="Restaurantes, um stand, serviços ao domicílio e uma plataforma. Todos começaram da mesma maneira: uma folha em branco e uma conversa."
+        title={<>Projetos reais, de <em>negócios reais.</em></>}
+        intro="Cafés, uma confeitaria, um stand automóvel, serviços ao domicílio. Negócios diferentes, o mesmo ponto de partida: uma conversa."
         contas={[
           { n: String(projects.length).padStart(2, "0"), label: "projetos" },
           { n: String(noAr).padStart(2, "0"), label: "no ar" },
@@ -54,7 +51,7 @@ export default function PortfolioPage() {
       />
       <Curva forma="c" de="var(--bg)" cor="var(--bg-deep)" />
 
-      <Section className="relative isolate capitulo-fundo">
+      <Section className="portfolio-fim relative isolate capitulo-fundo">
         <MaterialGround finish="metal" />
         <Container>
           <h2 className="sr-only">Os projetos</h2>
@@ -113,36 +110,6 @@ export default function PortfolioPage() {
             </Carril>
           </div>
           <InstagramLink className="mt-10 border-b border-border-strong pb-1" />
-        </Container>
-      </Section>
-      <Curva forma="a" de="var(--bg-deep)" cor="var(--bg)" />
-
-      <Section className="relative isolate capitulo-base">
-        <MaterialGround finish="glass" />
-        <Container>
-          {/* O convite ganha vidro verde: é a única placa da página que não
-              é trabalho, e a cor separa-a das capas sem mais um laranja. */}
-          <Reveal>
-            <MaterialSurface finish="forest" padding="none">
-              {/* O padding vive aqui e não no `contentClassName`: o
-                  `padding="none"` do material é CSS sem camada e ganha a
-                  qualquer utilidade do Tailwind (docs/10). */}
-              <div className="flex flex-col gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
-                <div>
-                  <h2 className="t-seccao font-display font-titulo">
-                    O próximo pode ser <em>o teu.</em>
-                  </h2>
-                  <p className="mt-2 max-w-md text-sm text-muted">
-                    Conta-nos o que tens em mente. Não precisas de ter tudo
-                    decidido para nos falares.
-                  </p>
-                </div>
-                <Button href="/contacto" variant="primary" className="shrink-0">
-                  Vamos a isso
-                </Button>
-              </div>
-            </MaterialSurface>
-          </Reveal>
         </Container>
       </Section>
     </>

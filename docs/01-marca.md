@@ -162,21 +162,37 @@ mesa, não como quem manda uma proposta. Personalidade sim, graçola forçada n�
 
 ### Para quem escrevemos
 
-O cliente-alvo é **um negócio local** — um restaurante, um stand, uma empresa de
-serviços. Não é uma agência nem um developer. O jargão técnico ("design system",
-"protótipo navegável", "arquitetura de informação", "headless CMS") só aparece
-nas etiquetas dos `items` em `lib/services.ts` e nas `services` de um projeto.
-**Nunca em texto corrido.**
+**Decidido em dezembro de 2026: a DevPlus faz sites para qualquer tipo de
+negócio.** Não nos apresentamos como estúdio de restaurantes, bares ou stands —
+o cliente-alvo é quem tem um negócio, seja ele qual for. Não é uma agência nem
+um developer.
 
-O bom teste: a frase diz alguma coisa a quem tem um restaurante? "Performance,
-acessibilidade e SEO são o ponto de partida" não diz. "Um site que demora a abrir
-perde o cliente antes de lhe mostrar o que vendes" diz.
+- **Não se enumeram setores** como definição ("restaurantes, stands, empresas de
+  serviços"): uma lista diz a quem não está nela que não é para si. Quando é
+  preciso um exemplo, mostra-se variedade — "de uma confeitaria a um stand
+  automóvel".
+- **Os casos reais continuam a ser casos reais.** A secção do Café Preguiça na
+  home mostra o QR code e o NFC porque é o que lá se fez; não é a definição do
+  estúdio. O serviço de menus fala de "ementa, tabela de preços ou montra".
+- **Nada de jargão** — "design system", "CMS", "SEO", "analytics", "copy",
+  "back-office", "Next.js" — em texto que o cliente lê: nem no corpo, nem nos
+  pacotes, nem nas etiquetas dos serviços. O que lá está diz o benefício
+  ("Pronto para o Google", "Painel de gestão opcional"). O painel chama-se
+  sempre **painel de gestão**. Só as `services` de um projeto, que são os nomes
+  de `lib/services.ts`, ficam como estão.
+
+O bom teste: a frase diz alguma coisa a quem tem um negócio, seja ele um café ou
+uma oficina? "Performance, acessibilidade e SEO são o ponto de partida" não diz.
+"Um site que demora a abrir perde o cliente antes de lhe mostrar o que vendes"
+diz.
 
 ### Começar pela dor, não pela lista
 
 Uma boa frase deste site nomeia um problema que o cliente reconhece e só depois
-apresenta a solução. É por isso que o hero abre com "Já tiveste de ligar a alguém
-só para mudar um preço no site?" e não com a lista do que fazemos.
+apresenta a solução. É por isso que a abertura da home acaba em "um painel para
+mudares preços, fotos e textos **sem ligar a ninguém**" — a dor de depender de
+alguém para mudar o próprio site — e não numa lista do que fazemos. É a frase
+que nos distingue: não a escondas na metadata.
 
 ### Repetições a vigiar
 
@@ -185,9 +201,11 @@ uma destas, procura no repositório quantas vezes já lá está:
 
 | Fórmula                    | Onde pode ficar                              |
 | -------------------------- | -------------------------------------------- |
-| "de raiz" / "sem templates" | uma vez, em `/sobre`                        |
+| "de raiz" / "sem templates" | uma vez, em `/sobre` (como etiqueta, "Design próprio") |
 | "24 a 48 horas úteis"      | `/contacto` e o estado de sucesso do formulário |
-| "Falar connosco"           | **só** o botão fixo da navegação — o do rodapé desapareceu com o fecho novo, e o CTA de lá é "Começar a conversa"; nos CTA dentro das páginas, varia |
+| "o que tens em mente"      | **só** o título do convite do rodapé (`components/Fecho.tsx`) |
+| "à medida"                 | a `tagline` e a `description`; no resto, diz-se de outra maneira |
+| CTA para `/contacto`       | navegação "Vamos conversar", hero "Falar connosco", rodapé "Começar a conversa"; nos CTA dentro das páginas, varia |
 
 ## Metadata
 
@@ -348,6 +366,9 @@ de marca fica aqui:
 - **Um convite, um CTA.** Antes eram dois títulos de convite e dois botões para
   `/contacto` seguidos — o do `home/Fecho` e o do rodapé. Se acrescentares um
   segundo CTA a este bloco, estás a reabrir o defeito.
+- **O subtítulo oferece a demo grátis da parte visual** — o compromisso do
+  `docs/05`, sem prometer mais. É o argumento que nenhuma agência à nossa volta
+  tem, e é aqui que quem chegou ao fim da página decide.
 - **O email e as redes vêm de `lib/site.ts`**, como em todo o lado.
 - **A marca aqui é o símbolo isolado, não o lockup.** O "+" do `Lockup` é sempre
   `--primary` (`docs/03`), e sobre o ground laranja isso deixa de ser um logótipo
@@ -367,6 +388,7 @@ de marca fica aqui:
 | criares uma página nova                          | monta a metadata com `pageMetadata({ path, title, description })` de `lib/seo.ts` — nunca um objeto `metadata` à mão. Ver "Metadata"                 |
 | criares uma página nova                          | acrescenta o caminho ao array de `app/sitemap.ts` — as páginas fixas estão lá à mão; só os casos de estudo saem do array de projetos                 |
 | a `tagline` (e com ela o título do cartão)       | só `lib/site.ts` — o `fullTitle` e o `alt` do `opengraph-image` derivam de lá por `lib/seo.ts`                                                       |
+| para quem escrevemos (qualquer negócio)          | revê `app/sobre/page.tsx`, a `intro` de `app/portfolio/page.tsx`, o rodapé e o `blurb` de "Menus & Ecrãs Digitais" — nenhum enumera setores |
 | quereres apostar em pesquisa local               | é reverter a decisão de "A geografia fica fora do texto visível" — lê-a primeiro; muda o título, a descrição, o corpo e o `areaServed`, ou nenhum   |
 | a `tagline` ou a `description`                   | `lib/site.ts`; confirma o cartão social em `/opengraph-image`                                                                                        |
 | um telefone, ou quem atende                      | `team` em `lib/site.ts` — `/contacto` e o `contactPoint` do JSON-LD saem de lá sozinhos                                                              |
@@ -374,7 +396,7 @@ de marca fica aqui:
 | passar a haver selo oficial do Livro de Reclamações | põe o ficheiro em `public/`, troca o texto pelo selo em `components/Footer.tsx` — descarregado da plataforma, nunca redesenhado                    |
 | a forma de escrever o nome                       | `docs/03` (o lockup) e o `aria-label` em `components/Wordmark.tsx`                                                                                   |
 | o convite do fecho (título, subtítulo ou CTA)    | `components/Fecho.tsx` — é o único convite do site, e a forma dele está no `docs/04`. Se o puseres a dizer o mesmo que outro CTA da página, é o defeito do #73 outra vez |
-| o tom de voz                                     | revê `components/Hero.tsx`, `app/sobre/page.tsx` e os `blurb` em `lib/services.ts`                                                                   |
+| o tom de voz                                     | revê `components/home/HeroHome.tsx`, `app/sobre/page.tsx`, os `blurb` em `lib/services.ts` e os pontos de `lib/packages.ts`                        |
 | a morada, o telefone ou qualquer dado da empresa | `lib/site.ts` **e** `components/JsonLd.tsx` — os dados estruturados dizem ao Google quem é a DevPlus, e uma divergência ali é pior do que a ausência |
 | criares uma zona interna, fechada por login      | mantém-na fora de `app/sitemap.ts` e põe-na no `disallow` de `app/robots.ts` — não é conteúdo, e o que lá está atrás do login são dados de clientes. Ver `docs/07` |
 | o que guardamos sobre clientes no Estúdio        | `app/privacidade/page.tsx` ("Se fores nosso cliente" e "Partilha com terceiros") e sobe a data de "Última atualização" no mesmo PR. Ver `docs/07` |

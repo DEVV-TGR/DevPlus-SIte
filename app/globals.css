@@ -279,6 +279,11 @@ html:has(.home-packages) {
   --curva-fim-acento: var(--curva-quente-acento);
   --curva-fim-ganho: var(--curva-quente-ganho);
 }
+/* O portfólio acaba no índice de projetos, um capítulo fundo: o convite da
+   página saiu para não haver dois seguidos com o do rodapé (docs/04). */
+html:has(.portfolio-fim) {
+  --fim-ground: var(--bg-deep);
+}
 
 /* Escala única do site público — docs/02. */
 :root {

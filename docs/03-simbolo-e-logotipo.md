@@ -157,9 +157,11 @@ separado:
 Sem `strokeLinejoin="round"`: com cantos vivos, arredondar o traço contradiz o
 desenho.
 
-A variante `outline` é o motivo rotativo no fundo do Hero
-(`components/Hero.tsx`), a 6-7% de opacidade e 120s por volta. Aos 45° lê-se
-como "×" — continuidade discreta com a identidade original, de graça.
+A variante `outline` foi o motivo rotativo no fundo do primeiro hero
+(`components/Hero.tsx`), a 6-7% de opacidade e 120s por volta. Esse hero deixou
+de ser usado com a home de outubro e o ficheiro foi apagado em dezembro de 2026;
+o hero de hoje (`components/home/HeroHome.tsx`) usa a variante sólida num disco.
+A `outline` continua disponível no `Logo`.
 
 ## `components/Wordmark.tsx`
 
@@ -192,4 +194,4 @@ nav e no rodapé.
 | a cor do "D"                                  | nada aqui: é `currentColor`, vem de quem chama                                                                                     |
 | o que a nav mostra (logótipo vs nome escrito) | `components/Wordmark.tsx` e o seu `aria-label`                                                                                     |
 | o tamanho do lockup no cartão social          | substitui a arte aprovada em `public/social/` e confirma `/opengraph-image`                                                                      |
-| o motivo de fundo do Hero                     | `components/Hero.tsx` (opacidade, duração, posição)                                                                                |
+| o disco do "+" no hero da home               | `components/home/HeroHome.tsx` e a classe `home-hero-disc` em `app/globals.css`                                                    |

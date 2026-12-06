@@ -15,7 +15,7 @@ export const site = {
   emailFrom: "Site DevPlus <formulario@send.devplus.pt>",
   tagline: "Feito à medida para o teu negócio.",
   description:
-    "Sites, menus digitais e plataformas feitos à medida do teu negócio — com um painel de gestão para mudares preços, fotos e textos sem ligar a ninguém.",
+    "Sites, lojas online e plataformas feitos à medida do teu negócio — com um painel de gestão para mudares preços, fotos e textos sem ligar a ninguém.",
   /** Não há sede nem morada: o estúdio está a começar e trabalha à distância.
    *  A cidade é o único sinal geográfico verdadeiro que temos, e é o que os
    *  dados estruturados dizem — inventar uma morada era pior do que não ter
