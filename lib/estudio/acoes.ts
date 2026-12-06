@@ -8,6 +8,8 @@ import { consulta, consultaUma } from "@/lib/estudio/db";
 import { listarRepos } from "@/lib/estudio/repos";
 import { aparelhoDe } from "@/lib/estudio/aparelho";
 import { anotar } from "@/lib/estudio/entradas";
+import { listarAparelhosComAvisos } from "@/lib/estudio/dados";
+import { enviarAviso, notificacoesConfiguradas } from "@/lib/estudio/notificacoes";
 import { COOKIE, idDaSessaoAtual, requerSessao } from "@/lib/estudio/sessao";
 import { hojeEmLisboa } from "@/lib/estudio/tipos";
 import {
@@ -1434,4 +1436,41 @@ export async function desativarNotificacoes(endpoint: string): Promise<void> {
 
   await consulta(`delete from notificacoes_aparelhos where endpoint = $1`, [endpoint]);
   revalidatePath("/estudio/sessoes");
+}
+
+/**
+ * Uma notificação de teste, só para os aparelhos de quem carregou — para ver
+ * que chega sem esperar pela manhã seguinte. Um aparelho que já não existe
+ * apaga-se, como na rota da manhã.
+ */
+export async function enviarNotificacaoDeTeste(): Promise<EstadoNotificacoes> {
+  const utilizador = await requerSessao();
+
+  if (!notificacoesConfiguradas()) {
+    return { ok: false, erro: "As notificações ainda não estão configuradas." };
+  }
+
+  const meus = (await listarAparelhosComAvisos()).filter(
+    (a) => a.utilizadorId === utilizador.id,
+  );
+  if (meus.length === 0) {
+    return { ok: false, erro: "Não tens nenhum aparelho com as notificações ligadas." };
+  }
+
+  const { enviadas, mortos } = await enviarAviso(meus, {
+    titulo: "Notificações ligadas",
+    corpo: "É assim que o Estúdio te avisa dos pagamentos, todas as manhãs.",
+  });
+
+  if (mortos.length > 0) {
+    await consulta(
+      `delete from notificacoes_aparelhos where endpoint = any($1::text[])`,
+      [mortos],
+    );
+    revalidatePath("/estudio/sessoes");
+  }
+
+  return enviadas > 0
+    ? { ok: true }
+    : { ok: false, erro: "Não deu para enviar. Desativa e volta a ativar neste aparelho." };
 }
