@@ -1204,3 +1204,16 @@ export function textoDoAviso(linhas: LinhaDoMes[], hoje: string): Aviso | null {
     corpo: visiveis.join("\n"),
   };
 }
+
+/** Um aparelho que pediu as notificações, com o nome de quem o ativou. O
+ *  `endpoint` e as chaves só servem para enviar; o ecrã mostra o resto. */
+export type AparelhoComAvisos = {
+  id: number;
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  aparelho: string | null;
+  utilizadorId: number;
+  nome: string;
+  criadaEm: string;
+};

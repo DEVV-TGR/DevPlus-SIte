@@ -519,3 +519,40 @@ export function validarSocio(nome: string): string | undefined {
     return `O nome não pode passar dos ${LIMITES.nome} caracteres.`;
   return undefined;
 }
+
+/* --------------------------------------------------------------------------
+   As notificações
+   -------------------------------------------------------------------------- */
+
+/** O que se guarda de uma subscrição de push. */
+export type SubscricaoValida = { endpoint: string; p256dh: string; auth: string };
+
+const BASE64URL = /^[A-Za-z0-9_-]+={0,2}$/;
+
+/**
+ * A subscrição que o browser manda ao carregar em "Ativar" (o `toJSON()` de um
+ * `PushSubscription`). Vem do cliente, por isso não se confia na forma: o
+ * `endpoint` tem de ser `https://` e as chaves só base64url, com tetos de
+ * tamanho que nenhum serviço de push real se aproxima.
+ */
+export function validarSubscricao(valor: unknown): SubscricaoValida | null {
+  if (typeof valor !== "object" || valor === null) return null;
+  const { endpoint, keys } = valor as { endpoint?: unknown; keys?: unknown };
+  if (typeof endpoint !== "string" || endpoint.length > 1000) return null;
+
+  try {
+    if (new URL(endpoint).protocol !== "https:") return null;
+  } catch {
+    return null;
+  }
+
+  if (typeof keys !== "object" || keys === null) return null;
+  const { p256dh, auth } = keys as { p256dh?: unknown; auth?: unknown };
+  for (const chave of [p256dh, auth]) {
+    if (typeof chave !== "string" || chave.length > 200 || !BASE64URL.test(chave)) {
+      return null;
+    }
+  }
+
+  return { endpoint, p256dh: p256dh as string, auth: auth as string };
+}
