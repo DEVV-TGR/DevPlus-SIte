@@ -13,7 +13,6 @@ import {
   registarLevantamento,
 } from "@/lib/estudio/acoes";
 import {
-  custosDoEstudio,
   listarLevantamentos,
   listarSocios,
   projetosADividir,
@@ -25,7 +24,6 @@ import {
   formatarData,
   formatarEuros,
   formatarPercentagem,
-  hojeEmLisboa,
   margensDoProjeto,
   partesDoProjeto,
   type ProjetoADividir,
@@ -49,16 +47,13 @@ import { cn } from "@/lib/utils";
 export default async function Divisao() {
   await requerSessao();
 
-  const hoje = hojeEmLisboa();
-
-  const [socios, projetos, custos, levantamentos] = await Promise.all([
+  const [socios, projetos, levantamentos] = await Promise.all([
     listarSocios(),
     projetosADividir(),
-    custosDoEstudio(hoje),
     listarLevantamentos(),
   ]);
 
-  const contas = contasDaDivisao(projetos, socios, custos, levantamentos);
+  const contas = contasDaDivisao(projetos, socios, levantamentos);
   const fechados = projetos.filter(estaFechado);
   const emCurso = projetos.filter((p) => !estaFechado(p));
   const comLevantamentos = new Set(levantamentos.map((l) => l.socioId));
@@ -72,8 +67,8 @@ export default async function Divisao() {
         que se gastou nele. Alojamentos e domínios ficam de fora. A comissão de
         quem arranjou o cliente sai primeiro, e o resto divide-se em partes
         iguais, a não ser que a ficha do projeto diga outra coisa. Os custos do
-        estúdio ({formatarEuros(custos)} até hoje) saem em partes iguais por
-        toda a gente.
+        estúdio não saem daqui: pagam-se com as mensalidades, e veem-se no
+        fundo das mensalidades, lá em cima.
       </p>
 
       {socios.length === 0 ? (
@@ -111,7 +106,6 @@ export default async function Divisao() {
 
                 <dl className="divide-y divide-border border-y border-border text-sm">
                   <Linha rotulo="Dos projetos entregues" valor={c.fechado} />
-                  <Linha rotulo="Custos do estúdio" valor={-c.custos} />
                   <Linha rotulo="Já recebeu" valor={-c.levantado} />
                 </dl>
 

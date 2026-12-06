@@ -1,6 +1,7 @@
 /** docs: docs/07-estudio.md */
 import { Button } from "@/components/ui/Button";
 import { Numero } from "@/components/estudio/Bloco";
+import { SaldoDaConta } from "@/components/estudio/SaldoDaConta";
 import { SubNavegacao, type SeccaoFinanceira } from "@/components/estudio/SubNavegacao";
 import { TituloDaPagina } from "@/components/estudio/TituloDaPagina";
 import { CARTAO } from "@/components/estudio/estilos";
@@ -9,8 +10,8 @@ import { formatarEuros } from "@/lib/estudio/tipos";
 import { cn } from "@/lib/utils";
 
 /**
- * A cabeça das páginas das Finanças: o título, os números do mês e os
- * separadores Receitas · Gastos · Divisão.
+ * A cabeça das páginas das Finanças: o título, o saldo da conta, os números do
+ * mês e os separadores Receitas · Gastos · Divisão.
  *
  * Os números são os mesmos nas duas páginas, e de propósito: quem vai registar
  * um gasto quer ver logo quanto já saiu este mês, e quem olha para as receitas
@@ -38,7 +39,9 @@ export async function CabecaDasFinancas({ atual }: { atual: SeccaoFinanceira }) 
         }
       />
 
-      <div className={cn(CARTAO, "mt-6 grid grid-cols-2 gap-5 sm:grid-cols-4")}>
+      <SaldoDaConta />
+
+      <div className={cn(CARTAO, "mt-4 grid grid-cols-2 gap-5 sm:grid-cols-4")}>
         <Numero
           rotulo="Entrou este mês"
           valor={formatarEuros(mes.entrou)}

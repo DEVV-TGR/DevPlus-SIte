@@ -934,11 +934,9 @@ export type ContasDoSocio = {
   socio: Socio;
   /** A parte da margem dos projetos entregues. É o único número certo. */
   fechado: number;
-  /** A parte dos custos do estúdio. */
-  custos: number;
   /** O que já se lhe pagou. */
   levantado: number;
-  /** `fechado - custos - levantado`. Pode ser negativo: recebeu adiantado. */
+  /** `fechado - levantado`. Pode ser negativo: recebeu adiantado. */
   porPagar: number;
   /** A parte do que já entrou de projetos ainda por entregar. */
   emCursoAgora: number;
@@ -959,26 +957,21 @@ export function partesDoProjeto(
 /**
  * As contas de cada sócio.
  *
- * Os custos do estúdio (a Vercel, o domínio, as placas) saem em partes iguais
- * por todos: é o estúdio inteiro que os paga, haja ou não trabalho de cada um.
- * Só se abatem ao que está fechado — tirá-los de uma estimativa era descontar
- * duas vezes no dia em que o projeto fechasse.
+ * **Os custos do estúdio não entram aqui.** A Vercel, o domínio, a base de
+ * dados e as placas pagam-se com o que os clientes pagam todos os meses — é
+ * para isso que as mensalidades existem — e o que entra de um projeto é 100 %
+ * de quem o fez. Até 2026-12-06 saíam em partes iguais da parte de cada um, e
+ * a página dizia a cada sócio menos do que ele tinha ganho. Ver "O saldo da
+ * conta" no docs/07, onde os custos passaram a viver.
  */
 export function contasDaDivisao(
   projetos: ProjetoADividir[],
   socios: Socio[],
-  custosDoEstudio: number,
   levantamentos: Levantamento[],
 ): ContasDoSocio[] {
-  const custos = repartir(
-    custosDoEstudio,
-    socios.map(() => 1),
-  );
-
-  const contas = socios.map((socio, i) => ({
+  const contas = socios.map((socio) => ({
     socio,
     fechado: 0,
-    custos: custos[i],
     levantado: 0,
     porPagar: 0,
     emCursoAgora: 0,
@@ -1007,8 +1000,60 @@ export function contasDaDivisao(
     levantado: arredondar(c.levantado),
     emCursoAgora: arredondar(c.emCursoAgora),
     emCursoPrevisto: arredondar(c.emCursoPrevisto),
-    porPagar: arredondar(c.fechado - c.custos - c.levantado),
+    porPagar: arredondar(c.fechado - c.levantado),
   }));
+}
+
+/* --------------------------------------------------------------------------
+   O saldo da conta
+   -------------------------------------------------------------------------- */
+
+/**
+ * Quanto deve estar na conta do estúdio numa data, pelo que está registado.
+ *
+ * Dois potes, com a mesma fronteira da divisão: o que é **dos projetos** (os
+ * pagamentos, menos os gastos que se pagam uma vez por um projeto, menos o que
+ * já se pagou aos sócios) e o **fundo das mensalidades** (os recebimentos, menos
+ * todos os outros gastos — os do estúdio e os que se repetem). O primeiro é
+ * dinheiro que ainda se vai dividir; o segundo é o que paga os custos.
+ */
+export type SaldoDaConta = {
+  entrouProjetos: number;
+  gastosProjetos: number;
+  levantado: number;
+  /** `entrouProjetos - gastosProjetos - levantado`. */
+  porDividir: number;
+  entrouMensalidades: number;
+  gastosFundo: number;
+  /** `entrouMensalidades - gastosFundo`. Pode ser negativo. */
+  fundo: number;
+  /** `porDividir + fundo`. */
+  naConta: number;
+};
+
+/** O saldo real do banco, escrito à mão por quem tem acesso à conta. */
+export type SaldoDoBanco = {
+  id: number;
+  valor: number;
+  data: string;
+  notas: string | null;
+  porQuem: string | null;
+};
+
+/**
+ * O banco contra os registos, na mesma data.
+ *
+ * `diferenca` positiva: há mais dinheiro no banco do que o Estúdio sabe — falta
+ * registar uma entrada (ou um gasto pago de fora da conta). Negativa: falta
+ * registar uma saída. Arredonda-se aos cêntimos antes de comparar, para que
+ * a vírgula flutuante não invente uma diferença de 0,0000001 €.
+ */
+export function compararComOBanco(
+  registos: number,
+  banco: number,
+): { diferenca: number; bate: boolean } {
+  const diferenca = arredondar(banco - registos);
+  return { diferenca, bate: Math.abs(diferenca) < 0.005 };
 }
 
 /** "33,33 %" — sem casas decimais quando não as tem. */

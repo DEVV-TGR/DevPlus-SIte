@@ -56,6 +56,7 @@ Em texto corrido escreve-se **Estúdio**, com maiúscula, quando é este sítio.
 | `components/estudio/Abas.tsx` | as abas das fichas (`?aba=`)                     |
 | `lib/estudio/entradas.ts`     | anota quem entra, sai e é recusado (aba Sessões) |
 | `lib/estudio/aparelho.ts`     | o `User-Agent` em duas palavras                  |
+| `components/estudio/SaldoDaConta.tsx` | o cartão "Na conta agora" das Finanças |
 
 ## A casca: o topo, as secções e a transição
 
@@ -167,6 +168,7 @@ dinheiro tem casa própria em **`/estudio/financas`**, com três sub-páginas:
 | `/estudio/financas`          | redireciona para as receitas                        |
 | `/estudio/financas/receitas` | o que está contratado, e tudo o que já entrou       |
 | `/estudio/financas/gastos`   | o custo fixo do estúdio, e tudo o que já saiu       |
+| `/estudio/financas/divisao`  | de quem é a margem dos projetos, e o que já se pagou |
 | `/estudio/financas/divisao`  | de quem é a margem dos projetos, e o que já se pagou a cada um |
 | `/estudio/gastos`            | redireciona — era aqui que os gastos viviam         |
 
@@ -341,11 +343,12 @@ falta pagar-lhe. As regras, todas do pedido:
   pelas partes. Na Confeitaria Damira são 15 % para o Rodas e o resto a meias.
   É uma comissão, e não uma parte de 15 %, porque é assim que se fala dela: "este
   projeto tem comissão para quem o trouxe".
-- **Os custos do estúdio saem em partes iguais por todos** — a Vercel, os
-  domínios, as placas são da empresa inteira. Só se abatem ao que está fechado:
-  tirá-los também de uma estimativa descontava-os duas vezes no dia em que o
-  projeto fechasse. Contam até hoje; uma linha com data no futuro ainda não saiu
-  da conta.
+- **Os custos do estúdio não saem da divisão.** O que entra de um projeto é
+  100 % de quem o fez; a Vercel, o domínio, a base de dados e as placas pagam-se
+  com as mensalidades, que existem para isso. Decidido pelo Tomás a 2026-12-06:
+  até aí saíam em partes iguais da parte de cada um, e a página dizia a cada
+  sócio menos do que ele tinha ganho. Os custos veem-se agora no fundo das mensalidades —
+  ver "O saldo da conta", a seguir.
 - **Só os projetos entregues contam para o "falta pagar".** Os outros aparecem
   à parte, marcados como estimativa, com o que já entrou e o que fica se o
   cliente pagar tudo. O dinheiro pode já estar na conta, mas o trabalho ainda
@@ -368,6 +371,46 @@ outros ficam com o que sobra em vez de esse dinheiro desaparecer da conta.
 
 **Continua a não se chamar lucro.** É antes de impostos e de ordenados — é
 margem, como no resto do Estúdio.
+
+### O saldo da conta
+
+Pedido do Tomás a 2026-12-06: só o Gonçalo tem acesso ao banco, e toda a gente
+devia ver o que lá está. É o cartão **"Na conta agora"**, no topo das três
+páginas das Finanças (`components/estudio/SaldoDaConta.tsx`), por cima dos
+números do mês — esses dizem como está a correr, este diz o que temos.
+
+**É calculado, não escrito.** `saldoDaConta(ate)` em `dados.ts`: tudo o que
+entrou (pagamentos **e** recebimentos), menos todos os gastos, menos o que já se
+pagou aos sócios (`levantamentos`), tudo até à data. Um gasto com data no
+futuro ainda não saiu. Um número escrito à mão ficava desatualizado no dia
+seguinte e não explicava nada.
+
+**Parte-se em dois potes, com a fronteira da divisão:**
+
+- **Por dividir** — os pagamentos, menos os gastos que se pagam uma vez por um
+  projeto, menos os levantamentos. É dinheiro de projetos que ainda se vai
+  pagar a cada um; divide-se quando o projeto é entregue.
+- **Fundo das mensalidades** — os recebimentos, menos todos os outros gastos (os
+  do estúdio e os domínios que se revendem). É daqui que se paga a Vercel.
+
+As subtrações fazem-se em cêntimos inteiros, para os dois potes somarem ao
+cêntimo o total que aparece por cima deles.
+
+**O saldo do banco põe-se ao lado, e não por cima.** Quem vê a conta escreve o
+saldo e o dia em que o viu (tabela `saldos_do_banco`, uma linha por leitura,
+nunca reescrita). O Estúdio compara-o com os registos **desse dia** — comparar
+o banco de há uma semana com os registos de hoje inventava uma diferença por
+cada coisa registada entretanto. Se não bater, diz quanto e em que sentido
+(`compararComOBanco()` em `tipos.ts`): o banco com mais quer dizer uma entrada
+por registar, ou um gasto pago de fora da conta (por alguém, do próprio bolso);
+com menos, uma saída por registar. **A diferença não se
+esconde com um "acerto"**: é ela que diz que falta registar alguma coisa.
+
+**O saldo do banco pode ser zero ou negativo**, ao contrário de todo o outro
+dinheiro do Estúdio — uma conta a descoberto existe. E não pode ser de amanhã.
+
+**O cartão falha sozinho no saldo do banco**: se a tabela ainda não existir (o
+deploy saiu antes da migração), aparece o saldo calculado sem a comparação.
 
 ### As somas fazem-se todas em SQL
 
@@ -941,7 +984,9 @@ Três decisões que valem a leitura:
    Sessões) é o caso: sem ele, o `abrirSessao` tenta gravar o `aparelho` numa
    coluna que não existe e **ninguém entra**. O de 2026-10-19 (a divisão) é
    outro: sem ele, a aba Dinheiro de **todos** os projetos parte, porque lê as
-   tabelas `socios` e `partes`.
+   tabelas `socios` e `partes`. O de 2026-12-06 (o saldo do banco) só acrescenta
+   `saldos_do_banco`: sem ele as Finanças aparecem, mas guardar o saldo do banco
+   dá erro.
 3. **OAuth App** em <https://github.com/settings/developers>, separador
    **OAuth Apps** (não **GitHub Apps**, que são outra coisa). Os endereços de
    retorno registam-se na secção **Redirect URIs**, e o GitHub aceita até dez por
