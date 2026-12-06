@@ -4,6 +4,7 @@ import {
   METRICAS,
   PERIODICIDADES,
   TIPOS_RECEITA,
+  hojeEmLisboa,
   type Estado,
   type Metrica,
   type Periodicidade,
@@ -481,6 +482,34 @@ export function validarLevantamento(dados: {
   const erros: ErrosLevantamento = { ...validarPagamento(dados) };
   if (!dados.socio) erros.socio = "Escolhe a quem se pagou.";
   if (erros.data) erros.data = "Escolhe a data em que se pagou.";
+  return erros;
+}
+
+export type ErrosSaldoDoBanco = Partial<Record<"valor" | "data", string>>;
+
+/**
+ * O saldo que se lê no banco. Ao contrário de todos os outros valores do
+ * Estúdio, **pode ser zero ou negativo** — uma conta a descoberto existe, e
+ * recusá-la obrigava a escrever um número que não é o do banco. E não pode ser
+ * de amanhã: é o que se viu, não o que se espera.
+ */
+export function validarSaldoDoBanco(dados: {
+  valor: string;
+  data: string;
+}): ErrosSaldoDoBanco {
+  const erros: ErrosSaldoDoBanco = {};
+
+  const valor = lerValor(dados.valor);
+  if (!dados.valor.trim()) erros.valor = "Escreve o saldo que o banco mostra.";
+  else if (valor === null)
+    erros.valor = "Escreve o valor em euros, por exemplo 1500,50.";
+  else if (Math.abs(valor) > VALOR_MAXIMO)
+    erros.valor = "Esse valor parece ter um zero a mais.";
+
+  if (!DATA.test(dados.data)) erros.data = "Escolhe o dia em que viste o saldo.";
+  else if (dados.data > hojeEmLisboa())
+    erros.data = "Tem de ser hoje ou um dia que já passou.";
+
   return erros;
 }
 

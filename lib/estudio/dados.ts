@@ -21,6 +21,8 @@ import type {
   Recebimento,
   Receita,
   Reparticao,
+  SaldoDaConta,
+  SaldoDoBanco,
   SessaoAberta,
   Socio,
   Tarefa,
@@ -1307,19 +1309,110 @@ export async function projetosADividir(
   }));
 }
 
+/* --------------------------------------------------------------------------
+   O saldo da conta. Ver "O saldo da conta" no docs/07.
+   -------------------------------------------------------------------------- */
+
 /**
- * Tudo o que o estúdio já pagou sem ser por um projeto: a Vercel, os
- * domínios, as placas. Até hoje — uma linha com data no futuro ainda não saiu
- * da conta.
+ * Quanto deve estar na conta numa data, pelo que está registado.
+ *
+ * Tudo até `ate`, inclusive: um gasto com data no futuro (o domínio que renova
+ * daqui a um ano) ainda não saiu da conta. E é por receber a data, em vez de
+ * usar sempre hoje, que se consegue pôr os registos ao lado do saldo do banco
+ * **no dia em que o Gonçalo o viu** — comparar o banco de há uma semana com os
+ * registos de hoje inventava uma diferença por cada coisa registada entretanto.
+ *
+ * Um gasto é "do projeto" com a mesma regra da divisão — de um projeto, pago
+ * uma vez e não gerado por uma despesa que se repete. Todos os outros, os do
+ * estúdio e os domínios que se revendem, saem do fundo das mensalidades.
  */
-export async function custosDoEstudio(hoje: string): Promise<number> {
-  const linha = await consultaUma<{ total: string }>(
-    `select coalesce(sum(valor), 0) as total
-       from gastos
-      where projeto_id is null and data <= $1::date`,
-    [hoje],
+export async function saldoDaConta(ate: string): Promise<SaldoDaConta> {
+  const linha = await consultaUma<{
+    entrou_projetos: string;
+    gastos_projetos: string;
+    levantado: string;
+    entrou_mensalidades: string;
+    gastos_fundo: string;
+  }>(
+    `select
+       coalesce((select sum(valor) from pagamentos
+                  where data <= $1::date), 0) as entrou_projetos,
+       coalesce((select sum(valor) from gastos
+                  where data <= $1::date
+                    and projeto_id is not null
+                    and periodicidade = 'unica'
+                    and origem_id is null), 0) as gastos_projetos,
+       coalesce((select sum(valor) from levantamentos
+                  where data <= $1::date), 0) as levantado,
+       coalesce((select sum(valor) from recebimentos
+                  where data <= $1::date), 0) as entrou_mensalidades,
+       coalesce((select sum(valor) from gastos
+                  where data <= $1::date
+                    and not (projeto_id is not null
+                             and periodicidade = 'unica'
+                             and origem_id is null)), 0) as gastos_fundo`,
+    [ate],
   );
-  return Number(linha?.total ?? 0);
+
+  const entrouProjetos = Number(linha?.entrou_projetos ?? 0);
+  const gastosProjetos = Number(linha?.gastos_projetos ?? 0);
+  const levantado = Number(linha?.levantado ?? 0);
+  const entrouMensalidades = Number(linha?.entrou_mensalidades ?? 0);
+  const gastosFundo = Number(linha?.gastos_fundo ?? 0);
+
+  /* As três subtrações fazem-se em cêntimos inteiros, para o `porDividir` e o
+     `fundo` somarem exatamente o `naConta` que aparece por cima deles. */
+  const c = (v: number) => Math.round(v * 100);
+  const porDividir = c(entrouProjetos) - c(gastosProjetos) - c(levantado);
+  const fundo = c(entrouMensalidades) - c(gastosFundo);
+
+  return {
+    entrouProjetos,
+    gastosProjetos,
+    levantado,
+    porDividir: porDividir / 100,
+    entrouMensalidades,
+    gastosFundo,
+    fundo: fundo / 100,
+    naConta: (porDividir + fundo) / 100,
+  };
+}
+
+/**
+ * O último saldo do banco que alguém escreveu, ou `null`.
+ *
+ * **Falha sozinho**, como o cartão das Sessões no Resumo: se a tabela ainda não
+ * existir (o deploy saiu antes da migração) ou a leitura partir, as Finanças
+ * aparecem na mesma, só sem a comparação com o banco.
+ */
+export async function ultimoSaldoDoBanco(): Promise<SaldoDoBanco | null> {
+  try {
+    const linha = await consultaUma<{
+      id: string;
+      valor: string;
+      data: string;
+      notas: string | null;
+      por_quem: string | null;
+    }>(
+      `select sb.id, sb.valor, to_char(sb.data, 'YYYY-MM-DD') as data,
+              sb.notas, u.nome as por_quem
+         from saldos_do_banco sb
+         left join utilizadores u on u.id = sb.criado_por
+        order by sb.data desc, sb.id desc
+        limit 1`,
+    );
+    if (!linha) return null;
+    return {
+      id: Number(linha.id),
+      valor: Number(linha.valor),
+      data: linha.data,
+      notas: linha.notas,
+      porQuem: linha.por_quem,
+    };
+  } catch (erro) {
+    console.error("[estudio] falhou ler o saldo do banco:", erro);
+    return null;
+  }
 }
 
 /** O que já se pagou a cada sócio, do mais recente para o mais antigo. */

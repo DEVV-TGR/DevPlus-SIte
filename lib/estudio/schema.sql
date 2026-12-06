@@ -471,3 +471,25 @@ create table if not exists levantamentos (
 );
 
 create index if not exists levantamentos_socio_idx on levantamentos (socio_id);
+
+-- 2026-12-06 · o saldo do banco.
+--
+-- Pedido do Tomás: só o Gonçalo tem acesso à conta, e toda a gente devia ver o
+-- que lá está. O Estúdio calcula o saldo a partir do que está registado; isto é
+-- o que o banco diz, escrito à mão por quem o vê, para se pôr ao lado. Se não
+-- bater, falta registar alguma coisa — e a página diz quanto. Ver "O saldo da
+-- conta" no docs/07.
+--
+-- Sem `check (valor > 0)`, ao contrário de todo o dinheiro do Estúdio: uma
+-- conta pode estar a zero ou a descoberto. Uma linha por leitura, nunca se
+-- reescreve — a página mostra a mais recente.
+create table if not exists saldos_do_banco (
+  id          bigint generated always as identity primary key,
+  valor       numeric(10, 2) not null,
+  data        date not null,
+  notas       text,
+  criado_por  bigint references utilizadores(id) on delete set null,
+  criado_em   timestamptz not null default now()
+);
+
+create index if not exists saldos_do_banco_data_idx on saldos_do_banco (data desc);

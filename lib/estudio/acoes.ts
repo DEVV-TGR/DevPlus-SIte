@@ -20,6 +20,7 @@ import {
   validarPagamento,
   validarObjetivo,
   validarReceita,
+  validarSaldoDoBanco,
   validarSocio,
   validarValorCombinado,
   type ErrosDivisao,
@@ -1327,4 +1328,50 @@ export async function apagarLevantamento(form: FormData): Promise<void> {
 
   await consulta("delete from levantamentos where id = $1", [id]);
   revalidarDivisao();
+}
+
+/* --------------------------------------------------------------------------
+   O saldo do banco
+   -------------------------------------------------------------------------- */
+
+/**
+ * O saldo real da conta, escrito por quem a vê. Acrescenta-se uma linha nova em
+ * vez de se corrigir a anterior: a página mostra sempre a mais recente, e as
+ * antigas ficam como histórico do que o banco dizia.
+ *
+ * Revalida o layout das Finanças inteiro, porque o cartão vive na cabeça das
+ * três páginas.
+ */
+export async function registarSaldoDoBanco(
+  _anterior: EstadoDinheiro,
+  form: FormData,
+): Promise<EstadoDinheiro> {
+  const utilizador = await requerSessao();
+
+  const dados = {
+    valor: campo(form.get("valor"), 20),
+    data: campo(form.get("data"), 10),
+  };
+
+  const erros = validarSaldoDoBanco(dados);
+  if (Object.keys(erros).length > 0) return { erros };
+
+  try {
+    await consulta(
+      `insert into saldos_do_banco (valor, data, notas, criado_por)
+       values ($1, $2, $3, $4)`,
+      [
+        lerValor(dados.valor),
+        dados.data,
+        ouNulo(campo(form.get("notas"), LIMITES.nome)),
+        utilizador.id,
+      ],
+    );
+  } catch (erro) {
+    console.error("[estudio] falhou registar o saldo do banco:", erro);
+    return { erro: "Não foi possível guardar. Tenta outra vez." };
+  }
+
+  revalidatePath("/estudio/financas", "layout");
+  return { ok: true };
 }
