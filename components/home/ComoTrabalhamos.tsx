@@ -6,6 +6,7 @@ import {
   gsap,
   useGSAP,
   MOVIMENTO,
+  PIN_NATIVO,
 } from "@/lib/motion";
 import { MaterialGround } from "@/components/atelier/MaterialGround";
 import { MaterialSurface } from "@/components/atelier/MaterialSurface";
@@ -136,6 +137,8 @@ export function ComoTrabalhamos() {
                 start: "top top",
                 end: () => `+=${Math.max(1, percurso())}`,
                 pin: palco,
+                /* Scroll nativo: ver `PIN_NATIVO` em lib/motion.ts. */
+                anticipatePin: PIN_NATIVO,
                 scrub: 0.35,
                 invalidateOnRefresh: true,
               },
@@ -179,6 +182,8 @@ export function ComoTrabalhamos() {
               start: "top top",
               end: () => `+=${percurso().total}`,
               pin: palco,
+              /* Scroll nativo: ver `PIN_NATIVO` em lib/motion.ts. */
+              anticipatePin: PIN_NATIVO,
               scrub: 0.35,
               invalidateOnRefresh: true,
             },

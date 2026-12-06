@@ -252,9 +252,6 @@ export function ProjectsMarquee({
   return (
     <div
       ref={viewport}
-      // `data-lenis-prevent`: sem isto o scroll suave da página rouba o
-      // gesto horizontal ao carrossel.
-      data-lenis-prevent
       className="carousel-viewport cursor-grab overflow-x-auto overscroll-x-contain"
     >
       {/* `select-none`: sem isto o arrasto vai pintando de seleção os nomes dos

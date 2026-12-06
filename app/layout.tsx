@@ -82,12 +82,10 @@ export default function RootLayout({
       lang={site.lang}
       className={bricolage.variable}
       data-theme="dark"
-      /* Duas coisas mexem no `class` deste elemento antes de o React hidratar,
-         e ambas são de propósito: o script aqui abaixo, que lhe acrescenta
-         `js`, e o Lenis, que lhe põe `lenis lenis-smooth` ao arrancar. O
-         servidor manda `class="…__variable"`, o browser já tem
-         `class="…__variable js lenis lenis-smooth"` — e é essa diferença que o
-         React reporta como erro de hidratação. O mesmo script troca também o
+      /* O script aqui abaixo mexe no `class` deste elemento antes de o React
+         hidratar, e de propósito: acrescenta-lhe `js`. O servidor manda
+         `class="…__variable"`, o browser já tem `class="…__variable js"` — e é
+         essa diferença que o React reporta como erro de hidratação. O mesmo script troca também o
          `data-theme` e, no Estúdio, acrescenta `data-area`.
 
          Isto silencia o aviso **só neste elemento e só nos seus atributos**;
@@ -132,8 +130,8 @@ export default function RootLayout({
               única maneira de o tirar do Estúdio, onde uma textura de marketing
               por cima de uma tabela de dinheiro não faz falta nenhuma. Continua
               a ser o último elemento do `body` em todas as páginas onde existe,
-              e continua sem transform por cima — com `root`, o `ReactLenis` não
-              envolve os filhos em `div` nenhum. Ver docs/02 para a textura. */}
+              e continua sem transform por cima — o `Providers` não envolve os
+              filhos em `div` nenhum. Ver docs/02 para a textura. */}
           <CascaDoSite rodape={<Footer />}>{children}</CascaDoSite>
         </Providers>
       </body>

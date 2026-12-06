@@ -4,8 +4,8 @@
  * Onde é que o Estúdio começa.
  *
  * Isto existe porque a resposta é precisa em mais do que um sítio do lado do
- * cliente — a `CascaDoSite` decide a `Nav`, o rodapé e o grão por ela, e o
- * `Providers` decide o Lenis — e um `startsWith("/estudio")` copiado é a
+ * cliente — a `CascaDoSite` decide a `Nav`, o rodapé e o grão por ela — e um
+ * `startsWith("/estudio")` copiado é a
  * espécie de duplicação que diverge no dia em que o prefixo mudar.
  *
  * **Não importa nada de propósito.** É o único ficheiro de `lib/estudio/` que
