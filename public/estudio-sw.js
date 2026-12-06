@@ -47,7 +47,11 @@ self.addEventListener("notificationclick", (event) => {
       const aberta = janelas.find((j) => new URL(j.url).pathname.startsWith("/estudio"));
       if (aberta) {
         await aberta.focus();
-        if ("navigate" in aberta) await aberta.navigate(url);
+        // O `navigate()` recusa numa janela que este service worker não
+        // controla; nesse caso fica a janela focada, que já é o Estúdio.
+        try {
+          await aberta.navigate(url);
+        } catch {}
         return;
       }
       await self.clients.openWindow(url);

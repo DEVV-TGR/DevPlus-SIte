@@ -79,7 +79,14 @@ export function NotificacoesNesteAparelho({
       if (Notification.permission === "denied") return "bloqueadas";
 
       const subscricao = await (await registo()).pushManager.getSubscription();
-      return subscricao ? "ligadas" : "desligadas";
+      if (!subscricao) return "desligadas";
+
+      /* O browser lembra-se da subscrição, mas a base pode tê-la esquecido —
+         a sessão deste aparelho foi terminada, ou o serviço de push disse que
+         ela tinha morrido. Sem isto, o cartão dizia "Ligadas" e a manhã não
+         trazia nada. Voltar a gravá-la é seguro: só passa com sessão aberta. */
+      const resposta = await ativarNotificacoes(subscricao.toJSON());
+      return resposta.ok ? "ligadas" : "desligadas";
     }
 
     ver()

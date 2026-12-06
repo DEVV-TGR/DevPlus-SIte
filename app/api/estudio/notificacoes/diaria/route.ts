@@ -41,6 +41,13 @@ export async function GET(pedido: Request) {
     return Response.json({ enviado: false, motivo: "nada para hoje" });
   }
 
+  /* Sem ninguém a quem enviar, o dia não se marca: quem ativar mais logo
+     recebe a de amanhã, e a rota não fica a dizer que enviou para zero. */
+  const aparelhos = await listarAparelhosComAvisos();
+  if (aparelhos.length === 0) {
+    return Response.json({ enviado: false, motivo: "nenhum aparelho ligado" });
+  }
+
   const marcado = await consultaUma<{ dia: string }>(
     `insert into notificacoes_envios (dia) values ($1)
      on conflict (dia) do nothing
@@ -51,7 +58,6 @@ export async function GET(pedido: Request) {
     return Response.json({ enviado: false, motivo: "já enviado hoje" });
   }
 
-  const aparelhos = await listarAparelhosComAvisos();
   const { enviadas, mortos } = await enviarAviso(aparelhos, aviso);
 
   if (mortos.length > 0) {

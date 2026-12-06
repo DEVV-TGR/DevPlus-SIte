@@ -790,7 +790,10 @@ o 401.
 notificações desse telemóvel, nem uma sessão que expira. **Terminar a sessão de
 um aparelho, nas Sessões, desliga** — o telemóvel perdido deixa de receber os
 pagamentos no mesmo clique em que deixa de entrar. Por isso o `sessao_id` de
-`notificacoes_aparelhos` é `set null` e é o `terminarSessao()` que apaga.
+`notificacoes_aparelhos` é `set null` e é o `terminarSessao()` que apaga. Se o
+dono voltar a entrar nesse telemóvel, o cartão das Sessões volta a gravar a
+subscrição que o browser ainda guarda — sem isso dizia "Ligadas" e a manhã não
+trazia nada.
 
 **Recebe quem ativou, e recebe tudo.** Não há filtro por pessoa: somos três e o
 dinheiro é de todos. Cada um liga no seu telemóvel, no cartão do topo das
