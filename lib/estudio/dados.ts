@@ -20,6 +20,7 @@ import type {
   ProjetoLeve,
   Recebimento,
   Receita,
+  Recorrente,
   Reparticao,
   SaldoDaConta,
   SaldoDoBanco,
@@ -973,21 +974,9 @@ export async function tarefasPendentesDe(
   };
 }
 
-export type Recorrente = {
-  chave: string;
-  /** O id da receita ou do gasto — o que o botão de marcar manda à ação. */
-  id: number;
-  lado: "entra" | "sai";
-  descricao: string;
-  contexto: string | null;
-  valor: number;
-  /** A data de referência: o dia em que se pagou, ou o dia em que começou. */
-  base: string;
-  periodicidade: Periodicidade;
-  /** Os vencimentos que já se deram como pagos: os `recebimentos` de uma
-   *  receita, ou os gastos com `origem_id` de uma despesa. */
-  pagos: string[];
-};
+/* O tipo vive em `tipos.ts`, ao lado do `aindaEsteMes()` que o consome; fica
+   reexportado aqui para quem o ia buscar a este ficheiro. */
+export type { Recorrente } from "@/lib/estudio/tipos";
 
 /**
  * Tudo o que se repete, dos dois lados, em bruto — com o que já foi marcado.

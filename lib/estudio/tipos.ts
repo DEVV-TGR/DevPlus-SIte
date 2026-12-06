@@ -1060,3 +1060,147 @@ export function compararComOBanco(
 export function formatarPercentagem(valor: number): string {
   return `${new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 2 }).format(valor)} %`;
 }
+
+/* --------------------------------------------------------------------------
+   O "ainda este mês", e a notificação que sai dele
+   -------------------------------------------------------------------------- */
+
+/** Tudo o que se repete, dos dois lados, com o que já foi marcado. Lê-o o
+ *  `recorrentes()` de `dados.ts`. */
+export type Recorrente = {
+  chave: string;
+  /** O id da receita ou do gasto — o que o botão de marcar manda à ação. */
+  id: number;
+  lado: "entra" | "sai";
+  descricao: string;
+  contexto: string | null;
+  valor: number;
+  /** A data de referência: o dia em que se pagou, ou o dia em que começou. */
+  base: string;
+  periodicidade: Periodicidade;
+  /** Os vencimentos que já se deram como pagos: os `recebimentos` de uma
+   *  receita, ou os gastos com `origem_id` de uma despesa. */
+  pagos: string[];
+};
+
+/** Uma linha do "ainda este mês": um vencimento, de um lado ou do outro. */
+export type LinhaDoMes = {
+  chave: string;
+  quando: string;
+  lado: "entra" | "sai";
+  id: number;
+  descricao: string;
+  contexto: string | null;
+  valor: number;
+};
+
+/**
+ * O que falta marcar antes de o mês acabar, dos dois lados na mesma lista: o
+ * que há para pagar e o que há para receber. É o que o resumo mostra **e** o que
+ * a notificação da manhã diz — por isso vive aqui, numa função só. Os lados
+ * contam de maneira diferente, e de propósito:
+ *
+ * - uma **despesa** fica enquanto ninguém a der como paga, mesmo que o dia já
+ *   tenha passado — o `vencimentosDoMes()` dá o mês todo;
+ * - uma **receita** aparece de duas maneiras: a próxima, enquanto não chegou o
+ *   dia (`proximaOcorrencia()`), e as que já venceram e ninguém deu como
+ *   recebidas (as `cobrancas`). Até 2026-10-15 as vencidas viviam no "por
+ *   cobrar"; o Tomás pediu esse cartão só com os projetos, e tudo o que se
+ *   repete passou a estar aqui, num sítio só. **No próprio dia do vencimento as
+ *   duas dão a mesma data** — o `proximaOcorrencia()` conta de hoje para a
+ *   frente e as cobranças até hoje —, e aparecia duas vezes. Fica a recorrente,
+ *   que diz o projeto e o cliente; a cobrança desse dia sai.
+ *
+ * O que já foi marcado (os `pagos`) sai.
+ */
+export function aindaEsteMes(
+  repetem: Recorrente[],
+  cobrancas: Cobranca[],
+  hoje: string,
+): LinhaDoMes[] {
+  return [
+    ...repetem.flatMap((r) => {
+      const pagos = new Set(r.pagos);
+      const datas =
+        r.lado === "sai"
+          ? vencimentosDoMes(r.base, r.periodicidade, hoje)
+          : [proximaOcorrencia(r.base, r.periodicidade, hoje)].filter(
+              (d): d is string => d !== null,
+            );
+
+      return datas
+        .filter((quando) => !pagos.has(quando))
+        .map((quando) => ({
+          chave: `${r.chave}-${quando}`,
+          quando,
+          lado: r.lado,
+          id: r.id,
+          descricao: r.descricao,
+          contexto: r.contexto,
+          valor: r.valor,
+        }));
+    }),
+    ...cobrancas
+      .filter(
+        (c) =>
+          !repetem.some(
+            (r) =>
+              r.lado === "entra" &&
+              r.id === c.receitaId &&
+              proximaOcorrencia(r.base, r.periodicidade, hoje) === c.vencimento,
+          ),
+      )
+      .map((c) => ({
+        chave: `cobranca-${c.receitaId}-${c.vencimento}`,
+        quando: c.vencimento,
+        lado: "entra" as const,
+        id: c.receitaId,
+        descricao: ROTULO_RECEITA[c.tipo],
+        contexto: c.clienteNome ?? c.projetoNome,
+        valor: c.valor,
+      })),
+  ].sort((a, b) => a.quando.localeCompare(b.quando));
+}
+
+/** O que a notificação da manhã diz. */
+export type Aviso = { titulo: string; corpo: string };
+
+/** Quantas linhas cabem no corpo antes do "e mais N". Uma notificação de
+ *  telemóvel corta o resto, e quatro chegam para saber se vale a pena abrir. */
+const LINHAS_NO_AVISO = 4;
+
+/**
+ * A notificação da manhã a partir do "ainda este mês": as linhas que vencem
+ * hoje e as que já venceram e ninguém marcou. Sem nenhuma, `null` — e não se
+ * envia nada, porque uma notificação a dizer "nada para hoje" ensina a
+ * ignorá-las.
+ *
+ * As de hoje vêm primeiro (são a notícia); as em atraso a seguir, da mais
+ * antiga para a mais recente, cada uma com a data em que venceu.
+ */
+export function textoDoAviso(linhas: LinhaDoMes[], hoje: string): Aviso | null {
+  const deHoje = linhas.filter((l) => l.quando === hoje);
+  const emAtraso = linhas
+    .filter((l) => l.quando < hoje)
+    .sort((a, b) => a.quando.localeCompare(b.quando));
+  const todas = [...deHoje, ...emAtraso];
+
+  if (todas.length === 0) return null;
+
+  const frase = (l: LinhaDoMes) =>
+    `${l.lado === "entra" ? "Receber" : "Pagar"} · ${l.descricao}` +
+    `${l.contexto ? ` · ${l.contexto}` : ""} — ${formatarEuros(l.valor)}` +
+    `${l.quando < hoje ? ` (desde ${formatarData(l.quando)})` : ""}`;
+
+  const visiveis = todas.slice(0, LINHAS_NO_AVISO).map(frase);
+  const resto = todas.length - LINHAS_NO_AVISO;
+  if (resto > 0) visiveis.push(`e mais ${resto}`);
+
+  return {
+    titulo:
+      todas.length === 1
+        ? "1 pagamento para tratar"
+        : `${todas.length} pagamentos para tratar`,
+    corpo: visiveis.join("\n"),
+  };
+}
