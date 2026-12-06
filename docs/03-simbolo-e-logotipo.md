@@ -10,6 +10,7 @@ controla:
   - components/Wordmark.tsx
   - app/icon.png
   - app/favicon.ico
+  - public/estudio/
   - images/Dev+-icone-2000.png
   - app/opengraph-image.tsx#marca
   - scripts/vectorizar-logo.py
@@ -133,6 +134,16 @@ dizer `MS Windows icon resource`, com os três tamanhos.
 O `icon.png` fica a **512px**: é o que o Next serve como `rel="icon"` e o que os
 Android e as PWA vão buscar. Não voltes a pôr lá os 2000px — são 32KB em todas
 as páginas para nada.
+
+**Os ícones da app do Estúdio** (`public/estudio/`, ver "As notificações" no
+docs/07) saem do mesmo original, só para o manifesto e o ecrã principal do
+iPhone — não entram no site público:
+
+```
+for s in 512 192 180; do
+  sips -z $s $s "images/Dev+-icone-2000.png" --out public/estudio/icone-$s.png
+done
+```
 
 ## `components/Lockup.tsx`
 

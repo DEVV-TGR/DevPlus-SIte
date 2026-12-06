@@ -7,6 +7,8 @@ controla:
   - lib/estudio/
   - components/estudio/
   - components/CascaDoSite.tsx
+  - public/estudio-sw.js
+  - public/estudio/
   - vercel.json
   - scripts/estudio-migrar.mjs
   - app/robots.ts#estudio
@@ -57,6 +59,10 @@ Em texto corrido escreve-se **Estúdio**, com maiúscula, quando é este sítio.
 | `lib/estudio/entradas.ts`     | anota quem entra, sai e é recusado (aba Sessões) |
 | `lib/estudio/aparelho.ts`     | o `User-Agent` em duas palavras                  |
 | `components/estudio/SaldoDaConta.tsx` | o cartão "Na conta agora" das Finanças |
+| `lib/estudio/notificacoes.ts` | o envio das notificações da manhã             |
+| `components/estudio/NotificacoesNesteAparelho.tsx` | ligar e desligar as notificações num aparelho |
+| `app/api/estudio/notificacoes/diaria/route.ts` | a notificação da manhã, chamada pela Vercel |
+| `app/estudio/manifest.webmanifest/route.ts`, `public/estudio/`, `public/estudio-sw.js` | a app instalável |
 
 ## A casca: o topo, as secções e a transição
 
@@ -722,6 +728,88 @@ quem lê (separação para daltonismo, visão normal, contraste) passam todos.
 A identidade nunca depende só da cor: há legenda, o valor de cada barra aparece
 ao passar o rato, e há uma tabela com os números por baixo.
 
+## As notificações
+
+Pedido do Tomás a 2026-12-06: o Estúdio no telemóvel, como uma app, e a avisar
+sozinho quando há um pagamento para tratar. **Para já só pagamentos, dos dois
+lados** — o que os clientes nos devem (alojamentos e domínios) e o que temos de
+pagar (as despesas que se repetem). Projetos e tarefas atrasados vêm depois,
+pelo mesmo caminho. O desenho aprovado está em
+`docs/superpowers/specs/2026-12-06-estudio-notificacoes-design.md`.
+
+**Notificações do próprio telemóvel (web push), e não um email nem um bot.** Um
+email por manhã fazia-se mais depressa — o Resend já cá está —, mas não é uma
+notificação e perde-se no meio do resto. Um bot de Telegram entrega bem, mas
+vive fora do Estúdio. O web push é a única das três que dá a app **e** o aviso.
+
+**No iPhone só funciona com o Estúdio no ecrã principal** (iOS 16.4 ou mais):
+Safari › Partilhar › Adicionar ao ecrã principal. Android e computador
+funcionam no browser. É a Apple que manda, e o cartão di-lo a quem não o fez.
+
+**A app do ecrã principal não partilha cookies com o Safari.** Cada pessoa
+entra uma vez com o GitHub dentro da app. Por isso o manifesto tem
+`scope: "/"` e não `/estudio`: o regresso do OAuth passa por
+`/api/estudio/auth/callback`, e fora do âmbito o iPhone abria-o no Safari, que
+tem outros cookies — a sessão nunca chegava à app.
+
+**O manifesto só existe no Estúdio.** Vive numa rota em
+`app/estudio/manifest.webmanifest/` e é o `app/estudio/layout.tsx` que aponta
+para ele, com os ícones de `public/estudio/`. Um `app/manifest.ts` entrava em
+todas as páginas, e o site público oferecia-se para instalar como "Estúdio". É
+público — o browser pede-o sem cookies.
+
+**O service worker faz duas coisas e mais nada**: mostra a notificação e, ao
+tocar-lhe, abre o resumo. Sem cache e sem offline: uma página de ontem a dizer
+o que falta cobrar era pior do que página nenhuma. Vive na raiz
+(`public/estudio-sw.js`) para poder ter o âmbito `/estudio`, e é servido sem
+cache (`next.config.ts`) para uma versão nova chegar logo.
+
+**A lista é a do "ainda este mês"**, da mesma função — o `aindaEsteMes()` de
+`tipos.ts`, que o resumo também usa. A notificação leva as linhas até hoje: o
+que vence hoje e o que já venceu e ninguém marcou. As duas não podem discordar;
+se uma disser "falta cobrar o Império" e a outra não, deixa-se de acreditar nas
+duas. O texto é o `textoDoAviso()`: as de hoje primeiro, quatro linhas no
+máximo e "e mais N".
+
+**Uma por manhã, e só quando há alguma coisa.** A tarefa agendada da Vercel
+(`crons` em `vercel.json`, `0 8 * * *`) chama
+`/api/estudio/notificacoes/diaria`. A hora é aproximada e em UTC: 8h–9h em
+Lisboa no inverno, 9h–10h no verão. Um dia sem nada não envia — uma
+notificação a dizer "nada para hoje" ensina a ignorá-las — e não se marca.
+
+**Nunca duas no mesmo dia.** A Vercel pode chamar a tarefa mais de uma vez. A
+rota marca o dia em `notificacoes_envios` antes de enviar, com `on conflict do
+nothing`, e só envia se a linha entrou.
+
+**A rota só abre com o `CRON_SECRET`**, que a Vercel manda em `Authorization`.
+Sem a variável, recusa sempre — como o `ESTUDIO_LOGINS` vazio: uma variável
+esquecida não pode deixar qualquer pessoa disparar notificações. O CI confirma
+o 401.
+
+**O aviso é do aparelho, não da sessão.** Sair do Estúdio não desliga as
+notificações desse telemóvel, nem uma sessão que expira. **Terminar a sessão de
+um aparelho, nas Sessões, desliga** — o telemóvel perdido deixa de receber os
+pagamentos no mesmo clique em que deixa de entrar. Por isso o `sessao_id` de
+`notificacoes_aparelhos` é `set null` e é o `terminarSessao()` que apaga.
+
+**Recebe quem ativou, e recebe tudo.** Não há filtro por pessoa: somos três e o
+dinheiro é de todos. Cada um liga no seu telemóvel, no cartão do topo das
+Sessões — é a página dos aparelhos.
+
+**Um aparelho que deixou de existir apaga-se sozinho.** O serviço de push
+responde 404 ou 410 quando a app foi apagada ou as notificações desligadas nas
+definições; esse aparelho sai da tabela. Outros erros ficam no registo da
+Vercel e o aparelho fica — pode ser só o serviço em baixo nessa manhã.
+
+**As variáveis** são três, na Vercel e no `.env.local`:
+`NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` e `CRON_SECRET`. As chaves
+VAPID geram-se uma vez (`generateVAPIDKeys()` do `web-push`); trocá-las obriga
+toda a gente a ativar outra vez. Sem elas, o cartão diz que as notificações
+ainda não estão configuradas e a rota responde 503 sem marcar o dia.
+
+**O browser embutido do Claude não regista service workers**, nem um vazio — o
+cartão fica em "não dá" lá dentro. Testa-se no Chrome ou no telemóvel.
+
 ## Decisões que não estão no código
 
 **Não há `proxy.ts`.** Cada página e cada ação chamam `requerSessao()` por si.
@@ -1097,6 +1185,12 @@ Trabalho conhecido em falta. Apaga a linha quando estiver feita.
 | o prefixo `/estudio`                   | é só em `lib/estudio/rotas.ts`; a `CascaDoSite` e o `Providers` importam de lá, nunca escrevem a string      |
 | o que a `CascaDoSite` esconde          | confirma no browser que o Estúdio não ganhou `Nav`, rodapé nem grão — e que o site público não os perdeu    |
 | onde o `sessaoAtual()` é chamado        | continua envolvido em `cache()`; o layout e a página fazem a mesma pergunta no mesmo render                  |
+| o "ainda este mês"                     | é o `aindaEsteMes()` de `tipos.ts`, e a notificação da manhã muda com ele — confirma as duas             |
+| o texto da notificação                 | `textoDoAviso()` em `tipos.ts`; o que chega ao telemóvel é `{ titulo, corpo, url, tag }`, e o `public/estudio-sw.js` lê esses nomes |
+| a hora da notificação                  | `schedule` em `vercel.json`, em UTC — e a frase "8h–9h em Lisboa" desta secção                          |
+| o âmbito do manifesto                  | testa a entrada com o GitHub na app instalada num iPhone antes de dar por feito                          |
+| as chaves VAPID                        | toda a gente tem de ativar outra vez; avisa antes                                                          |
+| o que se guarda de um aparelho         | `notificacoes_aparelhos` no esquema **e** a frase da privacidade sobre as notificações                     |
 
 ## O Estúdio fica escuro
 

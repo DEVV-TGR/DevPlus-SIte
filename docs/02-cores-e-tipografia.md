@@ -118,7 +118,9 @@ valores à mão:
 - `public/social/banner-glossy-20261020.png` — arte glossy aprovada, com cores e reflexos incorporados;
 - `app/icon.png` e `app/favicon.ico` — são bitmaps, as cores estão nos pixels.
 
-Os equivalentes estão registados em **`lib/brand.ts` → `BRAND_HEX`**, para renderizações programáticas. O
+Os equivalentes estão registados em **`lib/brand.ts` → `BRAND_HEX`**, para renderizações programáticas — é de
+lá que o manifesto do Estúdio (`app/estudio/manifest.webmanifest/route.ts`) e a `themeColor` do
+`app/estudio/layout.tsx` tiram o fundo, porque um manifesto também não lê CSS. O
 `opengraph-image.tsx` passou a renderizar o bitmap aprovado em 20/10/2026. Desde que o `app/icon.svg` foi substituído pelos
 bitmaps, já não há nenhum ficheiro de código com hex literal — o que resta são
 os pixels, que ninguém consegue rever num diff.
