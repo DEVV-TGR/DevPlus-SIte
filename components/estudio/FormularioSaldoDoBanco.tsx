@@ -33,7 +33,7 @@ export function FormularioSaldoDoBanco({ acao }: { acao: Acao }) {
             id="banco-valor"
             name="valor"
             inputMode="decimal"
-            placeholder="899,67"
+            placeholder="1500,00"
             className={`${CAMPO} tabular-nums`}
             aria-invalid={erros.valor ? true : undefined}
           />
@@ -71,7 +71,7 @@ export function FormularioSaldoDoBanco({ acao }: { acao: Acao }) {
           <input
             id="banco-notas"
             name="notas"
-            placeholder="já com a transferência da Damira…"
+            placeholder="já com a última transferência…"
             className={CAMPO}
           />
         </div>

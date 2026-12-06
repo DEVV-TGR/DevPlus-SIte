@@ -961,7 +961,7 @@ export function partesDoProjeto(
  * dados e as placas pagam-se com o que os clientes pagam todos os meses — é
  * para isso que as mensalidades existem — e o que entra de um projeto é 100 %
  * de quem o fez. Até 2026-12-06 saíam em partes iguais da parte de cada um, e
- * isso fazia a página dizer 550 € a quem tinha ganho 580 €. Ver "O saldo da
+ * a página dizia a cada sócio menos do que ele tinha ganho. Ver "O saldo da
  * conta" no docs/07, onde os custos passaram a viver.
  */
 export function contasDaDivisao(

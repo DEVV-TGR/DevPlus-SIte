@@ -346,8 +346,8 @@ falta pagar-lhe. As regras, todas do pedido:
 - **Os custos do estúdio não saem da divisão.** O que entra de um projeto é
   100 % de quem o fez; a Vercel, o domínio, a base de dados e as placas pagam-se
   com as mensalidades, que existem para isso. Decidido pelo Tomás a 2026-12-06:
-  até aí saíam em partes iguais da parte de cada um, e a página dizia 550 € a
-  quem tinha ganho 580 €. Os custos veem-se agora no fundo das mensalidades —
+  até aí saíam em partes iguais da parte de cada um, e a página dizia a cada
+  sócio menos do que ele tinha ganho. Os custos veem-se agora no fundo das mensalidades —
   ver "O saldo da conta", a seguir.
 - **Só os projetos entregues contam para o "falta pagar".** Os outros aparecem
   à parte, marcados como estimativa, com o que já entrou e o que fica se o
@@ -402,8 +402,8 @@ nunca reescrita). O Estúdio compara-o com os registos **desse dia** — compara
 o banco de há uma semana com os registos de hoje inventava uma diferença por
 cada coisa registada entretanto. Se não bater, diz quanto e em que sentido
 (`compararComOBanco()` em `tipos.ts`): o banco com mais quer dizer uma entrada
-por registar, ou um gasto pago de fora da conta (como a Vercel de agosto, que o
-Tomás pagou do bolso); com menos, uma saída por registar. **A diferença não se
+por registar, ou um gasto pago de fora da conta (por alguém, do próprio bolso);
+com menos, uma saída por registar. **A diferença não se
 esconde com um "acerto"**: é ela que diz que falta registar alguma coisa.
 
 **O saldo do banco pode ser zero ou negativo**, ao contrário de todo o outro
