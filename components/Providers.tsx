@@ -1,81 +1,30 @@
 "use client";
 /** docs: docs/04-componentes-e-padroes.md */
 
-import { ReactLenis, useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
-import { useEffect, useSyncExternalStore } from "react";
-import { gsap, ScrollTrigger } from "@/lib/motion";
-import { noEstudio } from "@/lib/estudio/rotas";
+import { useEffect } from "react";
+import { ScrollTrigger } from "@/lib/motion";
 
 /**
- * Lenis (scroll suave) e a sua ligação ao ScrollTrigger.
+ * **O scroll é do browser.** Não há Lenis nem outra biblioteca de scroll suave,
+ * e isso é a decisão, não uma lacuna.
  *
- * **Os dois têm de partilhar o mesmo relógio.** Cada um traz o seu: o Lenis
- * corre um `requestAnimationFrame` próprio e o GSAP tem o `gsap.ticker`. A
- * correr em separado, o ScrollTrigger lê a posição do scroll de um frame que o
- * Lenis ainda não escreveu, e as entradas disparam um frame atrasadas — o que
- * se vê como um tremor nas secções que entram durante um scroll rápido. Por
- * isso `autoRaf: false` e o `raf` do Lenis passa a ser chamado pelo ticker do
- * GSAP.
+ * O site usou o Lenis até dezembro de 2026. Para fazer o seu deslizar, o Lenis
+ * põe um ouvinte de `wheel` que **não é passivo** e cancela o scroll do
+ * browser: a partir daí cada evento da roda tem de esperar pela thread
+ * principal, e a página só anda quando o JavaScript lhe escreve a posição, um
+ * frame de cada vez. Num trackpad isso troca a inércia do sistema por uma
+ * curva artificial — o "scroll forçado" que se notava, sobretudo nos
+ * capítulos pinados, onde o GSAP já ocupa essa mesma thread a cada frame.
  *
- * O `lagSmoothing(0)` desliga a compensação do GSAP: por omissão, quando um
- * frame demora de mais, o GSAP finge que passou menos tempo do que passou. Isso
- * é bom numa animação isolada e é mau num scroll, onde a posição tem de
- * corresponder ao que o dedo fez.
+ * Sem Lenis, a página rola no **compositor**: a roda e o trackpad movem-na
+ * mesmo com a thread principal ocupada. É o que a Preguiça e a Damira
+ * (`docs/ROLAGEM-NATIVA.md` de cada uma) concluíram pelo mesmo caminho.
+ * A suavidade das animações continua a vir do `scrub` de cada ScrollTrigger,
+ * que interpola a animação e não a página — ver docs/04.
  */
-/**
- * A ligação em si, num componente **dentro** do `ReactLenis`.
- *
- * Não é arrumação: é a única forma de a apanhar. O `ReactLenis` cria a
- * instância no seu próprio `useEffect` e guarda-a em **estado**, e o
- * `useImperativeHandle` que preenche a `ref` depende desse estado — ou seja, a
- * `ref` só passa a ter `.lenis` num render posterior. Um `useEffect` no pai com
- * `[]` corre antes disso e lê `undefined`, desiste, e nunca mais tenta.
- *
- * O preço disso não é o tremor que a ligação evita: com `autoRaf: false`,
- * **ninguém chega a chamar o `raf` do Lenis**. Ele continua a apanhar a roda do
- * rato e a travar o scroll nativo, mas nunca aplica o seu — a página fica presa
- * no sítio, e só as teclas (que o browser trata sozinho) é que a mexem. O
- * `useLenis` lê a instância do contexto e volta a correr quando ela existe.
- */
-function LigarAoTicker() {
-  const lenis = useLenis();
-
-  useEffect(() => {
-    if (!lenis) return;
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      lenis.off("scroll", ScrollTrigger.update);
-      gsap.ticker.remove(tick);
-      gsap.ticker.lagSmoothing(500, 33);
-    };
-  }, [lenis]);
-
-  return null;
-}
-
-const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-function subscribeMotion(callback: () => void) {
-  const media = window.matchMedia(reducedMotionQuery);
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
-const readMotion = () => window.matchMedia(reducedMotionQuery).matches;
-const serverMotion = () => false;
-
 export default function Providers({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const reducedMotion = useSyncExternalStore(
-    subscribeMotion,
-    readMotion,
-    serverMotion,
-  );
 
   /*
     As posições de arranque do ScrollTrigger são medidas antes de as imagens
@@ -130,33 +79,5 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     };
   }, [pathname]);
 
-  /* **O Estúdio não leva scroll suave**, e não é questão de gosto.
-
-     No site público o Lenis é a intenção: a página desliza, e uma pessoa que
-     chega para ler passa lá segundos. O Estúdio é uma ferramenta que se usa
-     todos os dias, e ali o mesmo efeito chama-se lag — tira-se a mão da roda e
-     a lista de projetos continua a andar mais meio segundo até parar onde já
-     devia estar. Quem procura uma linha numa tabela quer que ela pare onde a
-     largou.
-
-     E é também o que o cabeçalho `sticky` do Estúdio pedia: o Lenis translada o
-     conteúdo a cada frame, e por baixo de um `backdrop-blur-md` isso obriga o
-     browser a recalcular o desfoque contra fundo novo em todos os frames. Sem
-     Lenis o scroll é o do browser e o desfoque volta a custar o que deve.
-
-     Desligar assim, e não com `smoothWheel: false`, é de propósito: o
-     componente sai da árvore e o Lenis não chega a arrancar o seu `rAF`. Ver a
-     lacuna "Raiz própria" em docs/07 — quando os PR #54 e #65 fundirem, isto
-     resolve-se melhor com `app/(site)` e `app/(estudio)`, e esta verificação
-     desaparece com a `CascaDoSite`. */
-  if (noEstudio(pathname) || reducedMotion) {
-    return <>{children}</>;
-  }
-
-  return (
-    <ReactLenis root options={{ autoRaf: false }}>
-      <LigarAoTicker />
-      {children}
-    </ReactLenis>
-  );
+  return <>{children}</>;
 }

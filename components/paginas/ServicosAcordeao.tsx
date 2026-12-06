@@ -4,7 +4,7 @@
 import { MaterialGround } from "@/components/atelier/MaterialGround";
 import Image from "next/image";
 import { useCallback, useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP, comPausa } from "@/lib/motion";
+import { gsap, ScrollTrigger, useGSAP, comPausa, PIN_NATIVO } from "@/lib/motion";
 import { atelierAssets } from "@/components/atelier/assets";
 import { services } from "@/lib/services";
 import { contactoCom } from "@/lib/contacto";
@@ -102,6 +102,8 @@ export function ServicosAcordeao() {
           start: "top top",
           end: () => `+=${comPausa(animacao()).total}`,
           pin: palco,
+          /* Scroll nativo: ver `PIN_NATIVO` em lib/motion.ts. */
+          anticipatePin: PIN_NATIVO,
           scrub: 0.6,
           invalidateOnRefresh: true,
           onUpdate: (self) => {

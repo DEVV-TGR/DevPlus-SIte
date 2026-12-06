@@ -253,8 +253,9 @@ projeto.
 
 ### Refinamento das molduras e do carril
 
-O ecrã percorrível de `Dispositivos` declara `data-lenis-prevent`: roda e
-trackpad ficam no scroll da captura, mesmo com o Lenis ativo. As proporções
+O ecrã percorrível de `Dispositivos` rola por dentro com o scroll nativo:
+roda e trackpad ficam no scroll da captura enquanto ela tiver por onde andar.
+As proporções
 1440/900 e 390/844 mantêm-se. Os dois grupos de tópicos têm snap horizontal
 em mobile e duas colunas em desktop, preservando o texto curto aprovado.
 O carril mobile do portfólio destaca visualmente o cartão ativo com aresta,

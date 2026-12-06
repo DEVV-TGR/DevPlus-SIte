@@ -81,7 +81,7 @@ Uma `<section>` com padding próprio ou um `<div class="max-w-6xl mx-auto">` nov
 | `Testimonials`    | o que os clientes dizem, na homepage a seguir aos serviços                 | inventar a frase de um cliente para encher a secção — ver abaixo                           |
 | `Wordmark`        | o logótipo com link para "/"                                               | ver `docs/03`                                                                              |
 | `Lockup` / `Logo` | o logótipo "D+" e o "+" isolado                                            | desenhar o logótipo à mão em SVG — ver `docs/03`                                           |
-| `Providers`       | Lenis (só no site público), e a ligação dele ao ScrollTrigger              | acrescentar providers sem necessidade; ligar o Lenis no Estúdio — ver abaixo; separar os relógios do Lenis e do GSAP; ir buscar a instância por `ref` em vez do `useLenis` |
+| `Providers`       | o `refresh` do ScrollTrigger depois do `load` e dos breakpoints            | acrescentar providers sem necessidade; voltar a pôr uma biblioteca de scroll suave (Lenis ou outra) — ver "O scroll é do browser" |
 
 Secções encadeadas levam **`top={false}`** na segunda em diante, para o
 espaçamento não duplicar. É o padrão em toda a homepage. Há também
@@ -511,18 +511,29 @@ uma medição a 120 fps sobre um site de referência, registada em
   desliga o avanço automático (lê a mesma preferência em JS, porque o movimento é
   scroll e não animação CSS) e `globals.css` acrescenta-lhe snap: continua a
   arrastar-se, só não anda sozinho.
-- **O scroll suave é do site público, e só dele.** O `Providers` não monta o
-  `ReactLenis` em `/estudio` (o predicado é o `noEstudio()` de
-  `lib/estudio/rotas.ts`, para o prefixo não andar copiado por ficheiros).
-  A razão é que o mesmo efeito muda de nome consoante quem está do outro lado:
-  numa página de marketing, onde se chega para ler, chama-se deslizar; numa
-  ferramenta que se abre todos os dias para procurar uma linha numa tabela,
-  chama-se lag — larga-se a roda e a lista continua a andar até parar onde já
-  devia estar. Some-se-lhe o cabeçalho `sticky` do Estúdio: o Lenis translada o
-  conteúdo a cada frame, e por baixo de um `backdrop-blur-md` isso obriga o
-  browser a refazer o desfoque contra fundo novo em todos os frames.
-  **Desliga-se tirando o componente da árvore, não com `smoothWheel: false`** —
-  assim o Lenis nem chega a arrancar o `rAF`. Ver docs/07.
+- **O scroll é do browser, no site todo.** Não há Lenis nem outra biblioteca de
+  scroll suave — saiu em dezembro de 2026, e não por esquecimento. Para fazer o
+  seu deslizar, o Lenis punha na `window` ouvintes de `wheel` e `touchmove`
+  **não passivos** e cancelava o scroll do browser: cada evento da roda passava
+  a esperar pela thread principal, e a página só andava quando o JavaScript lhe
+  escrevia a posição, frame a frame. Num trackpad isso troca a inércia do
+  sistema por uma curva artificial, e nos capítulos pinados, onde o GSAP já
+  ocupa a mesma thread, lia-se como scroll pesado e forçado. Sem ele a página
+  rola no compositor, mesmo com a thread principal ocupada — a mesma conclusão
+  a que chegaram a Preguiça e a Damira (`docs/ROLAGEM-NATIVA.md` de cada uma).
+  **A suavidade das animações não se perdeu**: vem do `scrub` de cada
+  ScrollTrigger, que interpola a *animação* e não a página. Os valores de
+  `scrub` ficaram todos como estavam.
+- **Os pins levam `anticipatePin: PIN_NATIVO`** (`lib/motion.ts`). Com o scroll
+  no compositor, o ScrollTrigger só prende o palco quando o JavaScript corre, e
+  num gesto rápido isso é um frame depois de a página passar o início: o palco
+  sobe uns píxeis e volta. O `anticipatePin` aplica o pin esse bocadinho mais
+  cedo. Um pin novo leva-o também.
+- **Uma imagem dentro de uma cena `hidden` não é `lazy`.** Num `display: none`
+  o browser só pede uma imagem `lazy` quando ela aparece — nas cenas dos
+  serviços, isso era no instante da troca, a meio do pin, e a descodificação
+  caía nesse frame como um soluço do scroll. As quatro figuras do
+  `ServicosMostra` são `eager`.
 - **A faixa de projetos move-se por `scrollLeft`, não por `translateX`.** É o que a
   torna agarrável: quem quer voltar a um projeto que passou arrasta-o de volta em
   vez de esperar pela volta. Vem de borla o dedo, o trackpad, a roda com shift e as
@@ -575,10 +586,10 @@ uma medição a 120 fps sobre um site de referência, registada em
   a `opacity:0` e quem não executa JavaScript vê uma página em branco. O `Reveal`
   tem ainda um temporizador de segurança: se o observador de viewport não disparar
   (renderizadores headless, separadores em segundo plano), mostra-se ao fim de 1,2 s.
-- **O `<html>` leva `suppressHydrationWarning`, e é preciso.** Duas coisas lhe mexem
-  no `class` antes de o React hidratar: o script da classe `js`, acima, e o Lenis,
-  que lhe põe `lenis lenis-smooth` ao arrancar. O servidor manda
-  `class="…__variable"` e o browser já tem mais três classes — diferença que o React
+- **O `<html>` leva `suppressHydrationWarning`, e é preciso.** O script da classe
+  `js`, acima, mexe-lhe no `class` antes de o React hidratar, e troca o
+  `data-theme` (e, no Estúdio, acrescenta `data-area`). O servidor manda
+  `class="…__variable"` e o browser já tem mais uma classe — diferença que o React
   reporta como erro de hidratação na consola. O `suppressHydrationWarning` cala-o
   **só nesse elemento e só nos atributos dele**; a árvore por baixo continua
   verificada. **Não o alastres ao `<body>` nem a componentes:** aí um aviso destes é
@@ -668,22 +679,12 @@ Cinco coisas que partiram o site e a razão de cada uma. Não as desfaças:
   criado no seu escopo. Revertê-lo duas vezes, com o StrictMode a montar e
   desmontar, matava a timeline da segunda montagem — e o bloco ficava preso no
   estado inicial, com `opacity: 0` escrito no `style`.
-- **O Lenis e o GSAP partilham um relógio só.** `autoRaf: false` no Lenis, e o
-  `raf` dele passa a ser chamado pelo `gsap.ticker`. A correr em separado, o
-  ScrollTrigger lê a posição de um frame que o Lenis ainda não escreveu, e as
-  entradas disparam um frame atrasadas — vê-se como tremor durante um scroll
-  rápido.
-- **Essa ligação faz-se com o `useLenis`, de dentro do `ReactLenis`, e nunca
-  por uma `ref` do componente que o renderiza.** O `ReactLenis` cria a instância
-  no seu `useEffect` e guarda-a em estado; a `ref` só passa a ter `.lenis` num
-  render posterior, portanto um `useEffect` com `[]` no pai lê `undefined`,
-  desiste, e nunca mais tenta. **E com `autoRaf: false` o preço não é o tremor:
-  é ninguém chamar o `raf`.** O Lenis continua a apanhar a roda do rato e a
-  travar o scroll nativo sem aplicar o seu — a página fica imóvel à roda, e só
-  as teclas, que o browser trata sozinho, é que a mexem. Foi assim que o site
-  esteve, e nenhuma verificação dava por isso porque o
-  `scripts/verificar-scroll.mjs` rolava com `window.scrollTo`. Hoje a primeira
-  coisa que ele faz é dar uma volta à roda e confirmar que a página anda.
+- **O verificador roda com a roda do rato antes de tudo.** O
+  `scripts/verificar-scroll.mjs` rola com `window.scrollTo`, que passa ao lado
+  de qualquer coisa que se meta entre a roda e a página. Foi assim que o site
+  esteve imóvel à roda, no tempo do Lenis, sem nenhuma verificação dar por isso;
+  por isso a primeira coisa que ele faz é dar uma volta à roda e confirmar que a
+  página anda. Fica: é barato, e é a única forma de apanhar a próxima vez.
 
 E uma regra nova em `app/globals.css`, que faz par com a que já lá estava:
 
@@ -922,7 +923,8 @@ endpoint devolve `500` e regista o erro — **nunca** finge que enviou. Ver
 | a poeira do `Fecho`               | nenhuma semente acima de 0,22 e nenhuma rotação perto de 45°; se subires a opacidade, volta a medir o texto por cima — os números estão no `docs/02` |
 | as ilustrações da homepage        | volta a correr `python3 scripts/otimizar-ilustra.py <ficheiro>`; PNG por otimizar não entram em `public/` |
 | qualquer coisa com scroll         | corre `node scripts/verificar-scroll.mjs` nas três passagens (normal, `--mobile`, `--reduzido`)          |
-| a ligação do Lenis ao GSAP        | rola com a **roda do rato** antes de dar por bom — o `window.scrollTo` é nativo e passa ao lado da avaria |
+| a forma como a página rola        | nada de bibliotecas de scroll suave; rola com a **roda do rato** e confirma que `window` não tem ouvintes de `wheel`/`touchmove` não passivos |
+| acrescentares um pin              | `anticipatePin: PIN_NATIVO`, como os outros                                                               |
 | acrescentares uma secção pinada   | nada no `Cruz`: o `end: "max"` acompanha sozinho. Confirma na mesma que o verificador diz "anda até ao fim" |
 | os grounds de um capítulo         | o `de` **e** o `cor` da `Curva` que lhe fica ao lado, em `app/page.tsx` — são dois, e o errado é sempre o que se esquece |
 | um ground de capítulo para claro  | o `ground="claro"` da `Curva` que lhe fica ao lado — sem ele os ecos e a costura desaparecem sobre o creme |
@@ -953,7 +955,7 @@ endpoint devolve `500` e regista o erro — **nunca** finge que enviou. Ver
 | o serviço de envio ou o remetente | `app/api/contacto/route.ts`, `site.emailFrom` em `lib/site.ts`, a tabela do `docs/01` e os registos DNS   |
 | um dos limites do endpoint        | a tabela de "As defesas do endpoint" — o número no doc e o do `route.ts` têm de dizer o mesmo             |
 | o plano do Resend                 | o `TETO_DIARIO` em `app/api/contacto/route.ts`, que existe para ficar abaixo da quota desse plano         |
-| o que o `Providers` monta         | confirma o que acontece em `/estudio` — o Lenis está lá desligado de propósito, e não por esquecimento |
+| o que o `Providers` monta         | nada que trave a roda: o scroll é do browser, no site e no Estúdio                                        |
 | onde vive o `.grain-overlay`      | é textura do site público e mora na `CascaDoSite`; a regra CSS continua em `app/globals.css` (docs/02) |
 
 ### Adaptação dos capítulos imersivos
@@ -964,8 +966,7 @@ fica centrada e o texto tem uma área própria em baixo. A indicação QR/NFC e 
 visíveis sem se sobrepor à figura. A galeria desktop limita a altura da capa
 pelo viewport, para as setas caberem também em portáteis de 768px de altura.
 
-Com movimento reduzido, o `Providers` desmonta também o Lenis e usa o scroll
-nativo. A galeria deixa de ter pin; no processo, a fila mobile/tablet ganha
+Com movimento reduzido o scroll é o nativo, como sempre. A galeria deixa de ter pin; no processo, a fila mobile/tablet ganha
 overflow horizontal nativo, para os quatro passos continuarem acessíveis. A
 roda dos serviços mantém escolha manual, sem animação nem pin.
 
@@ -1036,7 +1037,7 @@ vídeo (o Chromium headless não traz H.264):
   com capturas de hero, galeria (início, meio, fim), `NaMesa`, processo (início,
   meio, fim), as quatro cenas dos serviços, pacotes e rodapé: zero overflow
   horizontal e zero erros de consola;
-- movimento reduzido a 390 e 1366: sem pins nem Lenis, nenhum texto com
+- movimento reduzido a 390 e 1366: sem pins, nenhum texto com
   opacidade 0, leque estático pelo CSS, fila e galeria com scroll nativo,
   escolha manual dos serviços;
 - teclado: setas, Home e End da galeria com contador, progresso e setas
@@ -1119,7 +1120,7 @@ Chromium headless da cache local, nos dois temas:
 - telemóvel com toque emulado: gesto horizontal troca o projeto, o vertical
   continua a rolar a página; carris do portfólio e dos serviços avançam; no
   caso, a vista Telemóvel tem proporção 0,462 e o scroll fica dentro do ecrã;
-- movimento reduzido nos dois temas: sem pins nem Lenis, nada escondido,
+- movimento reduzido nos dois temas: sem pins, nada escondido,
   cartões sem transição, carrossel e roda manuais;
 - contraste AA de todo o texto visível (incluindo navegação, rodapé e o
   formulário em erro), 1366 e 390px, nos dois temas: zero falhas;

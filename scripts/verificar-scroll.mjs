@@ -7,11 +7,11 @@
  * avarias vivem entre os dois que se olhou.
  *
  * Antes de tudo verifica a coisa mais básica de todas: se a **roda do rato**
- * mexe a página. Parece absurdo ter de o testar, e não é — o Lenis corre com
- * `autoRaf: false` e é o ticker do GSAP que o alimenta; quando essa ligação se
- * partiu, ele continuou a travar o scroll nativo sem aplicar o seu, e a página
- * ficou imóvel à roda. Todo o resto deste script usa `window.scrollTo`, que é
- * nativo e passa ao lado do problema.
+ * mexe a página. Parece absurdo ter de o testar, e não é — no tempo do Lenis
+ * (que saiu em dezembro de 2026), a ligação dele ao ticker do GSAP partiu-se,
+ * ele continuou a travar o scroll nativo sem aplicar o seu, e a página ficou
+ * imóvel à roda. Todo o resto deste script usa `window.scrollTo`, que é nativo
+ * e passa ao lado de qualquer coisa que se meta entre a roda e a página.
  *
  * Em `--mobile` verifica ainda quatro coisas que só são defeito num ecrã
  * estreito, e que passaram todas despercebidas à primeira ronda:

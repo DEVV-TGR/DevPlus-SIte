@@ -149,4 +149,18 @@ export function comPausa(animacao: number) {
   };
 }
 
+/**
+ * O `anticipatePin` de todos os pins do site.
+ *
+ * Com o scroll nativo (o site deixou o Lenis em dezembro de 2026, ver o
+ * `Providers`), a página rola no compositor do browser e o ScrollTrigger só
+ * prende o palco quando o JavaScript corre — um frame depois, num gesto
+ * rápido. Nesse frame o palco já subiu uns píxeis e depois volta ao sítio: um
+ * pequeno salto à entrada de cada capítulo pinado. O `anticipatePin` lê a
+ * velocidade do scroll e aplica o pin esse bocadinho mais cedo. `1` é o valor
+ * que o GSAP recomenda; não muda nada no desenho, só a altura em que o pin
+ * entra.
+ */
+export const PIN_NATIVO = 1;
+
 export { gsap, ScrollTrigger, useGSAP };

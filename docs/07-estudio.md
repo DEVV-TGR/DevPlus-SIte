@@ -917,7 +917,7 @@ Estúdio. Quando isto voltar a parecer lento, começa por medir a rede — o
 `x-vercel-id`, a região da base e o tamanho do pool — antes de mexer no SQL.
 
 **A parte que se sente e não se mede** é outra, e está em docs/04: o Lenis
-deixou de suavizar o scroll aqui. O tempo até a página aparecer é o que as
+deixou de suavizar o scroll aqui (e, desde dezembro de 2026, no site todo). O tempo até a página aparecer é o que as
 tabelas acima contam; o scroll a continuar a andar depois de se largar a roda
 não aparece em medição nenhuma e era metade da sensação de peso.
 
@@ -1030,10 +1030,9 @@ Trabalho conhecido em falta. Apaga a linha quando estiver feita.
 - [ ] **Raiz própria.** Quando os PR #54 e #65 fundirem, ver se o Estúdio não
       fica melhor com `app/(site)` e `app/(estudio)` em vez da `CascaDoSite` —
       resolvia o rodapé no payload, e arrumava de vez as três verificações de
-      `noEstudio()` que hoje andam espalhadas pela `CascaDoSite` e pelo
-      `Providers`. **O Lenis já não faz parte desta lacuna**: está desligado no
-      Estúdio desde o PR da latência, e a raiz própria só tornaria a decisão
-      estrutural em vez de uma condição.
+      `noEstudio()` que hoje andam espalhadas pela `CascaDoSite`. **O Lenis já
+      não faz parte desta lacuna**: saiu do site todo em dezembro de 2026, e o
+      `Providers` deixou de perguntar pelo Estúdio.
 - [ ] **Confirmar quem aloja a base** antes de fundir. `app/privacidade/page.tsx`
       diz que é a Vercel. Se a base acabar noutro sítio, essa frase muda e a data
       de "Última atualização" sobe outra vez.

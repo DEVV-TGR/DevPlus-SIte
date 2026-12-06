@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRef, useSyncExternalStore, type CSSProperties } from "react";
 import {
   MOVIMENTO,
+  PIN_NATIVO,
   ScrollTrigger,
   gsap,
   useGSAP,
@@ -342,6 +343,8 @@ export function ServicosMostra() {
         start: "top top",
         end: () => `+=${comPausa(animacao()).total}`,
         pin: palco,
+        /* Scroll nativo: ver `PIN_NATIVO` em lib/motion.ts. */
+        anticipatePin: PIN_NATIVO,
         scrub: 0.5,
         onUpdate: (self) => {
           if (sobreRoda.current) return;
@@ -501,7 +504,13 @@ export function ServicosMostra() {
                   alt={FIGURAS[i].alt}
                   width={760}
                   height={760}
-                  loading="lazy"
+                  /* `eager`, e não `lazy`: as cenas 02–04 estão `hidden`, e uma
+                     imagem `lazy` num `display: none` só pede o ficheiro quando
+                     aparece — ou seja no instante da troca, a meio do pin, e a
+                     descodificação caía nesse frame como um soluço do scroll.
+                     São quatro ficheiros de ~50 KB, e a secção está quatro
+                     capítulos abaixo da dobra. */
+                  loading="eager"
                   sizes="(min-width: 1280px) 37vw, (min-width: 768px) 32vw, 86vw"
                   className="w-full object-contain"
                 />
