@@ -77,7 +77,7 @@ export function Footer() {
                 <Logo className="h-12 w-12 transition-transform duration-300 hover:rotate-90 sm:h-14 sm:w-14" />
               </Link>
               <p className="mt-5 max-w-sm text-sm text-paper-ink">
-                Estúdio de web design e desenvolvimento. Sites, menus digitais e
+                Estúdio de web design e desenvolvimento. Sites, lojas online e
                 plataformas para negócios que gostam de mandar no que é seu.
               </p>
             </Reveal>

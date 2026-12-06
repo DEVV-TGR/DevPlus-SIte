@@ -71,9 +71,8 @@ export default function ContactoPage() {
                 Vamos falar sobre o{"\u00a0"}teu{"\u00a0"}<em>projeto.</em>
               </h1>
               <p className="mt-5 max-w-[44ch] text-lg text-muted">
-                Conta-nos o que tens em mente. Pode ser um projeto pronto a
-                arrancar ou só uma ideia ainda por arrumar — respondemos na
-                mesma.
+                Pode ser um projeto pronto a arrancar ou só uma ideia ainda
+                por arrumar. Respondemos na mesma.
               </p>
             </div>
 
@@ -168,8 +167,8 @@ export default function ContactoPage() {
                         ))}
                       </ul>
                       <p className="text-sm text-muted">
-                        O WhatsApp ainda está a caminho. Para falar connosco
-                        hoje, o email é o caminho mais rápido.
+                        O WhatsApp chega em breve. Até lá, liga-nos ou
+                        escreve-nos.
                       </p>
                     </dd>
                   </div>

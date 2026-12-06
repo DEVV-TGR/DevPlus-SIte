@@ -43,7 +43,7 @@ const PASSOS = [
     n: "01",
     t: "Conversa",
     d: "Sentamo-nos contigo a perceber o negócio, quem são os teus clientes e o que queres ganhar com isto. Sem isso, o resto é decoração.",
-    entrega: "Objetivos alinhados",
+    entrega: "Um plano claro",
     pousa: { x: -31, y: 8, r: -5 },
     atira: { x: -78, y: 34, r: -30 },
   },
@@ -51,15 +51,15 @@ const PASSOS = [
     n: "02",
     t: "Design",
     d: "Mostramos-te o site desenhado antes de ele existir. Vês, dizes o que mudarias, e só depois se escreve código.",
-    entrega: "Design validado",
+    entrega: "O design aprovado por ti",
     pousa: { x: -10.5, y: 13, r: 4 },
     atira: { x: -21, y: 95, r: 22 },
   },
   {
     n: "03",
     t: "Construção",
-    d: "Abre depressa, funciona bem no telemóvel e aparece nas pesquisas. Não são extras que se pedem, é como fazemos.",
-    entrega: "Site construído",
+    d: "Abre depressa, funciona bem no telemóvel e aparece nas pesquisas. Não são extras que se pedem — é como fazemos.",
+    entrega: "O site pronto a testar",
     pousa: { x: 10.5, y: 8, r: -3 },
     atira: { x: 21, y: 95, r: -20 },
   },
@@ -67,7 +67,7 @@ const PASSOS = [
     n: "04",
     t: "No ar",
     d: "Pomos o site online, acompanhamos os primeiros dias e afinamos o que for preciso. E ficamos cá para o que vier a seguir.",
-    entrega: "Lançamento e acompanhamento",
+    entrega: "O site no ar, e nós por perto",
     pousa: { x: 31, y: 13, r: 5 },
     atira: { x: 78, y: 34, r: 30 },
   },
@@ -273,8 +273,8 @@ export function ComoTrabalhamos() {
             Como <em className="font-medium text-acento">trabalhamos.</em>
           </h2>
           <p className="mx-auto mt-4 max-w-[40ch] text-muted">
-            Metade dos sites da tua rua saiu do mesmo template. O teu não sai:
-            passa por aqui.
+            Muitos sites saem todos do mesmo molde. O teu começa numa
+            conversa.
           </p>
         </div>
 
@@ -325,7 +325,7 @@ export function ComoTrabalhamos() {
                     {p.d}
                   </p>
                   <p className="mt-auto grid gap-1 pt-7">
-                    <span className="text-sm text-muted">O que levamos daqui</span>
+                    <span className="text-sm text-muted">No fim deste passo</span>
                     <strong className="font-semibold">{p.entrega}</strong>
                   </p>
                 </div>

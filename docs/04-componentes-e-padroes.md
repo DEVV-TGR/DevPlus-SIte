@@ -123,7 +123,14 @@ não foi gerado: continua a ser o `Logo`. O prompt e os ficheiros estão em
 `docs/08-home-remake.md`.
 
 O convite continua integrado no rodapé, igual nas páginas públicas. Os grounds
-alternam com `Curva`: bg → paper → bg-deep → bg. O “+” acompanha o percurso
+alternam com `Curva`: bg → paper → bg-deep → bg.
+
+**Nenhuma página tem convite próprio no fim.** O `/portfolio` tinha uma placa
+"O próximo pode ser o teu", mesmo antes do convite do rodapé — dois convites
+seguidos, o defeito do #73. Saiu em dezembro de 2026: a página acaba no índice
+de projetos (`capitulo-fundo`), e a classe `portfolio-fim` faz o
+`--fim-ground` passar a `--bg-deep` em `app/globals.css`, como a home faz com
+os pacotes. Uma página que acabe noutro ground precisa da mesma regra. O “+” acompanha o percurso
 inteiro; nenhuma animação é exigida a quem pede movimento reduzido.
 
 ### O percurso do "+" mede-se de zero a `"max"`
@@ -1072,7 +1079,8 @@ e porquê:
   `NaMesa` vidro, processo cristal, serviços vidro (no palco pinado, não na
   secção), pacotes cetim. As junções continuam a ser as `Curva`, agora por
   papel (`ground="base|papel|verde|quente|fim"`); o rodapé lê `--fim-ground`, e
-  a home troca-o com `html:has(.home-packages)`.
+  a home troca-o com `html:has(.home-packages)` e o portfólio com
+  `html:has(.portfolio-fim)`.
 - **Pacotes da home.** Três placas `MaterialSurface` (grafite no escuro,
   cristal no claro, Website em forest/mint) com o objeto de cada pacote —
   folha, camadas, expositor — e as colunas comparáveis. Capítulo quente.

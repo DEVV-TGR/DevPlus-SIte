@@ -274,8 +274,8 @@ export function Fecho() {
             data-reveal
             className="mx-auto mt-5 max-w-[42ch] text-lg text-primary-ink"
           >
-            Mesmo que ainda seja só uma ideia. Respondemos depressa e dizemos-te
-            logo se é trabalho para nós.
+            Mesmo que ainda seja só uma ideia. Respondemos depressa e fazemos-te
+            uma demo grátis da parte visual.
           </p>
 
           <div data-linha data-reveal className="mt-8 flex justify-center">
