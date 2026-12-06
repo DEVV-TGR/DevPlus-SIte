@@ -144,6 +144,18 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: cabecalhosDeSeguranca,
       },
+      /* O service worker das notificações do Estúdio (docs/07). Sem cache: o
+         browser só procura uma versão nova quando o ficheiro mudou, e um
+         service worker velho em cache ficava a mostrar as notificações à
+         maneira antiga durante dias. Os cabeçalhos de segurança de cima
+         continuam a aplicar-se — a CSP (`script-src 'self'`) já o cobre. */
+      {
+        source: "/estudio-sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
     ];
   },
 };

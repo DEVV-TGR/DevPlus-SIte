@@ -1,5 +1,6 @@
 /** docs: docs/07-estudio.md */
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { BRAND_HEX } from "@/lib/brand";
 
 /**
  * O invólucro de todo o Estúdio, entrada incluída.
@@ -23,7 +24,18 @@ export const metadata: Metadata = {
      segundo. Ver docs/01. */
   robots: { index: false, follow: false },
   title: "Estúdio",
+  /* O Estúdio instala-se no ecrã principal, como uma app, para as notificações
+     da manhã — no iPhone, sem isto, não há notificações. O manifesto e os
+     ícones vivem só aqui: o site público não se oferece para instalar. Ver
+     "As notificações" no docs/07. */
+  manifest: "/estudio/manifest.webmanifest",
+  icons: { apple: "/estudio/icone-180.png" },
+  appleWebApp: { capable: true, title: "Estúdio", statusBarStyle: "black-translucent" },
 };
+
+/* A cor da barra do sistema na app instalada — o fundo da marca, do
+   `BRAND_HEX` (docs/02). */
+export const viewport: Viewport = { themeColor: BRAND_HEX.bg };
 
 export default function EstudioLayout({
   children,
