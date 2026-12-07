@@ -64,29 +64,6 @@ const catalogo: Project[] = [
       "Desenhámos e desenvolvemos o site em português e inglês, com uma apresentação própria dos cocktails e snacks. Criámos a ementa digital e o painel que permite à equipa gerir a carta. Nas mesas, os suportes com QR codes e NFC abrem a ementa: basta ler o código com a câmara ou aproximar um telemóvel compatível. Os acessos por mesa podem ser acompanhados no painel, ligando a experiência no espaço à ferramenta de gestão.",
   },
   {
-    slug: "cafe-avenida",
-    name: "Café Avenida",
-    // Oculto a 19 de outubro, por pedido do utilizador (docs/06).
-    oculto: true,
-    client: "Café Avenida",
-    category: "Café & restauração",
-    year: "2026",
-    updatedAt: "2026-10-16",
-    status: "concluido",
-    url: "https://cafe-avenida.vercel.app",
-    image: "/capas/cafe-avenida.jpg",
-    imageAlt:
-      "Página inicial do Café Avenida, com fotografia do espaço e acesso à ementa.",
-    summary:
-      "Uma casa com presença própria na web. Site e ementa em três línguas, acessíveis no telemóvel por QR code.",
-    services: ["Web Design", "Desenvolvimento", "Menus & Ecrãs Digitais"],
-    accent: "accent",
-    overview:
-      "O Café Avenida, em Alpendurada, precisava de um site que apresentasse o espaço, mostrasse as sugestões da casa e desse acesso simples à ementa, tanto antes da visita como à mesa.",
-    contribution:
-      "Criámos o site com fotografias do espaço, galeria, sugestões, localização e horário com indicação de aberto ou fechado. A ementa está disponível em português, inglês e francês, organizada por categorias e preparada para consulta no telemóvel. Os QR codes nas mesas dão acesso direto à carta, e as imagens otimizadas mantêm a navegação leve.",
-  },
-  {
     slug: "damira",
     name: "Confeitaria Damira",
     client: "Confeitaria Damira",
@@ -213,17 +190,6 @@ export const notasDoCaso: Record<string, { preciso: string[]; feito: string[] }>
       "Site em português e inglês.",
       "Ementa digital e painel de gestão.",
       "QR code e NFC nas mesas.",
-    ],
-  },
-  "cafe-avenida": {
-    preciso: [
-      "Apresentar o espaço e as sugestões da casa.",
-      "Facilitar o acesso à ementa antes e durante a visita.",
-    ],
-    feito: [
-      "Site com galeria, localização e horário.",
-      "Ementa em português, inglês e francês.",
-      "QR codes nas mesas.",
     ],
   },
   "taskuinha-do-pirata": {
@@ -457,10 +423,6 @@ export const capturas: Record<string, { desktop: Captura; mobile: Captura }> = {
     desktop: { src: "/casos/cafe-preguica-desktop-20261019.webp", width: 1440, height: 8367 },
     mobile: { src: "/casos/cafe-preguica-mobile-20261019.webp", width: 390, height: 9547 },
   },
-  "cafe-avenida": {
-    desktop: { src: "/casos/cafe-avenida-desktop-20261019.webp", width: 1440, height: 5226 },
-    mobile: { src: "/casos/cafe-avenida-mobile-20261019.webp", width: 390, height: 5469 },
-  },
   "taskuinha-do-pirata": {
     desktop: { src: "/casos/taskuinha-do-pirata-desktop-20261019.webp", width: 1440, height: 7263 },
     mobile: { src: "/casos/taskuinha-do-pirata-mobile-20261019.webp", width: 390, height: 8452 },
@@ -491,7 +453,6 @@ export function getProject(slug: string): Project | undefined {
 /** Seleção editorial da home, independente da ordem do catálogo completo. */
 export const HOME_PROJECT_SLUGS = [
   "cafe-preguica",
-  "cafe-avenida",
   "jsk",
   "antonio-home-repair",
   "imperio-auto-concept",

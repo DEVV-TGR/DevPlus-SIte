@@ -343,8 +343,8 @@ falta pagar-lhe. As regras, todas do pedido:
   projeto parecer pior do que é.
 - **Por defeito, partes iguais por todos os sócios**, e isso não se escreve: um
   projeto sem linhas em `partes` segue a regra. Só se escrevem as exceções, na
-  aba Dinheiro da ficha ("à medida") — o café Avenida, por exemplo, divide-se
-  só entre o Gonçalo e o Sobral.
+  aba Dinheiro da ficha ("à medida") — um projeto em que um dos três não
+  entrou, por exemplo, divide-se só entre os outros dois.
 - **A comissão de quem arranjou o cliente sai primeiro**, e o resto divide-se
   pelas partes. Na Confeitaria Damira são 15 % para o Rodas e o resto a meias.
   É uma comissão, e não uma parte de 15 %, porque é assim que se fala dela: "este

@@ -30,7 +30,7 @@ As cores da interface continuam a vir exclusivamente dos tokens.
 
 ## Conteúdo real
 
-Preguiça e Avenida estão concluídos por confirmação do Gonçalo. A Damira está
+Preguiça e Avenida estão concluídos por confirmação do Gonçalo. (O Avenida saiu do site a 7 de dezembro — docs/06.) A Damira está
 em desenvolvimento. Os restantes trabalhos da home preservam os casos existentes.
 O vídeo de QR/NFC foi fornecido pelo Gonçalo e está só no caso do Preguiça,
 com controlos, poster e `preload="none"`. A derivada 720px sem áudio tem ~2 MB;

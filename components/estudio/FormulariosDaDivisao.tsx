@@ -145,7 +145,7 @@ export function FormularioLevantamento({
         <input
           id="levantamento-notas"
           name="notas"
-          placeholder="do café Avenida, transferência…"
+          placeholder="da divisão de dezembro, transferência…"
           className={CAMPO}
         />
       </div>

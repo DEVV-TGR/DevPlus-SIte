@@ -27,14 +27,13 @@ copia. Vai lá ver quais são e em que estado estão.
 ## Regras que não estão no código
 
 **O catálogo e a seleção da home são independentes.** `HOME_PROJECT_SLUGS` em
-`lib/projects.ts` determina os sete projetos e a ordem da galeria da home;
+`lib/projects.ts` determina os seis projetos e a ordem da galeria da home;
 `homeProjects` resolve os slugs e falha se algum não existir. O catálogo completo
 continua a alimentar o índice, as rotas estáticas e o próximo projeto.
 
-Entraram Café Preguiça e Café Avenida, concluídos por confirmação do Gonçalo,
-e Damira, loja online no ar desde dezembro. Os outros repositórios da organização
-não entram por omissão. As capas do Preguiça e do Avenida são capturas dos
-sites reais; a da Damira também, desde 3 de dezembro (ver "Da loja ao balcão").
+Entrou o Café Preguiça, concluído por confirmação do Gonçalo, e a Damira, loja
+online no ar desde dezembro. Os outros repositórios da organização não entram
+por omissão. A capa do Preguiça é uma captura do site real; a da Damira também, desde 3 de dezembro (ver "Da loja ao balcão").
 
 O Café Preguiça inclui ementa, painel e suportes de mesa com QR codes e NFC.
 O caso de estudo mostra o vídeo fornecido pelo Gonçalo: reprodução manual,
@@ -42,9 +41,7 @@ O caso de estudo mostra o vídeo fornecido pelo Gonçalo: reprodução manual,
 aproximação à mesa e os acessos à ementa; não é usado como fundo nem autoplay.
 O tipo `Project` não muda para acomodar um vídeo específico deste caso.
 
-O domínio `avenidacafe.pt` apresentou erro de certificado na verificação de
-2026-10-16; o link publicado usa a versão Vercel verificada, até o domínio ser
-corrigido. A Damira tem `url` desde 3 de dezembro: `www.damira.pt`.
+A Damira tem `url` desde 3 de dezembro: `www.damira.pt`.
 
 **A cor alterna.** O campo `accent` (`primary` | `accent`) tinge a capa. Alterna
 ao longo do array para as capas não ficarem todas da mesma cor lado a lado.
@@ -78,7 +75,7 @@ coisas ao mesmo tempo — o campo e o tempo verbal.
 
 ## Apresentações
 
-A home usa uma galeria horizontal sem repetição: sete projetos, setas,
+A home usa uma galeria horizontal sem repetição: seis projetos, setas,
 contador e progresso. Em desktop é conduzida pelo scroll com pin e pausas;
 em mobile e com movimento reduzido usa scroll horizontal nativo. O índice do portfólio continua tipográfico; a capa real do ativo aparece dentro
 de uma moldura de alumínio (render com abertura transparente, docs/10), sempre
@@ -229,7 +226,7 @@ projeto.
 
 - **Capturas, não sites vivos.** `capturas` em `lib/projects.ts` aponta para
   `public/casos/`: páginas inteiras a 1440 e 390px dos seis sites publicados
-  (Preguiça, Avenida, Taskuinha, Império, JSK, António). Nenhum script do
+  (Preguiça, Taskuinha, Império, JSK, António). Nenhum script do
   cliente corre no nosso site; um clique no ecrã abre o `url` original, e um
   arrasto de mais de 8px não conta como clique. As molduras têm a proporção da
   janela que tirou a captura (1440/900 e 390/844), com o scroll por dentro.
@@ -406,5 +403,8 @@ redireciona para `/portfolio` com **307** (`slugsOcultos` em
 `next.config.ts`): temporário, porque pode voltar. Tirar o campo devolve-o a
 todo o lado.
 
-O **Café Avenida** está oculto desde 19 de outubro, por pedido do utilizador.
 Os contadores do portfólio ("projetos", "no ar") contam só os visíveis.
+
+O **Café Avenida** saiu do catálogo a 7 de dezembro; o endereço redireciona
+para `/portfolio` com **308** (`sairam` em `next.config.ts`). Hoje não há
+nenhum projeto oculto.
