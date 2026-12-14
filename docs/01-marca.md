@@ -131,7 +131,13 @@ Vivem em `socials` (`lib/site.ts`). O `href` é o interruptor:
 
 O LinkedIn foi retirado.
 
-O `href` do Facebook é um `profile.php?id=…`, porque a página não tem username.
+O Facebook da DevPlus é a **Página "DevPlus - WebDeveloper"**, que pertence ao
+portfólio de empresa "DevPlus" no Meta Business Suite e tem o Instagram
+`@devplus.pt` associado. É para lá que vão os posts do Instagram. Existe também
+um perfil solto, "Dev Plus", criado à parte e vazio: **não é esse**. Até
+dezembro de 2026 o site apontava para ele, por engano.
+
+O `href` do Facebook é um `profile.php?id=…`, porque a Página não tem username.
 **Quando tiver**, troca-o pelo curto — sobrevive a mudanças de id e é melhor
 sinal do que uma URL com query string.
 

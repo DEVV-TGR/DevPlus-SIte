@@ -92,9 +92,11 @@ export const socials: Social[] = [
   { label: "Instagram", href: "https://www.instagram.com/devplus.pt/" },
   {
     label: "Facebook",
-    // URL de perfil sem username. Assim que a página tiver um (`/devplus.pt`),
-    // troca aqui: é mais curto, sobrevive a mudanças de id e lê-se melhor.
-    href: "https://www.facebook.com/profile.php?id=61592793399224",
+    // A Página "DevPlus - WebDeveloper", a do portfólio de empresa, que recebe
+    // os posts do Instagram. Não o perfil "Dev Plus" (id 61592793399224), que
+    // está vazio. URL sem username: quando a Página tiver um (`/devplus.pt`),
+    // troca aqui, porque é mais curto, sobrevive a mudanças de id e lê-se melhor.
+    href: "https://www.facebook.com/profile.php?id=61593081512773",
   },
   { label: "WhatsApp" },
 ];
