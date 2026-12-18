@@ -74,15 +74,6 @@
   --aluminio-alto: oklch(0.315 0.008 250);
   --aluminio-baixo: oklch(0.225 0.007 250);
   --aluminio-muted: oklch(0.8 0.01 250);
-  /* Exceção documentada à paleta (docs/02): os tons dos retratos planos da
-     equipa no `/contacto`. São pele e cabelo de pessoas, não cor de marca,
-     e por isso não mudam com o tema nem se usam em mais lado nenhum. */
-  --avatar-pele-clara: oklch(0.87 0.045 62);
-  --avatar-pele-morena: oklch(0.6 0.08 52);
-  --avatar-cabelo-loiro: oklch(0.83 0.1 86);
-  --avatar-cabelo-castanho: oklch(0.42 0.07 52);
-  --avatar-cabelo-preto: oklch(0.21 0.012 60);
-  --avatar-traco: oklch(0.24 0.02 50);
 
   /* ── Papéis que o tema troca ─────────────────────────────────────────────
      Os componentes pedem um **papel**, não uma cor, e o tema decide a cor.

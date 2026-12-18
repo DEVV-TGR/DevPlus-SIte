@@ -1,15 +1,14 @@
-/** docs: docs/01-marca.md — o email, os telefones e as redes vêm de lib/site.ts. · docs/04-componentes-e-padroes.md · docs/10-materiais-atelier.md */
+/** docs: docs/01-marca.md — o email, o telefone e as redes vêm de lib/site.ts. · docs/04-componentes-e-padroes.md · docs/10-materiais-atelier.md */
 import { MaterialGround } from "@/components/atelier/MaterialGround";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Cruz, type Posto } from "@/components/home/Cruz";
 import { ContactForm } from "@/components/ContactForm";
-import { Avatar } from "@/components/Avatar";
 import { MaterialSurface } from "@/components/atelier/MaterialSurface";
 import { atelierAssets } from "@/components/atelier/assets";
 import styles from "@/components/paginas/paginas.module.css";
-import { perfil, site, socials, team, telHref } from "@/lib/site";
+import { perfil, site, socials, telHref } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -52,7 +51,7 @@ export default function ContactoPage() {
             {/* Três blocos, e no telemóvel a ordem é outra: o título diz onde
                 se está, o formulário é o que a página existe para fazer, e as
                 outras formas de falar vêm depois. Em coluna única, o bloco de
-                contactos — email, três telefones, disponibilidade e redes —
+                contactos — email, telefone, disponibilidade e redes —
                 empurrava o formulário para lá do segundo ecrã. */}
             <div className="order-1 lg:order-none lg:col-span-5">
               <p className="text-sm font-medium uppercase tracking-[0.18em] text-acento">
@@ -84,10 +83,10 @@ export default function ContactoPage() {
                   não headings de 14px — um leitor de ecrã anunciava "título
                   nível 2: Email" para o que é só o rótulo de um campo. */}
               <h2 className="sr-only">Como falar connosco</h2>
-              {/* Compacto: o email numa linha, a equipa numa lista de três
-                  linhas com retrato, e a disponibilidade e as redes lado a
-                  lado. Antes eram quatro blocos empilhados com 2rem entre
-                  cada um, e a coluna descia muito abaixo do formulário. */}
+              {/* Compacto: o email e o telefone uma linha cada, e a
+                  disponibilidade e as redes lado a lado. Antes eram quatro
+                  blocos empilhados com 2rem entre cada um, e a coluna descia
+                  muito abaixo do formulário. */}
               <dl className="grid gap-6">
                 <div>
                   <dt className="text-sm font-medium text-muted">Email</dt>
@@ -102,29 +101,16 @@ export default function ContactoPage() {
                 </div>
                 <div>
                   <dt className="text-sm font-medium text-muted">Telefone</dt>
+                  {/* Um número só, o da empresa — o mesmo desenho do email.
+                      Até dezembro de 2026 eram três telemóveis pessoais, cada
+                      um com retrato; ver docs/01. */}
                   <dd>
-                    <ul className="mt-2 grid gap-1">
-                      {team.map((m, i) => (
-                        <li key={m.phone}>
-                          <a
-                            href={`tel:${telHref(m.phone)}`}
-                            className="group -mx-2 flex min-h-14 items-center gap-3 rounded-xl px-2 py-1 transition-colors hover:bg-ink/5"
-                          >
-                            <Avatar
-                              avatar={m.avatar}
-                              indice={i}
-                              className="size-11 shrink-0 rounded-full transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-105"
-                            />
-                            <span className="grid leading-tight">
-                              <span className="text-sm text-muted">{m.name}</span>
-                              <span className="font-display text-lg transition-colors group-hover:text-acento">
-                                {m.phone}
-                              </span>
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+                    <a
+                      href={`tel:${telHref(site.phone)}`}
+                      className="-mx-2 flex min-h-11 items-center px-2 font-display text-xl transition-colors hover:text-acento"
+                    >
+                      {site.phone}
+                    </a>
                   </dd>
                 </div>
                 <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">

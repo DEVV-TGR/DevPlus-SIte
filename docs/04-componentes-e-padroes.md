@@ -1281,11 +1281,12 @@ Revisão pedida sobre a preview da Vercel.
 - **Micro-movimento.** A seta dos `Button` avança 2px no hover; as ligações de
   texto com seta marcam-na com `data-seta="diagonal|frente|baixo"` e a regra em
   `@layer base` move-a na direção certa. Campos com halo suave no foco,
-  atalhos do formulário com visto que entra, retratos da equipa que rodam 6°.
+  atalhos do formulário com visto que entra.
   Tudo cortado pela regra global de movimento reduzido.
-- **Contacto compacto.** Email, equipa com retrato plano (`components/Avatar`,
-  docs/01 e docs/02) numa lista de três linhas em que a linha inteira é o
-  `tel:`, e disponibilidade e redes lado a lado a partir de `sm`.
+- **Contacto compacto.** Email e telefone uma linha cada, com o mesmo desenho,
+  e disponibilidade e redes lado a lado a partir de `sm`. (Em outubro o
+  telefone eram três linhas com retrato, uma por pessoa; desde dezembro de
+  2026 é o número da empresa, ver docs/01.)
 - **Destinos dos botões.** Rastreio de todas as ligações internas de `/`,
   `/portfolio`, `/servicos`, `/sobre`, `/contacto`, `/privacidade` e um caso de
   estudo: todas 200, todas as âncoras existem. "Pedir proposta" e "Falar sobre

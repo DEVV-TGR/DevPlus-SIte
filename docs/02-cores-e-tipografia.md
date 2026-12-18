@@ -137,14 +137,9 @@ um bitmap não se revê num diff como se revê um hex.
 Se algum dia se realinharem com a paleta, é regerar os dois ficheiros a partir
 de um original nas cores certas. Ver `docs/03-simbolo-e-logotipo.md`.
 
-### Os retratos da equipa — a segunda exceção
-
-Os retratos planos do `/contacto` (`components/Avatar.tsx`) precisam de cor de
-pele e de cabelo, que nenhum token da marca tem. Vivem em `--avatar-*` no
-`:root` — `pele-clara`, `pele-morena`, `cabelo-loiro`, `cabelo-castanho`,
-`cabelo-preto` e `traco` (olhos e boca) —, não mudam com o tema e **não se
-usam em mais lado nenhum**. As camisolas são `--primary`, `--accent` e
-`--peach`. Quem é quem está em `team` (`lib/site.ts`), como cada um pediu.
+Houve uma segunda exceção, os tons de pele e cabelo dos retratos da equipa no
+`/contacto` (`--avatar-*`). Saiu em dezembro de 2026 com os retratos, quando os
+três telemóveis pessoais deram lugar ao número da empresa (docs/01).
 
 | Token OKLCH                        | Hex       |
 | ---------------------------------- | --------- |

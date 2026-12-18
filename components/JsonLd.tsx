@@ -1,5 +1,5 @@
 /** docs: docs/01-marca.md — o nome, o domínio e o email vêm de lib/site.ts. */
-import { site, socials, team, telHref } from "@/lib/site";
+import { site, socials, telHref } from "@/lib/site";
 
 /**
  * Dados estruturados. Ficam num sítio só para o `@id` da organização ser o
@@ -62,17 +62,18 @@ export function OrganizationJsonLd() {
         image: `${site.url}/opengraph-image`,
         knowsLanguage: ["pt-PT", "en"],
         slogan: site.tagline,
-        /* Três pessoas, três telefones, cada um com o nome de quem atende —
-           em vez de um número anónimo que não diz a ninguém com quem vai
-           falar. */
-        contactPoint: team.map((m) => ({
+        /* O telemóvel da empresa, um só — o mesmo que está no `/contacto`.
+           O `telephone` da organização e o `contactPoint` dizem o mesmo
+           número: o primeiro é o que os resultados de marca mostram, o
+           segundo diz para que serve e em que línguas se atende. */
+        telephone: telHref(site.phone),
+        contactPoint: {
           "@type": "ContactPoint",
-          name: m.name,
-          telephone: telHref(m.phone),
+          telephone: telHref(site.phone),
           contactType: "sales",
           areaServed: "PT",
           availableLanguage: ["pt-PT", "en"],
-        })),
+        },
         ...(perfis.length ? { sameAs: perfis } : {}),
       }}
     />
