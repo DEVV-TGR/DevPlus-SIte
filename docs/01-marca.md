@@ -97,24 +97,21 @@ Consequência prática: **o esforço de SEO vai para os termos do serviço, não
 a geografia.** Se estiveres a pensar acrescentar uma cidade a um título para
 "aparecer mais", é isto que estás a desfazer.
 
-## Os telefones
+## O telefone
 
-`team` em `lib/site.ts`: três pessoas, três telemóveis, cada um com o nome de
-quem atende. Um estúdio de três pessoas que publica um número anónimo está a
-esconder a única vantagem que tem sobre uma agência.
+`site.phone` em `lib/site.ts`: **um número, o da empresa** — `937 131 678`.
+Até dezembro de 2026 o site publicava três telemóveis pessoais, um por pessoa
+do estúdio, cada um com nome e retrato. Com o número da DevPlus, os pessoais
+saíram de todo o lado: o cliente liga para a empresa, não para alguém.
 
-- O `phone` escreve-se **como se lê**, com espaços (`916 416 063`). É essa a
-  grafia que aparece no site.
-- O `href` do `tel:` **deriva** por `telHref()` — `+351916416063`. Nunca
+- Escreve-se **como se lê**, com espaços (`937 131 678`). É essa a grafia que
+  aparece no site.
+- O `href` do `tel:` **deriva** por `telHref()` — `+351937131678`. Nunca
   escrevas o número em duas grafias: divergem à primeira correção.
-- Aparecem em `/contacto` e no `contactPoint` dos dados estruturados. Se
-  entrarem no rodapé algum dia, saem do mesmo sítio.
-- No `/contacto` cada número leva um **retrato plano** (`components/Avatar.tsx`),
-  desenhado a partir do `avatar` de cada pessoa em `team`: Rodrigo — pele
-  clara, cabelo loiro liso; Gonçalo — pele clara, caracóis castanhos; Tomás —
-  pele morena, caracóis pretos. É uma ilustração, não uma fotografia, e é
-  decorativa: o nome está escrito ao lado. As cores são a exceção de paleta
-  do docs/02.
+- Aparece em `/contacto` e nos dados estruturados (`telephone` e
+  `contactPoint`). Se entrar no rodapé algum dia, sai do mesmo sítio.
+- É também o número do **WhatsApp Business**, quando existir (ver "Redes
+  sociais").
 
 ## Redes sociais
 
@@ -397,7 +394,7 @@ de marca fica aqui:
 | para quem escrevemos (qualquer negócio)          | revê `app/sobre/page.tsx`, a `intro` de `app/portfolio/page.tsx`, o rodapé e o `blurb` de "Menus & Ecrãs Digitais" — nenhum enumera setores |
 | quereres apostar em pesquisa local               | é reverter a decisão de "A geografia fica fora do texto visível" — lê-a primeiro; muda o título, a descrição, o corpo e o `areaServed`, ou nenhum   |
 | a `tagline` ou a `description`                   | `lib/site.ts`; confirma o cartão social em `/opengraph-image`                                                                                        |
-| um telefone, ou quem atende                      | `team` em `lib/site.ts` — `/contacto` e o `contactPoint` do JSON-LD saem de lá sozinhos                                                              |
+| o telefone                                       | `site.phone` em `lib/site.ts` — `/contacto` e o `telephone`/`contactPoint` do JSON-LD saem de lá sozinhos                                            |
 | passar a haver sede ou sociedade constituída     | `lib/site.ts`, o `address` em `components/JsonLd.tsx`, e a identificação (designação social, NIF, morada) em `app/privacidade/page.tsx` — no mesmo PR |
 | passar a haver selo oficial do Livro de Reclamações | põe o ficheiro em `public/`, troca o texto pelo selo em `components/Footer.tsx` — descarregado da plataforma, nunca redesenhado                    |
 | a forma de escrever o nome                       | `docs/03` (o lockup) e o `aria-label` em `components/Wordmark.tsx`                                                                                   |

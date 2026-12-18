@@ -1,4 +1,4 @@
-/** docs: docs/01-marca.md — o nome, o domínio, o email e as redes são especificados aí. */
+/** docs: docs/01-marca.md — o nome, o domínio, o email, o telefone e as redes são especificados aí. */
 
 /**
  * Identidade da DevPlus num só sítio. Nada disto se escreve à mão noutro
@@ -9,6 +9,12 @@ export const site = {
   domain: "devplus.pt",
   url: "https://devplus.pt",
   email: "support@devplus.pt",
+  /** O telemóvel da empresa, um só. Até dezembro de 2026 eram três números
+   *  pessoais, um por cada pessoa do estúdio; passou a haver um número da
+   *  DevPlus, e é esse o único que se publica. Escreve-se como se lê, com
+   *  espaços — é o que aparece no site; o `tel:` deriva por `telHref`. É também
+   *  o número que vai ter o WhatsApp Business. Ver docs/01. */
+  phone: "937 131 678",
   /** Remetente das submissões do formulário. Não é uma caixa que alguém leia —
    *  é a identidade de envio verificada no Resend. Vive num subdomínio para não
    *  colidir com o SPF do webmail em `devplus.pt`. Ver docs/04. */
@@ -35,47 +41,7 @@ export const site = {
 /** `href` ausente = a conta ainda não existe; renderiza-se sem link. */
 export type Social = { label: string; href?: string };
 
-/** Uma pessoa do estúdio e o telemóvel por onde atende. */
-export type Membro = {
-  name: string;
-  phone: string;
-  /** O retrato plano do `/contacto` (`components/Avatar.tsx`): tom de pele,
-   *  cor e forma do cabelo, como cada um pediu. Não é uma fotografia. */
-  avatar: {
-    pele: "clara" | "morena";
-    cabelo: "loiro" | "castanho" | "preto";
-    forma: "liso" | "caracois";
-  };
-};
-
-/**
- * Quem atende o telefone. São três, e é de propósito que aparecem com nome:
- * um estúdio de três pessoas que publica um número anónimo está a esconder a
- * única vantagem que tem sobre uma agência.
- *
- * O `phone` escreve-se como se lê, com espaços — é o que aparece no site.
- * O `href` do `tel:` deriva daqui por `telHref`, para não haver duas grafias
- * do mesmo número a divergir.
- */
-export const team: Membro[] = [
-  {
-    name: "Rodrigo Almeida",
-    phone: "916 416 063",
-    avatar: { pele: "clara", cabelo: "loiro", forma: "liso" },
-  },
-  {
-    name: "Gonçalo Silva",
-    phone: "911 728 913",
-    avatar: { pele: "clara", cabelo: "castanho", forma: "caracois" },
-  },
-  {
-    name: "Tomás Sobral",
-    phone: "916 064 815",
-    avatar: { pele: "morena", cabelo: "preto", forma: "caracois" },
-  },
-];
-
-/** `916 416 063` -> `+351916416063`. É o formato que o `tel:` e o schema.org
+/** `937 131 678` -> `+351937131678`. É o formato que o `tel:` e o schema.org
  *  querem, e o único que funciona para quem liga de fora de Portugal. */
 export const telHref = (phone: string) => `+351${phone.replace(/\s/g, "")}`;
 
