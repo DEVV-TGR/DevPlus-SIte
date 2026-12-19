@@ -65,15 +65,15 @@ const faqs: [string, string][] = [
   ],
   [
     "O site vai ser mesmo meu?",
-    "É teu, e o conteúdo também. O alojamento e o suporte ficam connosco, por uma mensalidade — é isso que garante que o site está sempre no ar, atualizado e com alguém do outro lado quando precisas. Fica tudo escrito na proposta, sem letras pequenas.",
+    "É teu, e o conteúdo também. O alojamento fica connosco, por uma mensalidade — é isso que garante que o site está sempre no ar e atualizado. Fica tudo escrito na proposta, sem letras pequenas.",
   ],
   [
     "Tratam do alojamento e do domínio?",
-    "Tratamos. O alojamento entra na mensalidade e a parte técnica é toda connosco: pôr no ar, manter atualizado e resolver o que aparecer. Do domínio também tratamos, e dizemos-te sempre o que estás a pagar e a quem.",
+    "Tratamos. O alojamento entra na mensalidade, e pôr o site no ar e mantê-lo online e atualizado é connosco. Do domínio também tratamos, e dizemos-te sempre o que estás a pagar e a quem.",
   ],
   [
     "Dão apoio depois do lançamento?",
-    "Damos, e é isso que a mensalidade cobre. Precisas de mudar uma coisa, acrescentar uma página ou resolver um problema? É só dizeres.",
+    "Damos. Acompanhamos os primeiros dias depois de o site ir para o ar e afinamos o que for preciso. A partir daí, estamos cá para ajustes pontuais.",
   ],
 ];
 
