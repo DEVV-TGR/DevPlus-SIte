@@ -88,16 +88,16 @@ const catalogo: Project[] = [
     slug: "taskuinha-do-pirata",
     name: "Taskuinha do Pirata",
     client: "Rumoceano — Taskuinha",
-    category: "Taberna de petiscos",
+    category: "Tasquinha de petiscos",
     year: "2026",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-19",
     status: "concluido",
     url: "https://taskuinhapirata.pt",
     image: "/capas/taskuinha-do-pirata.jpg",
     imageAlt:
-      "Página inicial da Taskuinha do Pirata, com o nome em letra de tabuleta sobre a fotografia da fachada da taberna à noite e um esqueleto pirata sentado num baú a beber uma cerveja.",
+      "Página inicial da Taskuinha do Pirata, com o nome em letra de tabuleta sobre a fotografia da fachada da Taskuinha à noite e um esqueleto pirata sentado num baú a beber uma cerveja.",
     summary:
-      "Um site que veste a decoração da taberna e põe a ementa em quatro línguas, para quem chega pela praia e pelo Caminho de Santiago.",
+      "Um site que veste a decoração da Taskuinha e põe a ementa em quatro línguas, para quem chega pela praia e pelo Caminho de Santiago.",
     services: [
       "Web Design",
       "Desenvolvimento",
@@ -106,7 +106,7 @@ const catalogo: Project[] = [
     ],
     accent: "accent",
     overview:
-      "A Taskuinha do Pirata é uma taberna à beira-mar em Vila Chã, decorada de alto a baixo: barris na fachada a soletrar o nome, teto de tábuas turquesa com um mural de nau em tempestade e um esqueleto pirata sentado à porta. O pedido do dono foi só um, e não era sobre design — o site não podia parecer uma coisa à parte do restaurante. Quem entrasse tinha de sentir que já estava dentro da casa. E como a porta dá para o Caminho de Santiago, metade de quem chega no verão não fala português.",
+      "A Taskuinha do Pirata é uma tasquinha à beira-mar em Vila Chã, decorada de alto a baixo: barris na fachada a soletrar o nome, teto de tábuas turquesa com um mural de nau em tempestade e um esqueleto pirata sentado à porta. O pedido do dono foi só um, e não era sobre design — o site não podia parecer uma coisa à parte do restaurante. Quem entrasse tinha de sentir que já estava dentro da casa. E como a porta dá para o Caminho de Santiago, metade de quem chega no verão não fala português.",
     contribution:
       "Desenhámos e desenvolvemos o site com a casa real como referência: madeira, pergaminho e letra de tabuleta, num tema noturno único, com fotografias do espaço por trás de cada secção. A ementa completa vive numa página só, e o site inteiro fala quatro línguas — português, inglês, francês e espanhol — cada uma com o seu endereço, para se poder enviar a um amigo. Do mesmo desenho saiu a ementa impressa, pronta a entregar na gráfica. Criámos também o painel de gestão, onde a casa muda pratos, preços e horário sem nos ligar.",
   },
@@ -194,7 +194,7 @@ export const notasDoCaso: Record<string, { preciso: string[]; feito: string[] }>
   },
   "taskuinha-do-pirata": {
     preciso: [
-      "Trazer a decoração da taberna para o site.",
+      "Trazer a decoração da Taskuinha para o site.",
       "Receber quem chega sem falar português.",
     ],
     feito: [

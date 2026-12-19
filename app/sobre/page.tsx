@@ -43,7 +43,7 @@ const differentiators: [string, string][] = [
   ],
   [
     "Não desaparecemos no lançamento",
-    "O alojamento e o suporte ficam connosco. Se alguma coisa falhar, não tens de andar à procura de quem resolve.",
+    "O alojamento fica connosco. Se o site falhar, não tens de andar à procura de quem resolve.",
   ],
 ];
 

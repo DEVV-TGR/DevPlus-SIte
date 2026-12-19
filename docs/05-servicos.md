@@ -78,9 +78,9 @@ funciona**, não como a marca soa:
 | Pergunta                                | O que o site compromete hoje                                                                              |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Quanto custa um site?                   | Valor combinado antes de começar, **ajustável** se o âmbito mudar — e sempre falado antes de ser feito      |
-| O site vai ser mesmo meu?               | O site e o conteúdo são do cliente; **o alojamento e o suporte ficam com a DevPlus, por mensalidade**       |
+| O site vai ser mesmo meu?               | O site e o conteúdo são do cliente; **o alojamento fica com a DevPlus, por mensalidade**                    |
 | Tratam do alojamento e do domínio?      | Sim, e o alojamento entra nessa mensalidade                                                                 |
-| Dão apoio depois do lançamento?         | Sim, é o que a mensalidade cobre                                                                            |
+| Dão apoio depois do lançamento?         | Sim: os primeiros dias depois do lançamento e, daí em diante, **ajustes pontuais** — a mensalidade não o cobre |
 
 **Não se alteram por iniciativa tua — pergunta primeiro.** Uma frase mais
 bonita que prometa "orçamento fixo" ou "sem mensalidades" deixa de ser copy e
@@ -88,8 +88,14 @@ passa a ser uma promessa que a DevPlus não cumpre — foi exatamente o que
 aconteceu até agosto de 2026, com o site a dizer "sem dependências nem
 mensalidades obrigatórias" enquanto o modelo assentava no contrário.
 
-A mensalidade escreve-se como o que é: alguém do outro lado, site sempre no ar e
-atualizado. Não se esconde nem se pede desculpa por ela.
+A mensalidade escreve-se como o que é: o site sempre no ar e atualizado. Não se
+esconde nem se pede desculpa por ela.
+
+**A mensalidade não cobre suporte.** É o site e o alojamento. O apoio depois
+do lançamento existe, mas é **pontual**: não se escreve como se fosse constante
+ou "sempre que precisares", e não se fala do custo do apoio a mais. Decidido
+pelo Tomás a 19 de dezembro de 2026 — até aí o site dizia que a mensalidade
+cobria o apoio, aqui e no "Sobre" (`app/sobre/page.tsx`).
 
 ## Ordem
 
