@@ -13,7 +13,7 @@ export const site = {
    *  pessoais, um por cada pessoa do estúdio; passou a haver um número da
    *  DevPlus, e é esse o único que se publica. Escreve-se como se lê, com
    *  espaços — é o que aparece no site; o `tel:` deriva por `telHref`. É também
-   *  o número que vai ter o WhatsApp Business. Ver docs/01. */
+   *  o número do WhatsApp Business (o link em `socials`). Ver docs/01. */
   phone: "937 131 678",
   /** Remetente das submissões do formulário. Não é uma caixa que alguém leia —
    *  é a identidade de envio verificada no Resend. Vive num subdomínio para não
@@ -38,16 +38,18 @@ export const site = {
   livroReclamacoes: "https://www.livroreclamacoes.pt/inicio",
 } as const;
 
-/** `href` ausente = a conta ainda não existe; renderiza-se sem link. */
-export type Social = { label: string; href?: string };
+/** `href` ausente = a conta ainda não existe; renderiza-se sem link.
+ *  `sameAs: false` = é um link, mas não é um perfil: fica fora dos dados
+ *  estruturados (ver `components/JsonLd.tsx`). */
+export type Social = { label: string; href?: string; sameAs?: false };
 
 /** `937 131 678` -> `+351937131678`. É o formato que o `tel:` e o schema.org
  *  querem, e o único que funciona para quem liga de fora de Portugal. */
 export const telHref = (phone: string) => `+351${phone.replace(/\s/g, "")}`;
 
 /**
- * O Instagram e o Facebook existem desde agosto de 2026; o WhatsApp ainda não,
- * e por isso continua sem `href` — renderiza como texto esbatido, sem `<a>`.
+ * O Instagram e o Facebook existem desde agosto de 2026; o WhatsApp Business
+ * desde dezembro de 2026.
  *
  * Estes `href` não são só links no rodapé: alimentam o `sameAs` dos dados
  * estruturados (`components/JsonLd.tsx`), que é o que diz ao Google que estas
@@ -64,7 +66,13 @@ export const socials: Social[] = [
     // troca aqui, porque é mais curto, sobrevive a mudanças de id e lê-se melhor.
     href: "https://www.facebook.com/profile.php?id=61593081512773",
   },
-  { label: "WhatsApp" },
+  {
+    label: "WhatsApp",
+    // O link de mensagem do WhatsApp Business: abre uma conversa com o
+    // `site.phone`. Não é uma página de perfil, por isso não entra no `sameAs`.
+    href: "https://wa.me/message/CMDMWE762B7MJ1",
+    sameAs: false,
+  },
 ];
 
 /**

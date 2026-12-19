@@ -10,8 +10,11 @@ import { site, socials, telHref } from "@/lib/site";
 const ORG_ID = `${site.url}/#organizacao`;
 
 /** As redes que já existem. `sameAs` é o que liga o site às contas aos olhos do
- *  Google — sai de `socials` para não haver uma segunda lista a divergir. */
-const perfis = socials.flatMap((s) => (s.href ? [s.href] : []));
+ *  Google — sai de `socials` para não haver uma segunda lista a divergir. Ficam
+ *  de fora os links que não são perfis (`sameAs: false`, o do WhatsApp). */
+const perfis = socials.flatMap((s) =>
+  s.href && s.sameAs !== false ? [s.href] : [],
+);
 
 function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (

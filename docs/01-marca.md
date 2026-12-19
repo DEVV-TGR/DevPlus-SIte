@@ -110,8 +110,7 @@ saíram de todo o lado: o cliente liga para a empresa, não para alguém.
   escrevas o número em duas grafias: divergem à primeira correção.
 - Aparece em `/contacto` e nos dados estruturados (`telephone` e
   `contactPoint`). Se entrar no rodapé algum dia, sai do mesmo sítio.
-- É também o número do **WhatsApp Business**, quando existir (ver "Redes
-  sociais").
+- É também o número do **WhatsApp Business** (ver "Redes sociais").
 
 ## Redes sociais
 
@@ -124,7 +123,7 @@ Vivem em `socials` (`lib/site.ts`). O `href` é o interruptor:
 | --------- | ----------------------------------------------- |
 | Instagram | existe desde agosto de 2026 — `@devplus.pt`     |
 | Facebook  | existe desde agosto de 2026                     |
-| WhatsApp  | por criar, continua sem `href`                  |
+| WhatsApp  | existe desde dezembro de 2026 — Business        |
 
 O LinkedIn foi retirado.
 
@@ -143,12 +142,14 @@ estruturados, que é o que diz ao Google que estas contas e o site são a mesma
 entidade. Um `href` errado é pior do que `href` nenhum — abre-o no browser antes
 de o escrever.
 
-Uma rede sem `href` aparece no rodapé como "WhatsApp · em breve": sem o
-aviso, lia-se como um link que não abria nada.
+O `href` do WhatsApp é o **link de mensagem** do WhatsApp Business
+(`wa.me/message/…`): abre uma conversa com o `site.phone`, e em `/contacto`
+diz-se isso mesmo — "o mesmo número do telefone". Não é uma página de perfil,
+por isso leva `sameAs: false` e fica fora dos dados estruturados. Se um dia se
+gerar outro link no WhatsApp Business, o antigo deixa de abrir: troca-o aqui.
 
-**Quando o WhatsApp existir:** acrescenta o `href` e reescreve o parágrafo em
-`app/contacto/page.tsx`, que hoje diz que só ele falta (o "em breve" do rodapé
-sai sozinho).
+Uma rede sem `href` aparece no rodapé como "Nome · em breve": sem o aviso,
+lia-se como um link que não abria nada. Hoje não há nenhuma.
 
 ## Tom de voz
 
@@ -387,7 +388,7 @@ de marca fica aqui:
 | o nome, o domínio ou o email                     | só `lib/site.ts` — todo o resto importa de lá                                                                                                        |
 | o `emailFrom`                                    | `lib/site.ts` **e** o domínio verificado no Resend — um `from` que o Resend não reconhece faz o envio falhar por inteiro. Ver `docs/04`              |
 | o que o site recolhe, ou quem trata esses dados  | `app/privacidade/page.tsx` — nomeia o subcontratante e atualiza a data de "Última atualização" no mesmo PR em que o serviço passa a receber dados     |
-| as redes (ou acrescentares um `href`)            | `socials` em `lib/site.ts` — o `sameAs` do `JsonLd.tsx` sai de lá sozinho; confirma o texto em `contacto/page.tsx`, que nomeia o que ainda falta     |
+| as redes (ou acrescentares um `href`)            | `socials` em `lib/site.ts` — o `sameAs` do `JsonLd.tsx` sai de lá sozinho (um link que não é perfil leva `sameAs: false`); confirma o texto em `contacto/page.tsx` |
 | criares uma página nova                          | monta a metadata com `pageMetadata({ path, title, description })` de `lib/seo.ts` — nunca um objeto `metadata` à mão. Ver "Metadata"                 |
 | criares uma página nova                          | acrescenta o caminho ao array de `app/sitemap.ts` — as páginas fixas estão lá à mão; só os casos de estudo saem do array de projetos                 |
 | a `tagline` (e com ela o título do cartão)       | só `lib/site.ts` — o `fullTitle` e o `alt` do `opengraph-image` derivam de lá por `lib/seo.ts`                                                       |

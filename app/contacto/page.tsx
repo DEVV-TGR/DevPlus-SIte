@@ -153,8 +153,7 @@ export default function ContactoPage() {
                         ))}
                       </ul>
                       <p className="text-sm text-muted">
-                        O WhatsApp chega em breve. Até lá, liga-nos ou
-                        escreve-nos.
+                        O WhatsApp é o mesmo número do telefone.
                       </p>
                     </dd>
                   </div>
